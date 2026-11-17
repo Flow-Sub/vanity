@@ -1,0 +1,978 @@
+.vanity-collection-story {
+  --vc-crimson: #6b011b;
+  --vc-rose: #8b1e2f;
+  --vc-ink: #201a1c;
+  --vc-muted: #766266;
+  --vc-blush: #f6e3e6;
+  --vc-cream: #fff8f8;
+  --vc-line: rgba(107, 1, 27, 0.14);
+  --vc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  height: 500vh;
+  min-height: 3000px;
+  isolation: isolate;
+  color: var(--vc-ink);
+  background:
+    radial-gradient(circle at 74% 30%, rgba(246, 227, 230, 0.88), transparent 31%),
+    radial-gradient(circle at 90% 76%, rgba(200, 155, 88, 0.1), transparent 25%),
+    #fffdfc;
+}
+
+.vanity-collection-story .sc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255, 253, 252, 0.98) 0%, rgba(255, 253, 252, 0.7) 35%, transparent 61%),
+    radial-gradient(circle at 72% 43%, #fff6f5 0%, #fffdfc 52%, #fff 100%);
+}
+
+.vanity-collection-story .sc-stage::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.38;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(107, 1, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 1, 27, 0.035) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 48%, #000 100%);
+}
+
+.vanity-collection-story .sc-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: min(57%, 820px);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #fffdfc 0%,
+    rgba(255, 253, 252, 0.96) 54%,
+    rgba(255, 253, 252, 0.62) 76%,
+    transparent 100%
+  );
+}
+
+.vanity-collection-story .scc {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--vc-ease);
+}
+
+.vanity-collection-story.ready .scc {
+  opacity: 1;
+}
+
+.vanity-collection-story .vc-ambient {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vanity-collection-story .vc-ambient span {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(107, 1, 27, 0.08);
+  border-radius: 50%;
+}
+
+.vanity-collection-story .vc-ambient span:first-child {
+  top: 12%;
+  right: 8%;
+  width: min(42vw, 620px);
+  aspect-ratio: 1;
+}
+
+.vanity-collection-story .vc-ambient span:last-child {
+  right: 20%;
+  bottom: -22%;
+  width: min(31vw, 480px);
+  aspect-ratio: 1;
+}
+
+.vanity-collection-story .sc-load {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 70%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: var(--vc-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+  transition: opacity 400ms ease, visibility 400ms ease;
+}
+
+.vanity-collection-story .sc-load i {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(107, 1, 27, 0.12);
+  border-top-color: var(--vc-crimson);
+  border-radius: 50%;
+  animation: vc-spin 900ms linear infinite;
+}
+
+.vanity-collection-story.ready .sc-load,
+.vanity-collection-story.is-static .sc-load {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.vanity-collection-story .vc-skip {
+  position: absolute;
+  z-index: 7;
+  top: clamp(80px, 10vh, 112px);
+  right: clamp(22px, 3vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  color: var(--vc-muted);
+  font: 600 0.68rem/1 var(--font-sans, system-ui, sans-serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--vc-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 34px rgba(54, 12, 22, 0.06);
+  backdrop-filter: blur(14px);
+  transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.vanity-collection-story .vc-skip:hover {
+  color: var(--vc-crimson);
+  border-color: rgba(107, 1, 27, 0.32);
+  transform: translateY(-2px);
+}
+
+.vanity-collection-story .vc-skip svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vanity-collection-story .vc-progress {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  right: clamp(22px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: auto 1px auto;
+  align-items: stretch;
+  gap: 14px;
+  color: var(--vc-muted);
+  transform: translateY(-42%);
+}
+
+.vanity-collection-story .vc-progress-label {
+  align-self: start;
+  padding-top: 1px;
+  color: var(--vc-crimson);
+  font: 600 0.66rem/1 var(--font-sans, system-ui, sans-serif);
+  letter-spacing: 0.13em;
+  writing-mode: vertical-rl;
+}
+
+.vanity-collection-story .vc-progress-track {
+  position: relative;
+  width: 1px;
+  min-height: 198px;
+  overflow: hidden;
+  background: rgba(107, 1, 27, 0.12);
+}
+
+.vanity-collection-story .vc-progress-track span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--vc-crimson);
+  transform: scaleY(var(--vc-progress, 0));
+  transform-origin: top;
+  transition: transform 120ms linear;
+}
+
+.vanity-collection-story .vc-progress-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vanity-collection-story .vc-progress-steps button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  color: var(--vc-muted);
+  font: 500 0.65rem/1 var(--font-sans, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  transition: color 220ms ease;
+}
+
+.vanity-collection-story .vc-progress-steps button i {
+  order: -1;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(107, 1, 27, 0.38);
+  border-radius: 50%;
+  background: #fff;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.vanity-collection-story .vc-progress-steps button.is-active {
+  color: var(--vc-crimson);
+}
+
+.vanity-collection-story .vc-progress-steps button.is-active i {
+  border-color: var(--vc-crimson);
+  background: var(--vc-crimson);
+  transform: scale(1.35);
+}
+
+.vanity-collection-story .sc-copy {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: clamp(28px, 7vw, 112px);
+  display: grid;
+  width: min(440px, 36vw);
+  transform: translateY(-50%);
+}
+
+.vanity-collection-story .scb {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(22px);
+  transition:
+    opacity 480ms ease,
+    transform 720ms var(--vc-ease),
+    visibility 480ms ease;
+}
+
+.vanity-collection-story .scb.on {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.vanity-collection-story .vc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vc-rose);
+  font: 650 0.7rem/1.2 var(--font-sans, system-ui, sans-serif);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.vanity-collection-story .vc-eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+}
+
+.vanity-collection-story .scb h2,
+.vanity-collection-story .vc-static h2 {
+  margin: 0;
+  max-width: 12ch;
+  color: var(--vc-ink);
+  font: 500 clamp(2.45rem, 4.2vw, 4.7rem) / 0.99 var(--font-serif, Georgia, serif);
+  letter-spacing: -0.045em;
+}
+
+.vanity-collection-story .scb h2 em,
+.vanity-collection-story .vc-static h2 em {
+  color: var(--vc-rose);
+  font-weight: 400;
+}
+
+.vanity-collection-story .scb > p,
+.vanity-collection-story .scn > p,
+.vanity-collection-story .vc-static-copy > p {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--vc-muted);
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
+  line-height: 1.72;
+}
+
+.vanity-collection-story .vc-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--vc-muted);
+  font-size: 0.74rem;
+  border: 1px solid var(--vc-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.vanity-collection-story .vc-live-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #368553;
+  box-shadow: 0 0 0 4px rgba(54, 133, 83, 0.12);
+}
+
+.vanity-collection-story .swrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.vanity-collection-story .swrow > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  color: var(--vc-muted);
+  font-size: 0.78rem;
+  border: 1px solid var(--vc-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 24px rgba(46, 10, 18, 0.035);
+  transition: color 250ms ease, border-color 250ms ease, transform 250ms var(--vc-ease);
+}
+
+.vanity-collection-story .swrow > span > i {
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(32, 26, 28, 0.12);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.34);
+}
+
+.vanity-collection-story .swrow > span.on {
+  color: var(--vc-ink);
+  border-color: rgba(107, 1, 27, 0.44);
+  transform: translateY(-3px);
+}
+
+.vanity-collection-story .scneeds {
+  display: grid;
+  width: 100%;
+  min-height: 265px;
+}
+
+.vanity-collection-story .scn {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 14px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(22px);
+  transition:
+    opacity 400ms ease,
+    transform 620ms var(--vc-ease),
+    visibility 400ms ease;
+}
+
+.vanity-collection-story .scn.on {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.vanity-collection-story .scn h2 {
+  max-width: 10ch;
+}
+
+.vanity-collection-story .scn .scmeta {
+  color: var(--vc-ink);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.vanity-collection-story .scn .scmeta b {
+  color: var(--vc-rose);
+  font-weight: 650;
+}
+
+.vanity-collection-story .vc-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  color: var(--vc-crimson);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(107, 1, 27, 0.28);
+  transition: gap 220ms ease, border-color 220ms ease;
+}
+
+.vanity-collection-story .vc-text-link:hover {
+  gap: 13px;
+  border-color: var(--vc-crimson);
+}
+
+.vanity-collection-story .vc-text-link svg,
+.vanity-collection-story .vc-primary-link svg,
+.vanity-collection-story .vc-outline-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vanity-collection-story .scpick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vanity-collection-story .scpick button {
+  min-height: 40px;
+  padding: 9px 14px;
+  color: var(--vc-muted);
+  font: 550 0.78rem/1 var(--font-sans, system-ui, sans-serif);
+  cursor: pointer;
+  border: 1px solid var(--vc-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  transition: color 200ms ease, background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.vanity-collection-story .scpick button:hover {
+  color: var(--vc-crimson);
+  border-color: rgba(107, 1, 27, 0.36);
+  transform: translateY(-2px);
+}
+
+.vanity-collection-story .scpick button[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--vc-ink);
+  background: var(--vc-ink);
+  box-shadow: 0 10px 24px rgba(32, 26, 28, 0.13);
+}
+
+.vanity-collection-story .vc-primary-link,
+.vanity-collection-story .vc-outline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: color 250ms ease, background 250ms ease, border-color 250ms ease, transform 250ms var(--vc-ease), box-shadow 250ms ease;
+}
+
+.vanity-collection-story .vc-primary-link {
+  color: #fff;
+  border: 1px solid var(--vc-crimson);
+  background: var(--vc-crimson);
+  box-shadow: 0 14px 30px rgba(107, 1, 27, 0.18);
+}
+
+.vanity-collection-story .vc-primary-link:hover {
+  background: var(--vc-rose);
+  border-color: var(--vc-rose);
+  box-shadow: 0 18px 36px rgba(107, 1, 27, 0.24);
+  transform: translateY(-2px);
+}
+
+.vanity-collection-story .vc-outline-link {
+  color: var(--vc-crimson);
+  border: 1px solid rgba(107, 1, 27, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.vanity-collection-story .vc-outline-link:hover {
+  color: #fff;
+  border-color: var(--vc-crimson);
+  background: var(--vc-crimson);
+  transform: translateY(-2px);
+}
+
+.vanity-collection-story .scpromise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--vc-muted);
+  font-size: 0.68rem;
+}
+
+.vanity-collection-story .scpromise span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vanity-collection-story .scpromise svg {
+  width: 12px;
+  height: 12px;
+  color: var(--vc-rose);
+  stroke-width: 2.5;
+}
+
+.vanity-collection-story .vc-static {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: none;
+  grid-template-columns: minmax(0, 0.92fr) minmax(340px, 1.08fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 110px);
+  width: min(1240px, calc(100% - 48px));
+  margin: auto;
+  padding: clamp(80px, 10vh, 128px) 0 clamp(58px, 8vh, 96px);
+}
+
+.vanity-collection-story.is-static {
+  height: auto;
+  min-height: 0;
+}
+
+.vanity-collection-story.is-static .sc-stage {
+  position: relative;
+  height: auto;
+  min-height: min(860px, 92svh);
+}
+
+.vanity-collection-story.is-static .scc,
+.vanity-collection-story.is-static .sc-copy,
+.vanity-collection-story.is-static .vc-progress,
+.vanity-collection-story.is-static .vc-skip {
+  display: none;
+}
+
+.vanity-collection-story.is-static .vc-static {
+  position: relative;
+  display: grid;
+  min-height: min(860px, 92svh);
+}
+
+.vanity-collection-story .vc-static-copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.vanity-collection-story .vc-static-copy h2 {
+  max-width: 10ch;
+}
+
+.vanity-collection-story .vc-static-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vanity-collection-story .vc-static-promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  color: var(--vc-muted);
+  font-size: 0.74rem;
+}
+
+.vanity-collection-story .vc-static-promises span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vanity-collection-story .vc-static-promises svg {
+  width: 16px;
+  height: 16px;
+  color: var(--vc-rose);
+}
+
+.vanity-collection-story .vc-static-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 580px;
+  overflow: hidden;
+  border: 1px solid rgba(107, 1, 27, 0.1);
+  border-radius: 48% 48% 22px 22px;
+  background: linear-gradient(155deg, rgba(246, 227, 230, 0.9), #fff 58%);
+  box-shadow: 0 38px 80px rgba(67, 16, 28, 0.1);
+}
+
+.vanity-collection-story .vc-static-visual > i {
+  position: absolute;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 46px rgba(255, 255, 255, 0.18);
+}
+
+.vanity-collection-story .vc-static-visual img {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  max-height: 450px;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 32px rgba(70, 16, 28, 0.13));
+}
+
+.vanity-collection-story .vc-static-monogram {
+  position: relative;
+  z-index: 1;
+  color: var(--vc-crimson);
+  font: italic 500 13rem/1 var(--font-serif, Georgia, serif);
+  opacity: 0.15;
+}
+
+.vanity-collection-story .vc-static-caption {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  gap: 3px;
+  padding: 14px 17px;
+  border: 1px solid rgba(107, 1, 27, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 34px rgba(50, 10, 20, 0.07);
+  backdrop-filter: blur(16px);
+}
+
+.vanity-collection-story .vc-static-caption span {
+  color: var(--vc-rose);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.vanity-collection-story .vc-static-caption b {
+  overflow: hidden;
+  color: var(--vc-ink);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanity-collection-story .vc-after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  outline: none;
+}
+
+.vanity-collection-story :is(button, a):focus-visible {
+  outline: 3px solid rgba(200, 155, 88, 0.72);
+  outline-offset: 4px;
+}
+
+@keyframes vc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .vanity-collection-story {
+    height: 460vh;
+    min-height: 2760px;
+  }
+
+  .vanity-collection-story .sc-copy {
+    left: clamp(24px, 5vw, 54px);
+    width: min(410px, 46vw);
+  }
+
+  .vanity-collection-story .vc-progress-steps button span {
+    display: none;
+  }
+
+  .vanity-collection-story .vc-static {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vanity-collection-story {
+    height: 420vh;
+    min-height: 2520px;
+  }
+
+  .vanity-collection-story .sc-stage {
+    min-height: 600px;
+    background:
+      radial-gradient(circle at 50% 28%, #fff0f0 0%, #fffdfc 50%, #fff 100%);
+  }
+
+  .vanity-collection-story .sc-stage::before {
+    background-size: 52px 52px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 60%);
+  }
+
+  .vanity-collection-story .sc-stage::after {
+    inset: auto 0 0;
+    width: auto;
+    height: 59%;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 253, 252, 0.82) 19%,
+      #fffdfc 48%,
+      #fffdfc 100%
+    );
+  }
+
+  .vanity-collection-story .sc-load {
+    top: 31%;
+    left: 50%;
+  }
+
+  .vanity-collection-story .vc-skip {
+    top: 72px;
+    right: 16px;
+    min-height: 38px;
+    padding: 7px 11px;
+    font-size: 0.62rem;
+  }
+
+  .vanity-collection-story .vc-progress {
+    top: 126px;
+    right: 18px;
+    left: 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 11px;
+    transform: none;
+  }
+
+  .vanity-collection-story .vc-progress-label {
+    align-self: center;
+    padding: 0;
+    writing-mode: initial;
+  }
+
+  .vanity-collection-story .vc-progress-track {
+    width: auto;
+    min-height: 1px;
+    height: 1px;
+    align-self: center;
+  }
+
+  .vanity-collection-story .vc-progress-track span {
+    transform: scaleX(var(--vc-progress, 0));
+    transform-origin: left;
+  }
+
+  .vanity-collection-story .vc-progress-steps {
+    position: absolute;
+    right: 0;
+    left: 58px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-2px);
+  }
+
+  .vanity-collection-story .vc-progress-steps button span {
+    display: none;
+  }
+
+  .vanity-collection-story .vc-progress-steps button i {
+    width: 5px;
+    height: 5px;
+  }
+
+  .vanity-collection-story .sc-copy {
+    top: auto;
+    right: 20px;
+    bottom: max(30px, calc(18px + env(safe-area-inset-bottom, 0px)));
+    left: 20px;
+    width: auto;
+    min-height: 286px;
+    transform: none;
+  }
+
+  .vanity-collection-story .scb {
+    align-content: end;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .vanity-collection-story .scb h2,
+  .vanity-collection-story .vc-static h2 {
+    max-width: 13ch;
+    font-size: clamp(2rem, 9.8vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .vanity-collection-story .scb > p,
+  .vanity-collection-story .scn > p,
+  .vanity-collection-story .vc-static-copy > p {
+    font-size: 0.84rem;
+    line-height: 1.57;
+  }
+
+  .vanity-collection-story .vc-eyebrow {
+    font-size: 0.62rem;
+  }
+
+  .vanity-collection-story .vc-eyebrow::before {
+    width: 22px;
+  }
+
+  .vanity-collection-story .swrow,
+  .vanity-collection-story .scpick,
+  .vanity-collection-story .scpromise {
+    justify-content: center;
+  }
+
+  .vanity-collection-story .swrow > span {
+    padding-right: 10px;
+    font-size: 0.69rem;
+  }
+
+  .vanity-collection-story .swrow > span > i {
+    width: 19px;
+    height: 19px;
+  }
+
+  .vanity-collection-story .scneeds {
+    min-height: 242px;
+  }
+
+  .vanity-collection-story .scn {
+    align-content: end;
+    justify-items: center;
+  }
+
+  .vanity-collection-story .scn h2 {
+    max-width: 12ch;
+  }
+
+  .vanity-collection-story .scpick button {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 0.7rem;
+  }
+
+  .vanity-collection-story .vc-primary-link,
+  .vanity-collection-story .vc-outline-link {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.66rem;
+  }
+
+  .vanity-collection-story .scpromise {
+    gap: 6px 10px;
+    font-size: 0.62rem;
+  }
+
+  .vanity-collection-story .vc-static {
+    grid-template-columns: 1fr;
+    width: min(100% - 32px, 620px);
+    gap: 30px;
+    padding: 88px 0 42px;
+  }
+
+  .vanity-collection-story.is-static .sc-stage,
+  .vanity-collection-story.is-static .vc-static {
+    min-height: 0;
+  }
+
+  .vanity-collection-story .vc-static-copy {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .vanity-collection-story .vc-static-actions,
+  .vanity-collection-story .vc-static-promises {
+    justify-content: center;
+  }
+
+  .vanity-collection-story .vc-static-visual {
+    order: -1;
+    min-height: 380px;
+    border-radius: 42% 42% 18px 18px;
+  }
+
+  .vanity-collection-story .vc-static-visual img {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 420px) {
+  .vanity-collection-story .sc-copy {
+    right: 14px;
+    bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+    left: 14px;
+  }
+
+  .vanity-collection-story .scb h2,
+  .vanity-collection-story .vc-static h2 {
+    font-size: clamp(1.75rem, 9vw, 2.3rem);
+  }
+
+  .vanity-collection-story .scb > p,
+  .vanity-collection-story .scn > p {
+    max-width: 38ch;
+  }
+
+  .vanity-collection-story .scpromise span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vanity-collection-story *,
+  .vanity-collection-story *::before,
+  .vanity-collection-story *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

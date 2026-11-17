@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.agents/
+.aistudio/
+.tmp-3d-runtime/
+test3d/
+*.zip
+.codex-preview-*

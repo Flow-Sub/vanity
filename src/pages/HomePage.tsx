@@ -1,0 +1,499 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Sparkles, Star, Info } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useLiveProducts, CUSTOMER_REVIEWS } from '../data/products';
+import { ProductCard } from '../components/ProductCard';
+import { FitFinder } from '../components/FitFinder';
+import { QuickViewModal } from '../components/QuickViewModal';
+import { InteractiveComparisonSlider } from '../components/InteractiveComparisonSlider';
+import { ParallaxBanner } from '../components/ParallaxBanner';
+import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
+import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
+import { useCart } from '../context/CartContext';
+import { Product } from '../types/product';
+import { STORE_IMAGE_ASSETS } from '../assets/imageUrls';
+import heroVideo from '../../Commercial_showcasing_bra_produc…_6695ecbd.mp4';
+
+export const HomePage: React.FC = () => {
+  const { addToCart } = useCart();
+  const products = useLiveProducts();
+  const [selectedClaraSize, setSelectedClaraSize] = useState('34B');
+  const [claraAdded, setClaraAdded] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
+  const [showSliderComparison, setShowSliderComparison] = useState(false);
+
+  const fallbackProduct: Product = {
+    id: 'prod-1',
+    name: 'Clara Seamless T-Shirt Bra',
+    slug: 'clara-seamless-tshirt-bra',
+    category: 'padded-tshirt',
+    categoryLabel: 'Padded & T-Shirt',
+    price: 1850,
+    originalPrice: 2250,
+    rating: 4.9,
+    reviewCount: 142,
+    whiteBgImage: STORE_IMAGE_ASSETS.claraWhite,
+    hoverImage: STORE_IMAGE_ASSETS.claraDetail,
+    tagline: 'Signature everyday sculpted lift with invisible contours.',
+    description: 'Everyday comfortable bra engineered for modern styling.',
+    fabric: '85% Micro-Modal Nylon, 15% Spandex blend',
+    coverage: 'Demi Cup',
+    padding: 'Lightly Padded',
+    underwire: 'Wired',
+    availableSizes: ['32B', '34B', '36B', '38B'],
+    colors: [{ name: 'Dusty Rose', hex: '#BA7A83' }],
+    sisterSizes: { '34B': ['32C', '36A'] },
+    inStock: true,
+  };
+
+  const claraProduct =
+    products.find((p) => p.id === 'vanity-clara-contour' || p.id === 'prod-1' || p.name.includes('Clara')) ||
+    products[0] ||
+    fallbackProduct;
+
+  const bestsellers = products.filter((p) => p.bestSeller).slice(0, 4);
+
+  const handleClaraAdd = () => {
+    addToCart(claraProduct, selectedClaraSize, claraProduct.colors[0]?.name);
+    setClaraAdded(true);
+    setTimeout(() => setClaraAdded(false), 2000);
+  };
+
+  const hotspots = [
+    { id: 1, top: '48%', left: '50%', title: 'Zero-Poke Gore', desc: 'Ergonomic center arch prevents painful ribcage pressure' },
+    { id: 2, top: '45%', left: '33%', title: 'Contour Modal Foam', desc: 'Breathable memory cup that adapts to body heat' },
+    { id: 3, top: '22%', left: '78%', title: 'Rose Gold Sliders', desc: '24K coated non-slip hardware that stays locked' },
+    { id: 4, top: '65%', left: '85%', title: 'Anti-Bulge Wings', desc: 'Laser-cut brushed microfiber smooths side & back' },
+  ];
+
+  return (
+    <div className="space-y-20 lg:space-y-28 pb-16 overflow-x-clip">
+      {/* Cinematic video hero */}
+      <section className="relative w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="relative h-[calc(100svh-2rem)] min-h-[650px] max-h-[900px] w-full overflow-hidden bg-[#2A1419]"
+        >
+          <video
+            className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88] contrast-[1.04]"
+            src={heroVideo}
+            poster={STORE_IMAGE_ASSETS.heroEditorial}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Vanity lingerie collection film"
+            onLoadedMetadata={(event) => {
+              event.currentTarget.playbackRate = 0.72;
+            }}
+          />
+
+          {/* A light directional overlay keeps the film bright while preserving text contrast. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#28130f]/58 via-[#3B1D16]/18 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-[#B67B52]/10" />
+
+          <div className="relative z-10 flex h-full items-end px-6 pb-10 pt-28 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-3xl"
+            >
+              <div className="mb-4 inline-flex items-center gap-3 border-y border-[#F3E3CE]/55 py-2 text-[9px] font-semibold uppercase tracking-[0.32em] text-[#F3E3CE] sm:text-[10px]">
+                <span>Vanity</span>
+                <span className="text-[#D9A96B]">✦</span>
+                <span>The New Edit</span>
+              </div>
+
+              <h1 className="max-w-3xl font-serif text-[2.75rem] uppercase leading-[0.94] tracking-[0.015em] text-[#FFF5E8] [text-shadow:0_3px_22px_rgba(24,8,8,0.28)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
+                Timeless comfort.
+              </h1>
+
+              <div className="mt-6 sm:mt-8">
+                <Link
+                  to="/shop"
+                  className="group inline-flex items-center gap-3 border border-[#F3E3CE] bg-[#F3E3CE] px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#4A1820] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white sm:px-7 sm:py-3.5"
+                >
+                  <span>Discover the edit</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Scroll-led 3D collection experience — intentionally flush with the hero */}
+      <div className="!mt-0">
+        <VanityCollectionShowcase />
+      </div>
+
+      {/* Categories Preview */}
+      <section className="max-w-[1440px] mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] text-[#8B1E2F] font-semibold">
+              Curated by Comfort
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#201A1C] font-medium mt-1">
+              Find your <em className="text-[#8B1E2F] italic">everyday match</em>
+            </h2>
+          </div>
+          <Link
+            to="/shop"
+            className="text-xs font-semibold uppercase tracking-wider text-[#6B011B] hover:text-[#8B1E2F] inline-flex items-center gap-1.5 pb-1 border-b border-[#6B011B]/30 hover:border-[#6B011B] transition-colors"
+          >
+            <span>Explore All 6 Categories</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            {
+              title: 'Padded & T-Shirt',
+              desc: 'Seamless, smooth molded lift with no visible lines under lawn & cotton.',
+              category: 'padded-tshirt',
+              img: (products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.claraWhite,
+              badge: 'Most Popular',
+            },
+            {
+              title: 'Daily Cotton Comfort',
+              desc: '100% Breathable combed cotton made for sweltering summer afternoons.',
+              category: 'daily-comfort',
+              img: (products[2] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.cottonWhite,
+              badge: 'Summer Essential',
+            },
+            {
+              title: 'Fancy & Lace',
+              desc: 'Delicate French lace and jewel-toned satin for festive occasions.',
+              category: 'fancy-lace',
+              img: (products[1] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.laceWhite,
+              badge: 'Luxury Edit',
+            },
+            {
+              title: 'Full Support & Lift',
+              desc: 'Cushioned straps and ergonomic side slings for all-day posture support.',
+              category: 'full-support',
+              img: (products[3] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.cottonWhite,
+              badge: 'D+ Cup Specialists',
+            },
+          ].map((cat) => (
+            <Link
+              key={cat.category}
+              to={`/shop?category=${cat.category}`}
+              className="group relative bg-white p-6 rounded-2xl border border-[#6B011B]/10 hover:border-[#6B011B]/30 transition-all duration-300 hover:shadow-xl hover:shadow-[#6B011B]/10 flex flex-col justify-between"
+            >
+              <div className="relative aspect-[4/3] bg-white rounded-xl overflow-hidden mb-4 p-2 flex items-center justify-center">
+                <img
+                  src={cat.img}
+                  alt={cat.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-2 right-2 text-[10px] uppercase tracking-wider font-semibold text-[#8B1E2F] bg-[#FFF8F8] px-2 py-0.5 rounded-sm border border-[#6B011B]/10">
+                  {cat.badge}
+                </span>
+              </div>
+
+              <div>
+                <h3 className="font-serif text-xl font-medium text-[#201A1C] group-hover:text-[#6B011B] transition-colors mb-1.5">
+                  {cat.title}
+                </h3>
+                <p className="text-xs text-[#7A6366] leading-relaxed mb-4">
+                  {cat.desc}
+                </p>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6B011B] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span>Shop Collection</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial Scroll Parallax Banner Section */}
+      <ParallaxBanner />
+
+      {/* Signature Spotlight: The Clara Bra (Interactive Feature Hotspots or Drag Slider) */}
+      <section className="bg-[#F6E3E6]/60 border-y border-[#6B011B]/10 py-16 lg:py-24 px-6 relative overflow-hidden">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left: Dual Showcase image with Interactive Hotspots or Drag Slider */}
+            <div className="lg:col-span-6 relative">
+              <div className="flex items-center justify-between mb-3 text-xs">
+                <span className="text-[#7A6366] font-medium">Interactive Preview:</span>
+                <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#6B011B]/15 shadow-xs">
+                  <button
+                    onClick={() => setShowSliderComparison(false)}
+                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                      !showSliderComparison ? 'bg-[#6B011B] text-white' : 'text-[#7A6366] hover:text-[#201A1C]'
+                    }`}
+                  >
+                    Feature Pins
+                  </button>
+                  <button
+                    onClick={() => setShowSliderComparison(true)}
+                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                      showSliderComparison ? 'bg-[#6B011B] text-white' : 'text-[#7A6366] hover:text-[#201A1C]'
+                    }`}
+                  >
+                    Compare Slider
+                  </button>
+                </div>
+              </div>
+
+              {showSliderComparison ? (
+                <InteractiveComparisonSlider
+                  whiteBgImage={claraProduct.whiteBgImage}
+                  detailImage={claraProduct.hoverImage}
+                  productName={claraProduct.name}
+                />
+              ) : (
+                <div className="relative bg-white rounded-3xl p-6 shadow-xl border border-[#6B011B]/15 overflow-hidden group">
+                  <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-white select-none">
+                    {/* Default White BG Image */}
+                    <img
+                      src={claraProduct.whiteBgImage}
+                      alt="Clara Bra Studio View"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain transition-all duration-700 group-hover:opacity-10"
+                    />
+                    {/* Hover Detail Image */}
+                    <img
+                      src={claraProduct.hoverImage}
+                      alt="Clara Bra Detail View"
+                      referrerPolicy="no-referrer"
+                      className="absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+
+                    {/* Interactive Hotspot Pins */}
+                    {hotspots.map((spot) => (
+                      <div
+                        key={spot.id}
+                        style={{ top: spot.top, left: spot.left }}
+                        className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveHotspot(activeHotspot === spot.id ? null : spot.id)}
+                          className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs transition-all duration-300 shadow-md ${
+                            activeHotspot === spot.id
+                              ? 'bg-[#6B011B] text-white scale-125 ring-2 ring-[#D9A96B]'
+                              : 'bg-white/95 text-[#6B011B] hover:bg-[#6B011B] hover:text-white'
+                          }`}
+                          aria-label={spot.title}
+                        >
+                          +
+                        </button>
+
+                        {/* Hotspot Tooltip */}
+                        {activeHotspot === spot.id && (
+                          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-3 rounded-xl bg-[#201A1C] text-white text-xs shadow-2xl z-30 pointer-events-auto">
+                            <strong className="block text-[#D9A96B] font-serif text-sm">
+                              {spot.title}
+                            </strong>
+                            <span className="text-white/80 text-[11px] leading-tight block mt-0.5">
+                              {spot.desc}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between text-xs text-[#7A6366]">
+                    <span className="flex items-center gap-1.5">
+                      <Info className="w-3.5 h-3.5 text-[#6B011B]" />
+                      <span>Click on <strong>(+) pins</strong> to inspect engineering details</span>
+                    </span>
+                    <span className="text-[#6B011B] font-semibold">Hover to reveal macro view</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Right: Technical Details & Instant Add */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8B1E2F] font-bold">
+                <Sparkles className="w-4 h-4 text-[#C89B58]" />
+                <span>Featured Masterpiece</span>
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#201A1C] leading-tight">
+                The Clara Seamless <br />
+                <em className="text-[#8B1E2F] italic">T-Shirt Bra</em>
+              </h2>
+
+              <p className="text-[#7A6366] text-base leading-relaxed">
+                Tested across thousands of Pakistani women to solve the #1 issue: underwire poking and cup lines under fitted fabrics. Crafted with heat-bonded contour wings and featherweight breathable memory cups.
+              </p>
+
+              {/* Feature Highlights */}
+              <div className="space-y-3 pt-2">
+                {[
+                  'Zero-poke cushioned underwire channels that flex with movement',
+                  'Ultra-smooth cup edges invisible under sheer lawn and shirts',
+                  '100% Cotton-lined underbust prevents sweat irritation and marks',
+                  'Packaged in plain, discreet unmarked brown box',
+                ].map((feat, i) => (
+                  <div key={i} className="flex items-center gap-3 text-sm text-[#201A1C]">
+                    <div className="w-5 h-5 rounded-md bg-[#6B011B] text-white flex items-center justify-center text-xs shrink-0 font-bold">
+                      ✓
+                    </div>
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Size Selector & Add to Bag */}
+              <div className="pt-4 space-y-3">
+                <div className="flex justify-between items-center text-xs font-medium text-[#7A6366]">
+                  <span>Select Size:</span>
+                  <Link to="/size-guide" className="text-[#6B011B] underline hover:text-[#8B1E2F]">
+                    Size Calculator
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {claraProduct.availableSizes.map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setSelectedClaraSize(sz)}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        selectedClaraSize === sz
+                          ? 'bg-[#6B011B] text-white shadow-md scale-105'
+                          : 'bg-white border border-[#6B011B]/20 text-[#201A1C] hover:border-[#6B011B]'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="pt-3 flex items-center gap-4">
+                  <div className="font-serif text-2xl font-bold text-[#6B011B] tabular-nums">
+                    Rs. {claraProduct.price.toLocaleString()}
+                  </div>
+                  <button
+                    onClick={handleClaraAdd}
+                    className="px-8 py-3.5 rounded-full bg-[#6B011B] hover:bg-[#8B1E2F] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-lg shadow-[#6B011B]/20"
+                  >
+                    {claraAdded ? '✓ Added to Your Bag' : 'Add Clara to Bag'}
+                  </button>
+                  <Link
+                    to={`/product/${claraProduct.id}`}
+                    className="text-xs uppercase tracking-wider text-[#6B011B] font-semibold underline hover:text-[#8B1E2F]"
+                  >
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Scroll-led craftsmanship, quality control, packaging and courier story */}
+      <VanityPromiseStory />
+
+      {/* Bestseller Grid with Clean White BG & Hover Swap */}
+      <section className="max-w-[1440px] mx-auto px-6">
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#8B1E2F] font-semibold">
+            Trending in Karachi, Lahore & Islamabad
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#201A1C] mt-1">
+            Loved by <em className="text-[#C89B58] italic font-serif">Thousands</em>
+          </h2>
+          <p className="text-xs text-[#7A6366] mt-2">
+            White-background catalog photography with interactive detail preview on hover.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {bestsellers.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onQuickView={(p) => setQuickViewProduct(p)}
+            />
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            to="/shop"
+            className="px-8 py-3.5 rounded-full border border-[#6B011B] text-[#6B011B] hover:bg-[#6B011B] hover:text-white text-xs font-semibold tracking-wider uppercase transition-colors inline-flex items-center gap-2"
+          >
+            <span>View Complete Bra Catalog</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Interactive Sizing Widget */}
+      <section className="max-w-[1440px] mx-auto px-6">
+        <FitFinder />
+      </section>
+
+      {/* Verified Pakistani Customer Testimonials */}
+      <section className="max-w-[1440px] mx-auto px-6">
+        <div className="text-center max-w-md mx-auto mb-10">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#8B1E2F] font-semibold">
+            Real Reviews
+          </span>
+          <h2 className="font-serif text-3xl font-medium text-[#201A1C] mt-1">
+            Words from our <em className="text-[#8B1E2F] italic">customers</em>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {CUSTOMER_REVIEWS.map((rev) => (
+            <div
+              key={rev.id}
+              className="bg-white p-7 rounded-2xl border border-[#6B011B]/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow"
+            >
+              <div>
+                <div className="flex items-center gap-1 text-[#C89B58] mb-3">
+                  {[...Array(rev.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <h4 className="font-serif text-base font-semibold text-[#201A1C] mb-2">
+                  "{rev.title}"
+                </h4>
+                <p className="text-xs text-[#7A6366] leading-relaxed mb-4">
+                  {rev.comment}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#6B011B]/10 flex justify-between items-center text-xs">
+                <div>
+                  <span className="font-medium text-[#201A1C] block">{rev.userName}</span>
+                  <span className="text-[#7A6366] text-[11px]">{rev.city}</span>
+                </div>
+                <span className="text-[10px] text-[#0E5C3B] bg-emerald-50 px-2 py-0.5 rounded-sm font-medium">
+                  Verified Order
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quick View Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
+    </div>
+  );
+};

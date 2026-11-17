@@ -1,0 +1,1057 @@
+.vanity-promise {
+  --vp-wine: #6b011b;
+  --vp-rose: #8b1e2f;
+  --vp-ink: #201a1c;
+  --vp-muted: #705d61;
+  --vp-blush: #f8e8e9;
+  --vp-line: rgba(107, 1, 27, 0.14);
+  --vp-paper: #fffaf9;
+  --vp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vanity-story-progress: 0;
+  position: relative;
+  height: 1050vh;
+  min-height: 1050vh;
+  color: var(--vp-ink);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(234, 190, 194, 0.28), transparent 27%),
+    linear-gradient(180deg, #fff 0%, #fff9f8 48%, #f8ece9 100%);
+  border-block: 1px solid var(--vp-line);
+  isolation: isolate;
+}
+
+.vanity-promise .q3stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 68% 44%, rgba(255, 255, 255, 0.76), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(252, 244, 242, 0.34));
+}
+
+.vanity-promise .q3stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 27%, transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), transparent 22%);
+  pointer-events: none;
+  content: '';
+}
+
+.vanity-promise .q3stage::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 20%;
+  background: linear-gradient(180deg, transparent, rgba(255, 250, 249, 0.72));
+  pointer-events: none;
+  content: '';
+}
+
+.vanity-promise .q3c {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.vanity-promise .q3load {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  color: var(--vp-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  pointer-events: none;
+}
+
+.vanity-promise .q3load i {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(107, 1, 27, 0.16);
+  border-top-color: var(--vp-wine);
+  border-radius: 50%;
+  animation: vanity-promise-spin 0.9s linear infinite;
+}
+
+.vanity-promise.ready .q3load,
+.vanity-promise--ready .q3load {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@keyframes vanity-promise-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.vanity-promise__progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 8;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(107, 1, 27, 0.09);
+}
+
+.vanity-promise__progress-fill {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #6b011b, #c45f70, #d9a96b);
+  transform: scaleX(var(--vanity-story-progress));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.vanity-promise__skip {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  right: clamp(1rem, 3vw, 3rem);
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 0.9rem;
+  color: var(--vp-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--vp-line);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.vanity-promise__skip:hover,
+.vanity-promise__skip:focus-visible {
+  color: var(--vp-wine);
+  background: #fff;
+  border-color: rgba(107, 1, 27, 0.34);
+  outline: none;
+}
+
+.vanity-promise .q3head {
+  position: absolute;
+  top: max(4.6rem, calc(3.8rem + env(safe-area-inset-top)));
+  right: 1rem;
+  left: 1rem;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.vanity-promise__eyebrow {
+  margin: 0;
+  color: var(--vp-rose);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.vanity-promise .q3head h2,
+.vanity-promise__fallback-header h2 {
+  max-width: 19ch;
+  margin: 0;
+  color: var(--vp-ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3.8vw, 3.45rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.vanity-promise .q3head h2 em,
+.vanity-promise__fallback-header h2 em {
+  color: var(--vp-wine);
+  font-weight: 500;
+}
+
+.vanity-promise__steps {
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 2.6vw, 2.5rem);
+  z-index: 6;
+  transform: translateY(-50%);
+}
+
+.vanity-promise__steps ol {
+  display: grid;
+  gap: 0.24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vanity-promise__steps button {
+  width: 11.5rem;
+  min-height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.62rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  color: rgba(32, 26, 28, 0.5);
+  text-align: right;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.vanity-promise__step-dot {
+  position: relative;
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  order: 2;
+  background: rgba(107, 1, 27, 0.2);
+  border: 1px solid rgba(107, 1, 27, 0.22);
+  border-radius: 50%;
+  transition: transform 0.35s var(--vp-ease), background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vanity-promise__step-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translateX(0.5rem);
+  transition: opacity 0.25s ease, transform 0.35s var(--vp-ease), color 0.25s ease;
+}
+
+.vanity-promise__steps button:hover .vanity-promise__step-label,
+.vanity-promise__steps button:focus-visible .vanity-promise__step-label,
+.vanity-promise__steps button.is-active .vanity-promise__step-label {
+  color: var(--vp-wine);
+  opacity: 1;
+  transform: none;
+}
+
+.vanity-promise__steps button.is-active .vanity-promise__step-dot {
+  background: var(--vp-wine);
+  box-shadow: 0 0 0 0.32rem rgba(107, 1, 27, 0.09);
+  transform: scale(1.15);
+}
+
+.vanity-promise__steps button:focus-visible {
+  outline: 1px solid var(--vp-wine);
+  outline-offset: 0.28rem;
+  border-radius: 0.3rem;
+}
+
+.vanity-promise .q3caps {
+  position: absolute;
+  bottom: max(8vh, 4.5rem);
+  left: clamp(1.5rem, 6vw, 6rem);
+  z-index: 4;
+  width: min(34rem, 39vw);
+  display: grid;
+  pointer-events: none;
+}
+
+.vanity-promise .q3cap {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: start;
+  gap: 0.52rem;
+  margin: 0;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.vanity-promise .q3cap .no {
+  color: var(--vp-rose);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.vanity-promise .q3cap h3 {
+  margin: 0;
+  color: var(--vp-ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.vanity-promise .q3cap > p {
+  max-width: 47ch;
+  margin: 0;
+  color: var(--vp-muted);
+  font-size: clamp(0.88rem, 1.2vw, 1rem);
+  line-height: 1.6;
+}
+
+.vanity-promise .q3op {
+  padding: 0.5rem 0.72rem;
+  color: var(--vp-ink);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.4;
+  background: rgba(248, 232, 233, 0.88);
+  border: 1px solid rgba(107, 1, 27, 0.09);
+  border-radius: 0.65rem;
+}
+
+.vanity-promise .q3cap .ben {
+  max-width: 100%;
+  padding: 0.5rem 0.78rem;
+  color: var(--vp-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--vp-line);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.vanity-promise .q3cap .ben b {
+  color: var(--vp-wine);
+  font-weight: 700;
+}
+
+.vanity-promise .q3end {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  margin-top: 0.2rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.7rem);
+  transition: opacity 0.5s ease, transform 0.5s var(--vp-ease), visibility 0.5s;
+  pointer-events: none;
+}
+
+.vanity-promise .q3end.on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.vanity-promise .q3facts,
+.vanity-promise__fallback-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.vanity-promise .q3facts span,
+.vanity-promise__fallback-facts span {
+  padding: 0.42rem 0.68rem;
+  color: var(--vp-muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  background: var(--vp-blush);
+  border-radius: 999px;
+}
+
+.vanity-promise .q3facts b,
+.vanity-promise__fallback-facts b {
+  color: var(--vp-wine);
+  font-weight: 700;
+}
+
+.vanity-promise .q3cta,
+.vanity-promise__fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+}
+
+.vanity-promise__button {
+  min-height: 2.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.15rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+  border: 1px solid var(--vp-wine);
+  border-radius: 999px;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.35s var(--vp-ease), box-shadow 0.35s ease;
+}
+
+.vanity-promise__button--solid {
+  color: #fff;
+  background: var(--vp-wine);
+  box-shadow: 0 0.8rem 1.6rem rgba(107, 1, 27, 0.18);
+}
+
+.vanity-promise__button--line {
+  color: var(--vp-wine);
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.vanity-promise__button:hover,
+.vanity-promise__button:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.vanity-promise__button--solid:hover,
+.vanity-promise__button--solid:focus-visible {
+  color: #fff;
+  background: var(--vp-rose);
+  box-shadow: 0 1rem 2rem rgba(107, 1, 27, 0.24);
+}
+
+.vanity-promise__button--line:hover,
+.vanity-promise__button--line:focus-visible {
+  color: #fff;
+  background: var(--vp-wine);
+}
+
+.vanity-promise .q3end .note {
+  margin: 0;
+  color: var(--vp-muted);
+  font-size: 0.7rem;
+}
+
+.vanity-promise .q3qc {
+  position: absolute;
+  top: max(7.5rem, calc(6.7rem + env(safe-area-inset-top)));
+  right: clamp(1rem, 4.5vw, 4.5rem);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.42rem;
+  pointer-events: none;
+}
+
+.vanity-promise .q3qc span {
+  padding: 0.42rem 0.72rem;
+  color: var(--vp-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--vp-line);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.96);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.35s ease, transform 0.35s var(--vp-ease), border-color 0.3s ease;
+}
+
+.vanity-promise .q3qc span::before {
+  width: 0.75rem;
+  height: 0.75rem;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 0.38rem;
+  color: #fff;
+  font-size: 0.55rem;
+  line-height: 1;
+  vertical-align: 0.05rem;
+  background: var(--vp-wine);
+  border-radius: 50%;
+  content: '\2713';
+}
+
+.vanity-promise .q3qc span.on {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(139, 30, 47, 0.3);
+}
+
+.vanity-promise .q3stamp {
+  position: absolute;
+  top: 46%;
+  left: 63%;
+  z-index: 5;
+  padding: 0.55rem 1.1rem;
+  color: var(--vp-wine);
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.86);
+  border: 3px double var(--vp-wine);
+  border-radius: 0.55rem;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-9deg) scale(1.5);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+
+.vanity-promise .q3stamp.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-9deg) scale(1);
+}
+
+.vanity-promise .q3drag {
+  position: absolute;
+  top: 62%;
+  left: 63%;
+  z-index: 5;
+  padding: 0.48rem 0.75rem;
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(32, 26, 28, 0.8);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.vanity-promise .q3drag.on {
+  opacity: 1;
+}
+
+.vanity-promise .q3drag span::before {
+  margin-right: 0.4rem;
+  content: '\2194';
+}
+
+.vanity-promise .q3flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vanity-promise__end-anchor {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  outline: none;
+}
+
+.vanity-promise__sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Lightweight version for reduced motion, unavailable WebGL, or load failure. */
+.vanity-promise.is-fallback {
+  height: auto;
+  min-height: 0;
+}
+
+.vanity-promise.is-fallback .q3stage {
+  display: none;
+}
+
+.vanity-promise__fallback {
+  position: relative;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.vanity-promise__fallback::before {
+  position: absolute;
+  top: 5rem;
+  right: 4%;
+  width: min(23rem, 38vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(196, 95, 112, 0.12), transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+  content: '';
+}
+
+.vanity-promise__fallback-header {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.vanity-promise__fallback-header h2 {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 5.5vw, 4.75rem);
+}
+
+.vanity-promise__fallback-intro {
+  max-width: 43rem;
+  margin: 0;
+  color: var(--vp-muted);
+  font-size: clamp(0.98rem, 1.8vw, 1.16rem);
+  line-height: 1.7;
+}
+
+.vanity-promise__fallback-note {
+  width: fit-content;
+  margin: 0.2rem 0 0;
+  padding: 0.52rem 0.75rem;
+  color: var(--vp-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--vp-line);
+  border-radius: 0.55rem;
+}
+
+.vanity-promise__fallback-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  align-items: start;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+.vanity-promise__fallback-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--vp-line);
+}
+
+.vanity-promise__fallback-steps li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--vp-line);
+}
+
+.vanity-promise__fallback-steps li > span {
+  padding-top: 0.15rem;
+  color: var(--vp-rose);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.92rem;
+}
+
+.vanity-promise__fallback-steps h3 {
+  margin: 0 0 0.35rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+}
+
+.vanity-promise__fallback-steps p {
+  max-width: 54ch;
+  margin: 0 0 0.45rem;
+  color: var(--vp-muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.vanity-promise__fallback-steps small {
+  color: var(--vp-wine);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.vanity-promise__fallback-result {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--vp-line);
+  border-radius: 1.6rem;
+  box-shadow: 0 2rem 5rem rgba(107, 1, 27, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.vanity-promise__fallback-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, #fff 0%, #fbefee 52%, #f3dcda 100%);
+  border-radius: 1rem;
+}
+
+.vanity-promise__fallback-image::after {
+  position: absolute;
+  right: 10%;
+  bottom: 9%;
+  left: 10%;
+  height: 13%;
+  background: rgba(107, 1, 27, 0.13);
+  border-radius: 50%;
+  filter: blur(1rem);
+  content: '';
+}
+
+.vanity-promise__fallback-image img {
+  position: relative;
+  z-index: 1;
+  width: min(80%, 20rem);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5rem 1.5rem rgba(107, 1, 27, 0.2));
+}
+
+.vanity-promise__fallback-image > span {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  padding: 0.4rem 0.65rem;
+  color: var(--vp-wine);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--vp-line);
+  border-radius: 999px;
+}
+
+.vanity-promise__fallback-result > h3 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 500;
+}
+
+.vanity-promise__fallback-result > p:not(.vanity-promise__eyebrow) {
+  margin: 0;
+  color: var(--vp-muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+@media (max-width: 980px) {
+  .vanity-promise .q3stage::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), transparent 28%);
+  }
+
+  .vanity-promise .q3caps {
+    right: 1.5rem;
+    bottom: max(2.4rem, env(safe-area-inset-bottom));
+    left: 1.5rem;
+    width: auto;
+    justify-items: center;
+  }
+
+  .vanity-promise .q3cap {
+    max-width: 35rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .vanity-promise .q3cap .ben {
+    background: rgba(255, 255, 255, 0.86);
+  }
+
+  .vanity-promise .q3end {
+    justify-items: center;
+  }
+
+  .vanity-promise .q3facts,
+  .vanity-promise .q3cta {
+    justify-content: center;
+  }
+
+  .vanity-promise__steps {
+    top: 12.4rem;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .vanity-promise__steps ol {
+    grid-template-columns: repeat(8, auto);
+    gap: 0.55rem;
+  }
+
+  .vanity-promise__steps button {
+    width: auto;
+    min-height: 1.4rem;
+    justify-content: center;
+    padding: 0.2rem;
+  }
+
+  .vanity-promise__step-dot {
+    order: initial;
+  }
+
+  .vanity-promise__step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .vanity-promise .q3qc {
+    top: 10.1rem;
+    right: 1rem;
+    left: 1rem;
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+
+  .vanity-promise .q3stamp,
+  .vanity-promise .q3drag {
+    left: 50%;
+  }
+
+  .vanity-promise__fallback-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .vanity-promise__fallback-result {
+    position: static;
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .vanity-promise {
+    height: 800vh;
+    min-height: 800vh;
+  }
+
+  .vanity-promise .q3stage {
+    min-height: 31rem;
+  }
+
+  .vanity-promise .q3stage::after {
+    height: 38%;
+    background: linear-gradient(180deg, transparent, rgba(255, 250, 249, 0.94) 48%);
+  }
+
+  .vanity-promise__skip {
+    top: max(0.8rem, env(safe-area-inset-top));
+    right: 0.75rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.58rem;
+  }
+
+  .vanity-promise .q3head {
+    top: max(3.5rem, calc(2.9rem + env(safe-area-inset-top)));
+    gap: 0.25rem;
+  }
+
+  .vanity-promise__eyebrow {
+    font-size: 0.6rem;
+  }
+
+  .vanity-promise .q3head h2 {
+    max-width: 17ch;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .vanity-promise__steps {
+    top: max(8.6rem, calc(8rem + env(safe-area-inset-top)));
+  }
+
+  .vanity-promise__steps ol {
+    gap: 0.3rem;
+  }
+
+  .vanity-promise__step-dot {
+    width: 0.38rem;
+    height: 0.38rem;
+  }
+
+  .vanity-promise .q3qc {
+    top: max(10.1rem, calc(9.5rem + env(safe-area-inset-top)));
+    gap: 0.25rem;
+  }
+
+  .vanity-promise .q3qc span {
+    padding: 0.31rem 0.48rem;
+    font-size: 0.58rem;
+  }
+
+  .vanity-promise .q3qc span::before {
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-right: 0.25rem;
+    font-size: 0.48rem;
+  }
+
+  .vanity-promise .q3caps {
+    right: 0.9rem;
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    left: 0.9rem;
+  }
+
+  .vanity-promise .q3cap {
+    gap: 0.34rem;
+  }
+
+  .vanity-promise .q3cap .no {
+    font-size: 0.6rem;
+  }
+
+  .vanity-promise .q3cap h3 {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .vanity-promise .q3cap > p {
+    max-width: 38ch;
+    font-size: 0.78rem;
+    line-height: 1.43;
+  }
+
+  .vanity-promise .q3cap .ben {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.66rem;
+  }
+
+  .vanity-promise .q3op {
+    padding: 0.33rem 0.5rem;
+    font-size: 0.65rem;
+  }
+
+  .vanity-promise .q3end {
+    gap: 0.46rem;
+    margin-top: 0;
+  }
+
+  .vanity-promise .q3facts {
+    gap: 0.28rem;
+  }
+
+  .vanity-promise .q3facts span {
+    padding: 0.3rem 0.48rem;
+    font-size: 0.61rem;
+  }
+
+  .vanity-promise .q3cta {
+    gap: 0.4rem;
+  }
+
+  .vanity-promise__button {
+    min-height: 2.25rem;
+    padding: 0.58rem 0.82rem;
+    font-size: 0.58rem;
+  }
+
+  .vanity-promise .q3end .note {
+    display: none;
+  }
+
+  .vanity-promise .q3stamp {
+    top: 44%;
+  }
+
+  .vanity-promise .q3drag {
+    top: 56%;
+  }
+
+  .vanity-promise__fallback {
+    padding: 4.5rem 1.1rem;
+  }
+
+  .vanity-promise__fallback-header h2 {
+    font-size: clamp(2.1rem, 11vw, 3.25rem);
+  }
+
+  .vanity-promise__fallback-header {
+    margin-bottom: 2.7rem;
+  }
+
+  .vanity-promise__fallback-steps li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 1.1rem 0;
+  }
+
+  .vanity-promise__fallback-result {
+    padding: 0.8rem;
+    border-radius: 1.2rem;
+  }
+
+  .vanity-promise__fallback-image {
+    min-height: 15rem;
+  }
+}
+
+@media (max-height: 650px) and (orientation: landscape) {
+  .vanity-promise .q3head {
+    top: 2.4rem;
+    right: auto;
+    left: 2rem;
+    max-width: 24rem;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .vanity-promise .q3head h2 {
+    font-size: 1.5rem;
+  }
+
+  .vanity-promise__steps,
+  .vanity-promise .q3qc {
+    display: none;
+  }
+
+  .vanity-promise .q3caps {
+    bottom: 1rem;
+  }
+
+  .vanity-promise .q3cap h3 {
+    font-size: 1.4rem;
+  }
+
+  .vanity-promise .q3cap > p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vanity-promise *,
+  .vanity-promise *::before,
+  .vanity-promise *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

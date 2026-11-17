@@ -1,0 +1,6 @@
+{
+  "name": "Vanity.pk | Luxury Lingerie & Bras Pakistan",
+  "description": "Pakistan's premier lingerie and bra boutique offering everyday comfort, perfect fits, discreet plain packaging, and nationwide Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

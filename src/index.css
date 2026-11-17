@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Jost', system-ui, sans-serif;
+  
+  --color-crimson: #6B011B;
+  --color-rose: #8B1E2F;
+  --color-blush: #F6E3E6;
+  --color-cream: #FFF8F8;
+  --color-ink: #201A1C;
+  --color-muted: #7A6366;
+  --color-gold: #C89B58;
+  --color-gold-light: #E4BA7D;
+}
+
+:root {
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFF8F8;
+  color: #201A1C;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Subtle luxury pulse for pins and badges */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+/* Luxury card hover */
+.luxury-card {
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+.luxury-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px -10px rgba(107, 1, 27, 0.08);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B1E2F40;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B1E2F80;
+}
+
+/* Continuous marquee banner */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Bell ring shake animation */
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  15%, 45% { transform: rotate(16deg); }
+  30%, 60% { transform: rotate(-16deg); }
+  75% { transform: rotate(6deg); }
+  85% { transform: rotate(-6deg); }
+}
+
+.animate-bell-ring {
+  transform-origin: top center;
+  animation: bellRing 0.85s ease-in-out infinite;
+}
+
+.animate-bell-ring-once {
+  transform-origin: top center;
+  animation: bellRing 0.85s ease-in-out both;
+}
+
+/* Running graph draw animation */
+@keyframes graphDraw {
+  0% { stroke-dashoffset: 600; opacity: 0.3; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.animate-graph-draw {
+  stroke-dasharray: 600;
+  animation: graphDraw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes growBar {
+  0% { transform: scaleY(0.15); transform-origin: bottom; }
+  100% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+.animate-grow-bar {
+  animation: growBar 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slide from left animation */
+@keyframes slideFromLeft {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.animate-slide-from-left {
+  animation: slideFromLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
