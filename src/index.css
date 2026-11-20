@@ -2,6 +2,7 @@
 
 @theme {
   --font-serif: 'Playfair Display', Georgia, serif;
+  --font-fashion: 'Bodoni Moda', Didot, 'Times New Roman', serif;
   --font-sans: 'Jost', system-ui, sans-serif;
   
   --color-crimson: #6B011B;
@@ -27,6 +28,72 @@ body {
 
 h1, h2, h3, .font-serif {
   font-family: var(--font-serif);
+}
+
+.font-fashion {
+  font-family: var(--font-fashion);
+  font-optical-sizing: auto;
+}
+
+/* A restrained version of the reference site's drifting rose-petal effect. */
+.vanity-petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vanity-petal {
+  --petal-sway: 30px;
+  --petal-sway-reverse: -20px;
+  --petal-rotation-quarter: 105deg;
+  --petal-rotation-half: 210deg;
+  --petal-rotation-three-quarter: 315deg;
+  --petal-rotation: 420deg;
+  position: absolute;
+  top: -12vh;
+  height: auto;
+  opacity: 0.42;
+  filter: drop-shadow(0 5px 6px rgba(107, 1, 27, 0.08));
+  animation-name: vanityPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes vanityPetalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--petal-sway), 22vh, 0) rotate(var(--petal-rotation-quarter));
+  }
+  50% {
+    transform: translate3d(var(--petal-sway-reverse), 50vh, 0) rotate(var(--petal-rotation-half));
+  }
+  75% {
+    transform: translate3d(var(--petal-sway), 78vh, 0) rotate(var(--petal-rotation-three-quarter));
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(var(--petal-rotation));
+  }
+}
+
+@media (max-width: 720px) {
+  .vanity-petal:nth-child(n + 8) {
+    display: none;
+  }
+
+  .vanity-petal {
+    opacity: 0.34;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vanity-petal-layer {
+    display: none;
+  }
 }
 
 /* Subtle luxury pulse for pins and badges */

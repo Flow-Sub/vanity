@@ -10,6 +10,8 @@ import { InteractiveComparisonSlider } from '../components/InteractiveComparison
 import { ParallaxBanner } from '../components/ParallaxBanner';
 import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
 import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
+import { FlowerPetalEffect } from '../components/home/FlowerPetalEffect';
+import { WhyWomenChooseVanity } from '../components/home/WhyWomenChooseVanity';
 import { useCart } from '../context/CartContext';
 import { Product } from '../types/product';
 import { STORE_IMAGE_ASSETS } from '../assets/imageUrls';
@@ -70,6 +72,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="space-y-20 lg:space-y-28 pb-16 overflow-x-clip">
+      <FlowerPetalEffect />
+
       {/* Cinematic video hero */}
       <section className="relative w-full">
         <motion.div
@@ -110,7 +114,7 @@ export const HomePage: React.FC = () => {
                 <span>The New Edit</span>
               </div>
 
-              <h1 className="max-w-3xl font-serif text-[2.75rem] uppercase leading-[0.94] tracking-[0.015em] text-[#FFF5E8] [text-shadow:0_3px_22px_rgba(24,8,8,0.28)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
+              <h1 className="font-fashion max-w-3xl text-[2.75rem] leading-[0.94] tracking-[-0.02em] text-[#FFF5E8] [text-shadow:0_3px_22px_rgba(24,8,8,0.28)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
                 Timeless comfort.
               </h1>
 
@@ -438,6 +442,9 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      {/* Editorial feature cards adapted from the standalone Vanity concept */}
+      <WhyWomenChooseVanity />
 
       {/* Interactive Sizing Widget */}
       <section className="max-w-[1440px] mx-auto px-6">
