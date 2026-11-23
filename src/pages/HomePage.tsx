@@ -8,14 +8,14 @@ import { FitFinder } from '../components/FitFinder';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { InteractiveComparisonSlider } from '../components/InteractiveComparisonSlider';
 import { ParallaxBanner } from '../components/ParallaxBanner';
-import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
-import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
+// import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
+// import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
 import { FlowerPetalEffect } from '../components/home/FlowerPetalEffect';
 import { WhyWomenChooseVanity } from '../components/home/WhyWomenChooseVanity';
 import { useCart } from '../context/CartContext';
 import { Product } from '../types/product';
 import { STORE_IMAGE_ASSETS } from '../assets/imageUrls';
-import heroVideo from '../../Commercial_showcasing_bra_produc…_6695ecbd.mp4';
+// import heroVideo from '../../Commercial_showcasing_bra_produc…_6695ecbd.mp4';
 
 export const HomePage: React.FC = () => {
   const { addToCart } = useCart();
@@ -82,6 +82,14 @@ export const HomePage: React.FC = () => {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="relative h-[calc(100svh-2rem)] min-h-[650px] max-h-[900px] w-full overflow-hidden bg-[#2A1419]"
         >
+          <img
+            className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88] contrast-[1.04]"
+            src={STORE_IMAGE_ASSETS.heroEditorial}
+            alt="Vanity lingerie collection"
+            fetchPriority="high"
+          />
+
+          {/* Video temporarily disabled; keep this block ready to restore later.
           <video
             className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88] contrast-[1.04]"
             src={heroVideo}
@@ -96,6 +104,7 @@ export const HomePage: React.FC = () => {
               event.currentTarget.playbackRate = 0.72;
             }}
           />
+          */}
 
           {/* A light directional overlay keeps the film bright while preserving text contrast. */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#28130f]/58 via-[#3B1D16]/18 to-transparent" />
@@ -115,7 +124,8 @@ export const HomePage: React.FC = () => {
               </div>
 
               <h1 className="font-fashion max-w-3xl text-[2.75rem] leading-[0.94] tracking-[-0.02em] text-[#FFF5E8] [text-shadow:0_3px_22px_rgba(24,8,8,0.28)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
-                Timeless comfort.
+                <span className="block">Comfort,</span>
+                <span className="block">naturally.</span>
               </h1>
 
               <div className="mt-6 sm:mt-8">
@@ -133,9 +143,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Scroll-led 3D collection experience — intentionally flush with the hero */}
+      {/* Temporarily disabled.
       <div className="!mt-0">
         <VanityCollectionShowcase />
       </div>
+      */}
 
       {/* Categories Preview */}
       <section className="max-w-[1440px] mx-auto px-6">
@@ -406,7 +418,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Scroll-led craftsmanship, quality control, packaging and courier story */}
+      {/* Temporarily disabled.
       <VanityPromiseStory />
+      */}
 
       {/* Bestseller Grid with Clean White BG & Hover Swap */}
       <section className="max-w-[1440px] mx-auto px-6">
