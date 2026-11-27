@@ -7,7 +7,6 @@ import { ProductCard } from '../components/ProductCard';
 import { FitFinder } from '../components/FitFinder';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { InteractiveComparisonSlider } from '../components/InteractiveComparisonSlider';
-import { ParallaxBanner } from '../components/ParallaxBanner';
 // import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
 // import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
 import { FlowerPetalEffect } from '../components/home/FlowerPetalEffect';
@@ -57,6 +56,41 @@ export const HomePage: React.FC = () => {
 
   const bestsellers = products.filter((p) => p.bestSeller).slice(0, 4);
 
+  const everydayMatchCategories = [
+    {
+      title: 'Padded & T-Shirt',
+      eyebrow: 'Smooth under everything',
+      category: 'padded-tshirt',
+      product: products.find((product) => product.category === 'padded-tshirt'),
+      image: STORE_IMAGE_ASSETS.claraWhite,
+      hoverImage: STORE_IMAGE_ASSETS.claraDetail,
+    },
+    {
+      title: 'Daily Cotton Comfort',
+      eyebrow: 'Light, breathable, effortless',
+      category: 'daily-comfort',
+      product: products.find((product) => product.category === 'daily-comfort'),
+      image: STORE_IMAGE_ASSETS.cottonWhite,
+      hoverImage: STORE_IMAGE_ASSETS.cottonDetail,
+    },
+    {
+      title: 'Fancy & Lace',
+      eyebrow: 'A little more special',
+      category: 'fancy-lace',
+      product: products.find((product) => product.category === 'fancy-lace'),
+      image: STORE_IMAGE_ASSETS.laceWhite,
+      hoverImage: STORE_IMAGE_ASSETS.laceDetail,
+    },
+    {
+      title: 'Full Support & Lift',
+      eyebrow: 'Sculpted all-day support',
+      category: 'full-support',
+      product: products.find((product) => product.category === 'full-support'),
+      image: STORE_IMAGE_ASSETS.supportWhite,
+      hoverImage: STORE_IMAGE_ASSETS.supportDetail,
+    },
+  ];
+
   const handleClaraAdd = () => {
     addToCart(claraProduct, selectedClaraSize, claraProduct.colors[0]?.name);
     setClaraAdded(true);
@@ -75,7 +109,7 @@ export const HomePage: React.FC = () => {
       <FlowerPetalEffect />
 
       {/* Cinematic video hero */}
-      <section className="relative w-full">
+      <section className="relative w-full" style={{ marginBlockEnd: 0 }}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -83,9 +117,9 @@ export const HomePage: React.FC = () => {
           className="relative h-[calc(100svh-2rem)] min-h-[650px] max-h-[900px] w-full overflow-hidden bg-[#2A1419]"
         >
           <img
-            className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88] contrast-[1.04]"
-            src={STORE_IMAGE_ASSETS.heroEditorial}
-            alt="Vanity lingerie collection"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_42%] saturate-[0.9] contrast-[1.03]"
+            src={STORE_IMAGE_ASSETS.heroEditorialPexels}
+            alt="Woman wearing a soft beige lingerie set for the Vanity new edit"
             fetchPriority="high"
           />
 
@@ -106,9 +140,9 @@ export const HomePage: React.FC = () => {
           />
           */}
 
-          {/* A light directional overlay keeps the film bright while preserving text contrast. */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#28130f]/58 via-[#3B1D16]/18 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-[#B67B52]/10" />
+          {/* Directional overlays preserve the soft editorial image while keeping the copy legible. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#281016]/80 via-[#3B1D16]/38 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/42 via-transparent to-[#B67B52]/8" />
 
           <div className="relative z-10 flex h-full items-end px-6 pb-10 pt-28 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
             <motion.div
@@ -149,93 +183,81 @@ export const HomePage: React.FC = () => {
       </div>
       */}
 
-      {/* Categories Preview */}
-      <section className="max-w-[1440px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
-          <div>
-            <span className="text-xs uppercase tracking-[0.2em] text-[#8B1E2F] font-semibold">
-              Curated by Comfort
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#201A1C] font-medium mt-1">
-              Find your <em className="text-[#8B1E2F] italic">everyday match</em>
-            </h2>
+      {/* Full-bleed category collage */}
+      <section
+        className="relative !mt-0 w-full overflow-hidden bg-[#201A1C]"
+        aria-labelledby="everyday-match-title"
+        style={{ marginBlockStart: 0, marginBlockEnd: 0 }}
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-black/65 via-black/20 to-transparent px-6 pb-14 pt-7 text-white sm:px-10 sm:pb-16 sm:pt-8 lg:px-16">
+          <div className="flex items-start justify-between gap-6">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F3E3CE] sm:text-xs">
+                Curated by comfort
+              </span>
+              <h2
+                id="everyday-match-title"
+                className="mt-1.5 max-w-xl font-serif text-2xl font-medium leading-tight text-white sm:text-4xl lg:text-5xl"
+              >
+                Find your <em className="font-normal text-[#F3C9C2]">everyday match</em>
+              </h2>
+            </div>
+
+            <Link
+              to="/shop"
+              className="group pointer-events-auto hidden items-center gap-2 border-b border-white/45 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-white sm:inline-flex"
+            >
+              <span>Explore all categories</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
           </div>
-          <Link
-            to="/shop"
-            className="text-xs font-semibold uppercase tracking-wider text-[#6B011B] hover:text-[#8B1E2F] inline-flex items-center gap-1.5 pb-1 border-b border-[#6B011B]/30 hover:border-[#6B011B] transition-colors"
-          >
-            <span>Explore All 6 Categories</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              title: 'Padded & T-Shirt',
-              desc: 'Seamless, smooth molded lift with no visible lines under lawn & cotton.',
-              category: 'padded-tshirt',
-              img: (products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.claraWhite,
-              badge: 'Most Popular',
-            },
-            {
-              title: 'Daily Cotton Comfort',
-              desc: '100% Breathable combed cotton made for sweltering summer afternoons.',
-              category: 'daily-comfort',
-              img: (products[2] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.cottonWhite,
-              badge: 'Summer Essential',
-            },
-            {
-              title: 'Fancy & Lace',
-              desc: 'Delicate French lace and jewel-toned satin for festive occasions.',
-              category: 'fancy-lace',
-              img: (products[1] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.laceWhite,
-              badge: 'Luxury Edit',
-            },
-            {
-              title: 'Full Support & Lift',
-              desc: 'Cushioned straps and ergonomic side slings for all-day posture support.',
-              category: 'full-support',
-              img: (products[3] || products[0] || {}).whiteBgImage || STORE_IMAGE_ASSETS.cottonWhite,
-              badge: 'D+ Cup Specialists',
-            },
-          ].map((cat) => (
-            <Link
-              key={cat.category}
-              to={`/shop?category=${cat.category}`}
-              className="group relative bg-white p-6 rounded-2xl border border-[#6B011B]/10 hover:border-[#6B011B]/30 transition-all duration-300 hover:shadow-xl hover:shadow-[#6B011B]/10 flex flex-col justify-between"
-            >
-              <div className="relative aspect-[4/3] bg-white rounded-xl overflow-hidden mb-4 p-2 flex items-center justify-center">
-                <img
-                  src={cat.img}
-                  alt={cat.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute top-2 right-2 text-[10px] uppercase tracking-wider font-semibold text-[#8B1E2F] bg-[#FFF8F8] px-2 py-0.5 rounded-sm border border-[#6B011B]/10">
-                  {cat.badge}
-                </span>
-              </div>
+        <div className="grid grid-cols-1 sm:h-[1100px] sm:grid-cols-2 lg:h-[min(135svh,1280px)]">
+          {everydayMatchCategories.map((category) => {
+            const image = category.product?.whiteBgImage || category.image;
+            const hoverImage = category.product?.hoverImage || category.hoverImage;
 
-              <div>
-                <h3 className="font-serif text-xl font-medium text-[#201A1C] group-hover:text-[#6B011B] transition-colors mb-1.5">
-                  {cat.title}
-                </h3>
-                <p className="text-xs text-[#7A6366] leading-relaxed mb-4">
-                  {cat.desc}
-                </p>
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#6B011B] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  <span>Shop Collection</span>
-                  <span>&rarr;</span>
+            return (
+              <Link
+                key={category.category}
+                to={`/shop?category=${category.category}`}
+                className="group relative min-h-[66svh] overflow-hidden bg-white focus-visible:z-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:min-h-0"
+                aria-label={`Shop ${category.title}`}
+              >
+                <img
+                  src={image}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] group-hover:opacity-0 group-focus-visible:scale-[1.035] group-focus-visible:opacity-0"
+                />
+                <img
+                  src={hoverImage}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full scale-[1.04] object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1D0B10]/82 via-transparent to-black/10 transition-colors duration-500 group-hover:from-[#1D0B10]/92" />
+
+                <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 px-6 pb-7 pt-24 text-white sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F3E3CE]">
+                      {category.eyebrow}
+                    </p>
+                    <h3 className="mt-2 max-w-sm font-serif text-2xl font-medium leading-tight sm:text-3xl lg:text-4xl">
+                      {category.title}
+                    </h3>
+                  </div>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/55 bg-black/10 backdrop-blur-sm transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#4A1820] group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-[#4A1820]">
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
+                  </span>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </section>
-
-      {/* Editorial Scroll Parallax Banner Section */}
-      <ParallaxBanner />
 
       {/* Signature Spotlight: The Clara Bra (Interactive Feature Hotspots or Drag Slider) */}
       <section className="bg-[#F6E3E6]/60 border-y border-[#6B011B]/10 py-16 lg:py-24 px-6 relative overflow-hidden">

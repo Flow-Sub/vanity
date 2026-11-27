@@ -13,6 +13,9 @@ import supportDetail from './images/bra_support_detail_1792335899785.jpg';
 import supportWhite from './images/bra_support_white_bg_1792335898126.jpg';
 import packagingBox from './images/discreet_packaging_box_1792499602393.jpg';
 import heroEditorial from './images/hero_lingerie_editorial_1792335880077.jpg';
+// Free Pexels editorial by Anna Chernysheva:
+// https://www.pexels.com/photo/woman-wearing-beige-brassiere-2309344/
+import heroEditorialPexels from './images/hero_editorial_pexels_anna_chernysheva.jpg';
 
 /**
  * Vite-processed URLs for images that ship with the storefront.
@@ -36,6 +39,7 @@ export const STORE_IMAGE_ASSETS = {
   supportWhite,
   packagingBox,
   heroEditorial,
+  heroEditorialPexels,
 } as const;
 
 const LEGACY_LOCAL_IMAGE_URLS: Record<string, string> = {
