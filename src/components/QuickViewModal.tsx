@@ -53,7 +53,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-3xl bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-hidden z-10 p-6 md:p-8"
+          className="relative w-full max-w-3xl max-h-[90dvh] bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-y-auto overscroll-contain z-10 p-5 md:p-8"
         >
           {/* Close button */}
           <button

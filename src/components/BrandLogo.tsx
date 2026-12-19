@@ -49,7 +49,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           src={logoUrl}
           alt={`${brandName} Lingerie`}
           onError={() => setImgError(true)}
-          className={`h-9 sm:h-10 w-auto max-w-[200px] object-contain transition-all duration-300 group-hover:brightness-105 drop-shadow-xs ${
+          className={`h-9 sm:h-10 w-auto max-w-[120px] sm:max-w-[180px] object-contain transition-all duration-300 group-hover:brightness-105 drop-shadow-xs ${
             isLight ? 'brightness-110 drop-shadow-[0_2px_8px_rgba(255,255,255,0.2)]' : ''
           }`}
         />

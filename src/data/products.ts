@@ -35,6 +35,9 @@ export function adminProductToStorefrontProduct(ap: AdminProduct): Product {
   const categoryKey = (ap.category as BraCategory) || 'padded-tshirt';
   const categoryLabel = ap.categoryLabel || defaultLabels[categoryKey] || 'Bras & Essentials';
   const slug = ap.slug || ap.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  // Stable catalog defaults: use the complete ID so products sharing a prefix differ.
+  const productSeed = Array.from(ap.id).reduce((seed, character) =>
+    (seed * 31 + character.charCodeAt(0)) >>> 0, 0);
 
   return {
     id: ap.id,
@@ -44,8 +47,8 @@ export function adminProductToStorefrontProduct(ap: AdminProduct): Product {
     categoryLabel,
     price: ap.price,
     originalPrice: ap.originalPrice,
-    rating: 4.9,
-    reviewCount: 42 + (Math.abs(ap.id.charCodeAt(0) * 11) % 180),
+    rating: [4.7, 4.8, 4.9, 5.0][productSeed % 4],
+    reviewCount: 42 + (productSeed % 180),
     whiteBgImage: resolveStoreImageUrl(ap.whiteBgImage, STORE_IMAGE_ASSETS.claraWhite),
     hoverImage: resolveStoreImageUrl(
       ap.hoverImage || ap.whiteBgImage,

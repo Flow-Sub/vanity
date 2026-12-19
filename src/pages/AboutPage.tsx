@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Heart, Sparkles, CheckCircle2, Lock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { HERO_IMAGE } from '../data/products';
+import { STORE_IMAGE_ASSETS } from '../assets/imageUrls';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -41,8 +41,8 @@ export const AboutPage: React.FC = () => {
         <div className="lg:col-span-6 relative">
           <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border border-[#6B011B]/15 aspect-[4/3]">
             <img
-              src={HERO_IMAGE}
-              alt="Vanity.pk Brand Story"
+              src={STORE_IMAGE_ASSETS.brandStoryBurgundy}
+              alt="Redefining intimates in burgundy and lace, by Vanity"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />

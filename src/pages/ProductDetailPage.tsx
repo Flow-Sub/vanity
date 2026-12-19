@@ -68,7 +68,7 @@ export const ProductDetailPage: React.FC = () => {
   const relatedProducts = liveProducts.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-6 py-8">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8">
       {/* Back button & Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-[#7A6366] mb-8">
         <button
@@ -94,7 +94,7 @@ export const ProductDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
         {/* Gallery Column (Sticky left) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap gap-2 items-center justify-between text-xs">
             <span className="text-[#7A6366] font-medium">Visual Mode:</span>
             <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#6B011B]/15 shadow-xs">
               <button
@@ -147,7 +147,7 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               {/* Interactive Dual View Thumbnails */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <button
                   onClick={() => setSelectedImageMode('white')}
                   className={`p-3 rounded-2xl bg-white border text-left transition-all flex items-center gap-3 ${
@@ -366,7 +366,7 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Tabs: Description, Fabric & Care, Discreet Shipping Policy */}
       <div className="bg-white rounded-3xl p-8 border border-[#6B011B]/10 shadow-sm mb-20 space-y-6">
-        <div className="flex border-b border-[#6B011B]/10 gap-8">
+        <div className="flex flex-wrap border-b border-[#6B011B]/10 gap-x-4 sm:gap-x-8 gap-y-2">
           {[
             { id: 'fabric', label: 'Description & Fabric' },
             { id: 'delivery', label: 'Pakistani Shipping & Returns' },

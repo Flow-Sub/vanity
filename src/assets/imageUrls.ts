@@ -24,6 +24,9 @@ import heroEditorialPexels from './images/hero_editorial_pexels_anna_chernysheva
  * imports so production builds fingerprint and emit the files correctly.
  */
 export const STORE_IMAGE_ASSETS = {
+  heroLaceMobile: 'https://jcehpkdtblbubrjtoeeh.supabase.co/storage/v1/object/public/Vanity/homepage/elegant-lace-mobile-hero.png',
+  brandStoryBurgundy: 'https://jcehpkdtblbubrjtoeeh.supabase.co/storage/v1/object/public/Vanity/homepage/redefining-intimates-burgundy-lace.png',
+  heroLacePedestals: 'https://jcehpkdtblbubrjtoeeh.supabase.co/storage/v1/object/public/Vanity/homepage/luxury-lace-cream-pedestals.png',
   angelaAvatar,
   claraDetail,
   claraWhite,

@@ -70,14 +70,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             : 'sticky top-0 z-40 bg-[#FFF8F8]/95 backdrop-blur-md border-b border-[#6B011B]/10 transition-colors duration-300'
         }
       >
-        <div className="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between gap-8">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <div className="flex items-center shrink-0">
             <BrandLogo variant={overlay ? 'light' : 'dark'} />
           </div>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium tracking-wide">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
           </nav>
 
           {/* Zone 3: Actions */}
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             {/* Search Trigger */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             {/* Admin Portal Quick Link */}
             <Link
               to="/admin"
-              className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+              className={`hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                 overlay
                   ? 'border-white/35 text-white hover:bg-white/15'
                   : 'border-[#6B011B]/20 text-[#6B011B] hover:bg-[#6B011B]/10'
@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             {/* Cart Button */}
             <button
               onClick={openCart}
-              className={`relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs tracking-wider uppercase font-medium transition-all duration-200 shadow-sm ${
+              className={`relative flex min-h-11 items-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-full text-xs tracking-wider uppercase font-medium transition-all duration-200 shadow-sm ${
                 overlay
                   ? 'bg-white text-[#6B011B] hover:bg-[#FFF2F3] shadow-black/15'
                   : 'bg-[#6B011B] text-white hover:bg-[#8B1E2F] shadow-[#6B011B]/20'
@@ -164,10 +164,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-2 focus:outline-none transition-colors ${
+              className={`lg:hidden p-2 focus:outline-none transition-colors ${
                 overlay ? 'text-white hover:text-white/75' : 'text-[#201A1C] hover:text-[#6B011B]'
               }`}
               aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -199,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#6B011B]/10 bg-[#FFF8F8] px-6 py-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2">
+          <div className="lg:hidden max-h-[calc(100dvh-100px)] overflow-y-auto border-t border-[#6B011B]/10 bg-[#FFF8F8] px-6 py-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2">
             <div className="flex flex-col space-y-3">
               {navLinks.map((link) => (
                 <Link

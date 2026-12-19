@@ -19,7 +19,7 @@ export const FitFinder: React.FC<FitFinderProps> = ({ compact = false }) => {
   const sisterLoose = cupIndex > 0 ? `${band + 2}${cups[cupIndex - 1]}` : null;
 
   return (
-    <div className={`rounded-3xl bg-[#201A1C] text-[#FFF8F8] p-8 md:p-12 relative overflow-hidden shadow-2xl ${compact ? '' : 'my-12'}`}>
+    <div className={`rounded-3xl bg-[#201A1C] text-[#FFF8F8] p-4 sm:p-8 md:p-12 relative overflow-hidden shadow-2xl ${compact ? '' : 'my-6 sm:my-12'}`}>
       {/* Background glow */}
       <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#6B011B]/40 blur-3xl pointer-events-none" />
       <div className="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-[#8B1E2F]/20 blur-3xl pointer-events-none" />
@@ -51,7 +51,7 @@ export const FitFinder: React.FC<FitFinderProps> = ({ compact = false }) => {
         </div>
 
         {/* Right Column: Interactive Chips & Output */}
-        <div className="lg:col-span-6 bg-white/5 p-6 md:p-8 rounded-2xl border border-white/10 backdrop-blur-md space-y-6">
+        <div className="min-w-0 lg:col-span-6 bg-white/5 p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 backdrop-blur-md space-y-6">
           {/* Band Size Picker */}
           <div>
             <div className="flex justify-between items-center mb-2.5">

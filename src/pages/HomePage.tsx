@@ -105,157 +105,89 @@ export const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-20 lg:space-y-28 pb-16 overflow-x-clip">
+    <div className="space-y-14 sm:space-y-20 lg:space-y-28 pb-16 overflow-x-clip">
       <FlowerPetalEffect />
 
-      {/* Cinematic video hero */}
+      {/* Cream pedestal editorial hero */}
       <section className="relative w-full" style={{ marginBlockEnd: 0 }}>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-[calc(100svh-2rem)] min-h-[650px] max-h-[900px] w-full overflow-hidden bg-[#2A1419]"
-        >
-          <img
-            className="absolute inset-0 h-full w-full object-cover object-[50%_42%] saturate-[0.9] contrast-[1.03]"
-            src={STORE_IMAGE_ASSETS.heroEditorialPexels}
-            alt="Woman wearing a soft beige lingerie set for the Vanity new edit"
-            fetchPriority="high"
-          />
-
-          {/* Video temporarily disabled; keep this block ready to restore later.
-          <video
-            className="absolute inset-0 h-full w-full object-cover object-center saturate-[0.88] contrast-[1.04]"
-            src={heroVideo}
-            poster={STORE_IMAGE_ASSETS.heroEditorial}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Vanity lingerie collection film"
-            onLoadedMetadata={(event) => {
-              event.currentTarget.playbackRate = 0.72;
-            }}
-          />
-          */}
-
-          {/* Directional overlays preserve the soft editorial image while keeping the copy legible. */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#281016]/80 via-[#3B1D16]/38 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/42 via-transparent to-[#B67B52]/8" />
-
-          <div className="relative z-10 flex h-full items-end px-6 pb-10 pt-28 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-3xl"
-            >
-              <div className="mb-4 inline-flex items-center gap-3 border-y border-[#F3E3CE]/55 py-2 text-[9px] font-semibold uppercase tracking-[0.32em] text-[#F3E3CE] sm:text-[10px]">
-                <span>Vanity</span>
-                <span className="text-[#D9A96B]">✦</span>
-                <span>The New Edit</span>
-              </div>
-
-              <h1 className="font-fashion max-w-3xl text-[2.75rem] leading-[0.94] tracking-[-0.02em] text-[#FFF5E8] [text-shadow:0_3px_22px_rgba(24,8,8,0.28)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
-                <span className="block">Comfort,</span>
-                <span className="block">naturally.</span>
-              </h1>
-
-              <div className="mt-6 sm:mt-8">
-                <Link
-                  to="/shop"
-                  className="group inline-flex items-center gap-3 border border-[#F3E3CE] bg-[#F3E3CE] px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#4A1820] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white sm:px-7 sm:py-3.5"
-                >
-                  <span>Discover the edit</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
+        <div className="relative isolate flex flex-col w-full overflow-hidden bg-[#F3E2D2] lg:block lg:min-h-[620px] lg:h-[85svh] lg:max-h-[900px]">
+          <picture className="order-2 block aspect-[2/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto">
+            <source media="(max-width: 639px)" srcSet={STORE_IMAGE_ASSETS.heroLaceMobile} width={1024} height={1536} />
+            <img
+              className="block h-full w-full object-cover object-center"
+              src={STORE_IMAGE_ASSETS.heroLacePedestals}
+              alt="Black, peach and ivory lace bras arranged on cream pedestals with burgundy silk and flowers"
+              fetchPriority="high"
+              width={1672}
+              height={941}
+            />
+          </picture>
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F8EDE1]/90 via-[#F8EDE1]/20 to-transparent lg:block" />
+          <div className="relative z-10 order-1 mx-auto flex w-full max-w-[1600px] px-5 pb-7 pt-24 sm:px-10 sm:pb-9 sm:pt-28 lg:h-full lg:min-h-[inherit] lg:items-center lg:px-16 lg:py-24 xl:px-20">
+            <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-[480px] lg:max-w-[42%] text-[#521426]">
+              <p className="mb-4 sm:mb-6 flex items-center gap-3 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.23em]"><span className="h-px w-6 shrink-0 bg-[#78243C]/60" />The softer side of everyday</p>
+              <h1 className="font-fashion text-[clamp(3rem,13vw,4.5rem)] leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[clamp(4rem,6.2vw,6rem)]">Comfort,<br /><span className="italic">naturally.</span></h1>
+              <p className="mt-5 max-w-[280px] text-sm leading-7 text-[#684B46] sm:mt-7 sm:max-w-[320px] sm:text-base">Beautiful lace. A softer embrace. Find the pieces that feel like you.</p>
+              <Link to="/shop" className="group mt-7 inline-flex items-center gap-7 bg-[#64172D] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FFF6EA] transition-colors hover:bg-[#421020] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#64172D] sm:mt-9">
+                Discover the edit<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      {/* Scroll-led 3D collection experience — intentionally flush with the hero */}
-      {/* Temporarily disabled.
-      <div className="!mt-0">
-        <VanityCollectionShowcase />
-      </div>
-      */}
-
-      {/* Full-bleed category collage */}
-      <section
-        className="relative !mt-0 w-full overflow-hidden bg-[#201A1C]"
-        aria-labelledby="everyday-match-title"
-        style={{ marginBlockStart: 0, marginBlockEnd: 0 }}
-      >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-black/65 via-black/20 to-transparent px-6 pb-14 pt-7 text-white sm:px-10 sm:pb-16 sm:pt-8 lg:px-16">
-          <div className="flex items-start justify-between gap-6">
-            <div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F3E3CE] sm:text-xs">
-                Curated by comfort
-              </span>
-              <h2
-                id="everyday-match-title"
-                className="mt-1.5 max-w-xl font-serif text-2xl font-medium leading-tight text-white sm:text-4xl lg:text-5xl"
-              >
-                Find your <em className="font-normal text-[#F3C9C2]">everyday match</em>
-              </h2>
-            </div>
-
-            <Link
-              to="/shop"
-              className="group pointer-events-auto hidden items-center gap-2 border-b border-white/45 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-white sm:inline-flex"
-            >
-              <span>Explore all categories</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+      <section className="!mt-0 border-b border-[#6B011B]/10 bg-[#FFFDF9] px-4 py-4 sm:px-10 sm:py-5" style={{ marginBlockEnd: 0 }} aria-label="The Vanity promise">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="mb-3 text-center text-[9px] font-semibold uppercase tracking-[0.24em] text-[#956D5E]">Comfort comes first. Always.</p>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4">
+            {[
+              { seal: 'IN HOUSE', title: 'Our own manufacturing', detail: 'Care in every stitch' },
+              { seal: '100%', title: '100% comfort focused', detail: 'Softness for your everyday' },
+              { seal: 'COD', title: 'Shop with confidence', detail: 'Cash on delivery across Pakistan' },
+              { seal: 'PRIVATE', title: 'Your privacy, protected', detail: 'Plain, discreet packaging' },
+            ].map(({ seal, title, detail }) => (
+              <div key={title} className="flex min-w-0 flex-col items-center gap-1 text-center">
+                <div className="relative mb-1 flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-double border-[#B08A45] bg-[#FCF5E3] shadow-sm" aria-hidden="true">
+                  <span className="text-[9px] font-bold tracking-wide text-[#73501D]">{seal}</span>
+                  <img src="/assets/trust/check-seal.svg" alt="" width={20} height={20} className="absolute -bottom-0.5 -right-1 h-5 w-5 rounded-full bg-white" />
+                </div>
+                <h3 className="text-xs font-semibold text-[#521426] sm:text-sm">{title}</h3>
+                <p className="text-[10px] leading-4 text-[#806B64]">{detail}</p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 sm:h-[1100px] sm:grid-cols-2 lg:h-[min(135svh,1280px)]">
-          {everydayMatchCategories.map((category) => {
-            const image = category.product?.whiteBgImage || category.image;
-            const hoverImage = category.product?.hoverImage || category.hoverImage;
-
-            return (
-              <Link
-                key={category.category}
-                to={`/shop?category=${category.category}`}
-                className="group relative min-h-[66svh] overflow-hidden bg-white focus-visible:z-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:min-h-0"
-                aria-label={`Shop ${category.title}`}
-              >
-                <img
-                  src={image}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] group-hover:opacity-0 group-focus-visible:scale-[1.035] group-focus-visible:opacity-0"
-                />
-                <img
-                  src={hoverImage}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 h-full w-full scale-[1.04] object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1D0B10]/82 via-transparent to-black/10 transition-colors duration-500 group-hover:from-[#1D0B10]/92" />
-
-                <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 px-6 pb-7 pt-24 text-white sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F3E3CE]">
-                      {category.eyebrow}
-                    </p>
-                    <h3 className="mt-2 max-w-sm font-serif text-2xl font-medium leading-tight sm:text-3xl lg:text-4xl">
-                      {category.title}
-                    </h3>
-                  </div>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/55 bg-black/10 backdrop-blur-sm transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#4A1820] group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-[#4A1820]">
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
-                  </span>
+      {/* Editorial collection index */}
+      <section className="relative !mt-0 bg-[#FAF6F0] px-5 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14" aria-labelledby="everyday-match-title">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-9 grid gap-6 border-b border-[#5B2630]/15 pb-8 md:grid-cols-[1fr_auto] md:items-end lg:mb-12 lg:pb-10">
+            <div>
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#956D5E]">The comfort wardrobe / 01</p>
+              <h2 id="everyday-match-title" className="font-serif text-4xl leading-[1.1] tracking-tight text-[#4A1820] sm:text-5xl lg:text-6xl">Every day, <em className="font-normal">your way.</em></h2>
+              <p className="mt-4 max-w-md text-sm leading-6 text-[#806B64]">From your first layer to your favourite lace. A little comfort for every version of you.</p>
+            </div>
+            <Link to="/shop" className="group inline-flex w-fit items-center gap-5 border-b border-[#6B293B]/40 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#64172D]">Shop all collections<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+            {everydayMatchCategories.map((category, index) => (
+              <Link key={category.category} to={`/shop?category=${category.category}`} className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#64172D]" aria-label={`Shop ${category.title}`}>
+                <div className={`relative aspect-[3/4] overflow-hidden ${index % 2 ? 'bg-[#EEE5DF]' : 'bg-[#F0E8E1]'}`}>
+                  <span className="absolute left-3 top-3 z-10 text-[10px] tracking-[0.15em] text-[#6B4D45] sm:left-5 sm:top-5">0{index + 1}</span>
+                  <img src={category.product?.whiteBgImage || category.image} alt={category.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+                  <img src={category.product?.hoverImage || category.hoverImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+                  <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-[#FFFCF7]/90 text-[#64172D] transition-colors group-hover:bg-[#64172D] group-hover:text-white sm:bottom-5 sm:right-5"><ArrowRight className="h-4 w-4 -rotate-45 transition-transform group-hover:rotate-0" /></span>
                 </div>
+                <p className="mt-4 text-[8px] font-medium uppercase tracking-[0.13em] text-[#967A6C] sm:text-[9px]">{category.eyebrow}</p>
+                <h3 className="mt-1.5 font-serif text-xl leading-tight text-[#4A1820] sm:text-2xl">{category.title}</h3>
               </Link>
-            );
-          })}
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#5B2630]/15 pt-5 text-[9px] uppercase tracking-[0.16em] text-[#967A6C] sm:mt-12">
+            <span>Thoughtfully chosen. Beautifully you.</span>
+            <Link to="/size-guide" className="text-[#64172D] underline decoration-[#64172D]/30 underline-offset-4">Find your fit</Link>
+          </div>
         </div>
       </section>
 
@@ -265,7 +197,7 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left: Dual Showcase image with Interactive Hotspots or Drag Slider */}
             <div className="lg:col-span-6 relative">
-              <div className="flex items-center justify-between mb-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
                 <span className="text-[#7A6366] font-medium">Interactive Preview:</span>
                 <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#6B011B]/15 shadow-xs">
                   <button
@@ -294,7 +226,7 @@ export const HomePage: React.FC = () => {
                   productName={claraProduct.name}
                 />
               ) : (
-                <div className="relative bg-white rounded-3xl p-6 shadow-xl border border-[#6B011B]/15 overflow-hidden group">
+                <div className="relative bg-white rounded-3xl p-3 sm:p-6 shadow-xl border border-[#6B011B]/15 overflow-hidden group">
                   <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-white select-none">
                     {/* Default White BG Image */}
                     <img
@@ -333,7 +265,7 @@ export const HomePage: React.FC = () => {
 
                         {/* Hotspot Tooltip */}
                         {activeHotspot === spot.id && (
-                          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-3 rounded-xl bg-[#201A1C] text-white text-xs shadow-2xl z-30 pointer-events-auto">
+                          <div className={`absolute bottom-full mb-2 w-40 sm:w-48 p-3 rounded-xl bg-[#201A1C] text-white text-xs shadow-2xl z-30 pointer-events-auto ${Number.parseInt(spot.left) > 65 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}>
                             <strong className="block text-[#D9A96B] font-serif text-sm">
                               {spot.title}
                             </strong>
@@ -351,7 +283,6 @@ export const HomePage: React.FC = () => {
                       <Info className="w-3.5 h-3.5 text-[#6B011B]" />
                       <span>Click on <strong>(+) pins</strong> to inspect engineering details</span>
                     </span>
-                    <span className="text-[#6B011B] font-semibold">Hover to reveal macro view</span>
                   </div>
                 </div>
               )}
@@ -416,7 +347,7 @@ export const HomePage: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="pt-3 flex items-center gap-4">
+                <div className="pt-3 flex flex-wrap items-center gap-4">
                   <div className="font-serif text-2xl font-bold text-[#6B011B] tabular-nums">
                     Rs. {claraProduct.price.toLocaleString()}
                   </div>
@@ -454,7 +385,7 @@ export const HomePage: React.FC = () => {
             Loved by <em className="text-[#C89B58] italic font-serif">Thousands</em>
           </h2>
           <p className="text-xs text-[#7A6366] mt-2">
-            White-background catalog photography with interactive detail preview on hover.
+            Everyday favourites, chosen for softness, support and a beautiful fit.
           </p>
         </div>
 

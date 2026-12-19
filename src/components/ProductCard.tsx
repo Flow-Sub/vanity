@@ -82,7 +82,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         {/* Floating Quick Add bar on image hover */}
         <div 
           className={`absolute inset-x-3 bottom-3 z-20 transition-all duration-300 ${
-            isHovered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
+            isHovered ? 'translate-y-0 opacity-100' : 'translate-y-0 opacity-100 sm:translate-y-4 sm:opacity-0 sm:pointer-events-none sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto'
           }`}
         >
           {showQuickSize ? (
@@ -159,8 +159,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         </p>
 
         {/* Price & Rating Row */}
-        <div className="mt-auto pt-3 border-t border-[#6B011B]/10 flex items-center justify-between">
-          <div className="flex items-baseline gap-2">
+        <div className="mt-auto pt-3 border-t border-[#6B011B]/10 flex flex-wrap gap-2 items-center justify-between">
+          <div className="flex flex-wrap items-baseline gap-2">
             <span className="font-serif text-lg font-bold text-[#6B011B] tabular-nums">
               Rs. {product.price.toLocaleString()}
             </span>
@@ -173,7 +173,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
           <div className="flex items-center gap-1 text-xs text-[#7A6366]">
             <Star className="w-3.5 h-3.5 fill-[#D9A96B] text-[#D9A96B]" />
-            <span className="font-medium text-[#201A1C]">{product.rating}</span>
+            <span className="font-medium text-[#201A1C]">{product.rating.toFixed(1)}</span>
             <span className="text-[11px] text-[#7A6366]">({product.reviewCount})</span>
           </div>
         </div>

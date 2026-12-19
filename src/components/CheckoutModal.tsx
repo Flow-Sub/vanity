@@ -106,9 +106,9 @@ export const CheckoutModal: React.FC = () => {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-hidden z-10 max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-hidden z-10 max-h-[90dvh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 bg-white border-b border-[#6B011B]/10 flex items-center justify-between">
+        <div className="shrink-0 px-4 sm:px-6 py-4 bg-white border-b border-[#6B011B]/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <Package className="w-5 h-5 text-[#6B011B]" />
             <div>
@@ -130,7 +130,7 @@ export const CheckoutModal: React.FC = () => {
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto flex-1">
+        <div className="min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1">
           {orderConfirmed ? (
             <div className="py-6 text-center space-y-6">
               <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-[#0E5C3B] animate-bounce">

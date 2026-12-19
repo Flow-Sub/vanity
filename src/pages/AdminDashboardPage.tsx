@@ -11,8 +11,6 @@ import {
   Globe,
   Store,
   Send,
-  Smartphone,
-  Monitor,
   CheckCircle2,
   Copy,
   Receipt,
@@ -47,8 +45,8 @@ import { sanitizeInput, getAuthHeaders } from '../lib/security';
 
 type TimeRange = 'Week' | 'Month' | 'Year';
 type NavTab = 'Dashboard' | 'Products' | 'Orders' | 'Categories';
-type ViewMode = 'desktop' | 'phone';
-type PhoneZoom = 'fit' | 'native';
+
+
 type ThemeMode = 'dark' | 'light';
 
 interface Transaction {
@@ -154,8 +152,8 @@ export const AdminDashboardPage: React.FC = () => {
   // Navigation, Period & Device States
   const [activeTab, setActiveTab] = useState<NavTab>('Dashboard');
   const [timeRange, setTimeRange] = useState<TimeRange>('Month');
-  const [viewMode, setViewMode] = useState<ViewMode>('desktop');
-  const [phoneZoom, setPhoneZoom] = useState<PhoneZoom>('fit');
+
+
 
   // Theme State: Dark and White (Light)
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -1472,7 +1470,7 @@ export const AdminDashboardPage: React.FC = () => {
       isDark ? 'bg-[#08080a] text-[#f4f4f5]' : 'bg-[#f7f5f3] text-zinc-900'
     }`}>
       {/* ─────────────────────────────────────────────────────────────
-          TOP BAR UTILITY: Device Switcher + Theme Switcher (Dark & White)
+          TOP BAR UTILITY: Theme Switcher (Dark & White)
       ───────────────────────────────────────────────────────────── */}
       <div className={`border-b px-6 py-2 text-xs flex items-center justify-between transition-colors ${
         isDark ? 'bg-[#0e0e11] border-zinc-800/60' : 'bg-white border-zinc-200'
@@ -1499,46 +1497,14 @@ export const AdminDashboardPage: React.FC = () => {
             <span>{isDark ? 'White Theme' : 'Dark Theme'}</span>
           </button>
 
-          {/* Device Mode Switcher */}
-          <div className={`flex items-center border rounded-full p-0.5 ${
-            isDark ? 'bg-[#18181e] border-zinc-700/60' : 'bg-zinc-100 border-zinc-300'
-          }`}>
-            <button
-              onClick={() => setViewMode('desktop')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-                viewMode === 'desktop'
-                  ? isDark
-                    ? 'bg-zinc-200 text-black font-semibold shadow-sm'
-                    : 'bg-white text-zinc-900 font-semibold shadow-sm'
-                  : isDark
-                  ? 'text-zinc-400 hover:text-white'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              <Monitor className="w-3 h-3" />
-              <span>Desktop</span>
-            </button>
-            <button
-              onClick={() => setViewMode('phone')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-                viewMode === 'phone'
-                  ? 'bg-purple-600 text-white font-semibold shadow-sm'
-                  : isDark
-                  ? 'text-zinc-400 hover:text-white'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              <Smartphone className="w-3 h-3" />
-              <span>Phone Frame</span>
-            </button>
-          </div>
+
         </div>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
           DESKTOP VIEW MODE
       ───────────────────────────────────────────────────────────── */}
-      {viewMode === 'desktop' ? (
+
         <>
           {/* Main Top Navigation Bar */}
           <nav className={`sticky top-0 z-40 backdrop-blur-xl border-b px-6 py-3.5 transition-colors ${
@@ -1546,7 +1512,7 @@ export const AdminDashboardPage: React.FC = () => {
               ? 'bg-[#08080a]/90 border-zinc-900/80'
               : 'bg-white/90 border-zinc-200/90 shadow-xs'
           }`}>
-            <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-4">
+            <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-4">
               {/* Brand Logo - Official Vanity Logo */}
               <div className="flex items-center gap-3">
                 <Link to="/admin" className="flex items-center group py-1" title="Vanity Admin Portal">
@@ -1583,7 +1549,7 @@ export const AdminDashboardPage: React.FC = () => {
                   Analysis merged into Dashboard!
                   Tabs: Dashboard & Analysis | Products | Orders | Categories
               */}
-              <div className={`hidden md:flex items-center border rounded-full p-1 shadow-inner ${
+              <div className={`order-last flex w-full overflow-x-auto md:order-none md:w-auto items-center border rounded-full p-1 shadow-inner ${
                 isDark ? 'bg-[#151518] border-zinc-800/80' : 'bg-zinc-100 border-zinc-200'
               }`}>
                 {(
@@ -1599,7 +1565,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <button
                       key={id}
                       onClick={() => setActiveTab(id)}
-                      className={`relative px-4 py-1.5 rounded-full text-xs transition-all duration-200 select-none ${
+                      className={`relative shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs transition-all duration-200 select-none ${
                         isActive
                           ? isDark
                             ? 'bg-white text-black font-semibold shadow-sm'
@@ -1712,166 +1678,7 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Render Full Desktop Dashboard Content */}
           <main>{renderDashboardCanvas(false)}</main>
         </>
-      ) : (
-        /* ─────────────────────────────────────────────────────────────
-            PHONE FRAME PREVIEW MODE
-        ───────────────────────────────────────────────────────────── */
-        <div className="py-6 sm:py-10 px-3 sm:px-6 flex flex-col items-center justify-center min-h-[calc(100vh-80px)]">
-          <div className="w-full max-w-[440px] flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 px-2">
-            <div>
-              <h2 className={`text-sm sm:text-base font-semibold tracking-tight flex items-center gap-2 ${
-                isDark ? 'text-white' : 'text-zinc-900'
-              }`}>
-                <span>Phone Frame Simulator</span>
-                <span className="text-[10px] bg-purple-950/80 text-purple-300 font-medium px-2 py-0.5 rounded-full border border-purple-800/60">
-                  iPhone 16 Pro
-                </span>
-              </h2>
-              <p className={`text-[11px] ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                Responsive mobile dashboard with real-time storefront data (PKR)
-              </p>
-            </div>
 
-            <div className={`flex items-center border rounded-full p-1 text-xs self-start sm:self-auto shadow-inner ${
-              isDark ? 'bg-[#15151a] border-zinc-800' : 'bg-zinc-100 border-zinc-300'
-            }`}>
-              <button
-                onClick={() => setPhoneZoom('fit')}
-                className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-                  phoneZoom === 'fit'
-                    ? 'bg-purple-600 text-white font-semibold shadow-sm'
-                    : isDark
-                    ? 'text-zinc-400 hover:text-white'
-                    : 'text-zinc-600 hover:text-zinc-900'
-                }`}
-              >
-                Auto-Fit
-              </button>
-              <button
-                onClick={() => setPhoneZoom('native')}
-                className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-                  phoneZoom === 'native'
-                    ? 'bg-purple-600 text-white font-semibold shadow-sm'
-                    : isDark
-                    ? 'text-zinc-400 hover:text-white'
-                    : 'text-zinc-600 hover:text-zinc-900'
-                }`}
-              >
-                100% Native
-              </button>
-            </div>
-          </div>
-
-          {/* iPhone 16 Pro Device Frame Mockup */}
-          <div
-            className={`relative transition-all duration-300 rounded-[44px] sm:rounded-[52px] border-[6px] sm:border-[8px] border-[#24242c] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.08)] overflow-hidden flex flex-col ${
-              isDark ? 'bg-[#0c0c0e]' : 'bg-[#fafafa]'
-            } ${
-              phoneZoom === 'fit'
-                ? 'w-full max-w-[390px] h-[min(844px,calc(100vh-160px))] min-h-[580px]'
-                : 'w-[390px] h-[844px] shrink-0'
-            }`}
-          >
-            {/* Phone Dynamic Island */}
-            <div className="absolute top-2.5 sm:top-3 left-1/2 -translate-x-1/2 w-28 h-6 sm:h-7 bg-black rounded-full z-50 flex items-center justify-between px-3 shadow-md">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#18181b] ring-1 ring-zinc-800" />
-              <div className="w-2 h-2 rounded-full bg-[#1e1b4b]" />
-            </div>
-
-            {/* Phone Status Bar */}
-            <div className={`h-10 sm:h-11 px-6 sm:px-7 flex items-center justify-between text-[11px] font-semibold z-40 shrink-0 ${
-              isDark ? 'bg-[#08080a]/90 text-zinc-300' : 'bg-white/90 text-zinc-800 border-b border-zinc-200'
-            }`}>
-              <span>9:41</span>
-              <div className="flex items-center gap-1.5 text-xs">
-                <span>5G</span>
-                <span className="w-5 h-2.5 border border-zinc-400 rounded-sm p-0.5 flex items-center">
-                  <span className={`w-full h-full rounded-2xs ${isDark ? 'bg-white' : 'bg-black'}`} />
-                </span>
-              </div>
-            </div>
-
-            {/* Phone Header Bar */}
-            <div className={`px-4 py-2.5 border-b flex items-center justify-between shrink-0 ${
-              isDark ? 'bg-[#08080a] border-zinc-800/90' : 'bg-white border-zinc-200'
-            }`}>
-              <div className="flex items-center gap-1.5">
-                <BrandLogo 
-                  variant={isDark ? 'light' : 'dark'} 
-                  linkToHome={false}
-                  className="h-6" 
-                />
-                <span className={`text-[9px] font-semibold tracking-wider uppercase px-1.5 py-0.2 rounded-full border ${
-                  isDark 
-                    ? 'bg-purple-950/70 text-purple-300 border-purple-800' 
-                    : 'bg-purple-100 text-purple-800 border-purple-200'
-                }`}>
-                  Admin
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={toggleTheme}
-                  className="p-1 rounded-full text-zinc-400 hover:text-white"
-                  title="Toggle theme"
-                >
-                  {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-indigo-600" />}
-                </button>
-                <img
-                  src="/angela_avatar_exact.png"
-                  alt="Vanity Admin"
-                  className="w-7 h-7 rounded-full object-cover ring-1 ring-zinc-700"
-                />
-              </div>
-            </div>
-
-            {/* Phone Merged Tabs Bar */}
-            <div className={`px-3 py-2 border-b overflow-x-auto shrink-0 no-scrollbar ${
-              isDark ? 'bg-[#0c0c0e] border-zinc-800/80' : 'bg-zinc-100 border-zinc-200'
-            }`}>
-              <div className="flex items-center gap-1.5 w-max">
-                {(
-                  [
-                    { id: 'Dashboard', label: 'Dashboard & Analysis' },
-                    { id: 'Products', label: 'Products' },
-                    { id: 'Orders', label: 'Orders' },
-                    { id: 'Categories', label: 'Categories' },
-                  ] as { id: NavTab; label: string }[]
-                ).map(({ id, label }) => {
-                  const isActive = activeTab === id;
-                  return (
-                    <button
-                      key={id}
-                      onClick={() => setActiveTab(id)}
-                      className={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap transition-all select-none ${
-                        isActive
-                          ? isDark
-                            ? 'bg-white text-black font-semibold shadow-xs'
-                            : 'bg-zinc-900 text-white font-semibold shadow-xs'
-                          : isDark
-                          ? 'text-zinc-400 hover:text-white'
-                          : 'text-zinc-600 hover:text-zinc-900'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Scrollable Phone Interior Content */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
-              {renderDashboardCanvas(true)}
-            </div>
-
-            {/* Phone Bottom Home Bar */}
-            <div className={`h-5 sm:h-6 flex items-center justify-center shrink-0 ${isDark ? 'bg-[#08080a]' : 'bg-white'}`}>
-              <div className="w-32 h-1 bg-zinc-500 rounded-full" />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ─────────────────────────────────────────────────────────────
           SLIDE-FROM-LEFT NOTIFICATIONS DRAWER
