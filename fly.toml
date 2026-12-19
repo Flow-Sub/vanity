@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for vanity-5dappw on 2026-12-19T22:51:54Z
+# fly.toml app configuration file generated for vanity-bp1p8a on 2026-12-19T23:03:12Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'vanity-5dappw'
+app = 'vanity-bp1p8a'
 primary_region = 'iad'
 
 [build]
