@@ -110,8 +110,8 @@ export const HomePage: React.FC = () => {
 
       {/* Cream pedestal editorial hero */}
       <section className="relative w-full" style={{ marginBlockEnd: 0 }}>
-        <div className="relative isolate flex flex-col w-full overflow-hidden bg-[#F3E2D2] lg:block lg:min-h-[620px] lg:h-[85svh] lg:max-h-[900px]">
-          <picture className="order-2 block aspect-[2/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto">
+        <div className="relative isolate block min-h-[760px] h-[100svh] w-full overflow-hidden bg-[#F3E2D2] sm:flex sm:flex-col sm:min-h-0 sm:h-auto lg:block lg:min-h-[620px] lg:h-[85svh] lg:max-h-[900px]">
+          <picture className="absolute inset-0 block h-full w-full sm:static sm:order-2 sm:h-auto sm:aspect-[16/9] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto">
             <source media="(max-width: 639px)" srcSet={STORE_IMAGE_ASSETS.heroLaceMobile} width={1024} height={1536} />
             <img
               className="block h-full w-full object-cover object-center"
@@ -122,8 +122,9 @@ export const HomePage: React.FC = () => {
               height={941}
             />
           </picture>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8EDE1]/65 via-transparent to-transparent sm:hidden" />
           <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F8EDE1]/90 via-[#F8EDE1]/20 to-transparent lg:block" />
-          <div className="relative z-10 order-1 mx-auto flex w-full max-w-[1600px] px-5 pb-7 pt-24 sm:px-10 sm:pb-9 sm:pt-28 lg:h-full lg:min-h-[inherit] lg:items-center lg:px-16 lg:py-24 xl:px-20">
+          <div className="relative z-10 order-1 mx-auto flex w-full max-w-[1600px] px-5 pb-7 pt-20 sm:px-10 sm:pb-9 sm:pt-28 lg:h-full lg:min-h-[inherit] lg:items-center lg:px-16 lg:py-24 xl:px-20">
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-[480px] lg:max-w-[42%] text-[#521426]">
               <p className="mb-4 sm:mb-6 flex items-center gap-3 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.23em]"><span className="h-px w-6 shrink-0 bg-[#78243C]/60" />The softer side of everyday</p>
               <h1 className="font-fashion text-[clamp(3rem,13vw,4.5rem)] leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[clamp(4rem,6.2vw,6rem)]">Comfort,<br /><span className="italic">naturally.</span></h1>
