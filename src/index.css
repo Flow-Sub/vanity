@@ -37,9 +37,9 @@ h1, h2, h3, .font-serif {
 
 /* A restrained version of the reference site's drifting rose-petal effect. */
 .vanity-petal-layer {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 35;
+  z-index: 5;
   overflow: hidden;
   pointer-events: none;
 }
@@ -54,7 +54,7 @@ h1, h2, h3, .font-serif {
   position: absolute;
   top: -12vh;
   height: auto;
-  opacity: 0.42;
+  opacity: 0.2;
   filter: drop-shadow(0 5px 6px rgba(107, 1, 27, 0.08));
   animation-name: vanityPetalFall;
   animation-timing-function: linear;
@@ -81,12 +81,12 @@ h1, h2, h3, .font-serif {
 }
 
 @media (max-width: 720px) {
-  .vanity-petal:nth-child(n + 8) {
+  .vanity-petal:nth-child(n + 3) {
     display: none;
   }
 
   .vanity-petal {
-    opacity: 0.34;
+    opacity: 0.16;
   }
 }
 

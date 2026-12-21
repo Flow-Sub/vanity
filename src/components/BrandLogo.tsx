@@ -39,7 +39,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   const logoUrl = settings.logoUrl || DEFAULT_BRAND_SETTINGS.logoUrl;
   const brandName = settings.logoText || 'Vanity';
-  const tagline = settings.tagline || '.pk';
 
   const logoElement = (
     <div className={`relative flex items-center ${className}`}>
@@ -99,15 +98,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             </span>
           )}
         </div>
-      )}
-
-      {/* .pk indicator badge */}
-      {settings.showTagline && (
-        <span className={`text-[13px] font-sans font-semibold tracking-wider ml-1 self-end mb-1 ${
-          isLight ? 'text-[#D9A96B]' : 'text-[#6B011B]'
-        }`}>
-          {tagline}
-        </span>
       )}
 
       {showTagline && (

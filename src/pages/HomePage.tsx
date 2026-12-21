@@ -14,6 +14,8 @@ import { WhyWomenChooseVanity } from '../components/home/WhyWomenChooseVanity';
 import { useCart } from '../context/CartContext';
 import { Product } from '../types/product';
 import { STORE_IMAGE_ASSETS } from '../assets/imageUrls';
+import everydayElegance from '../assets/images/everyday-elegance-1440.webp';
+import everydayEleganceMobile from '../assets/images/everyday-elegance-768.webp';
 // import heroVideo from '../../Commercial_showcasing_bra_produc…_6695ecbd.mp4';
 
 export const HomePage: React.FC = () => {
@@ -106,11 +108,10 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="space-y-14 sm:space-y-20 lg:space-y-28 pb-16 overflow-x-clip">
-      <FlowerPetalEffect />
-
       {/* Cream pedestal editorial hero */}
       <section className="relative w-full" style={{ marginBlockEnd: 0 }}>
         <div className="relative isolate block min-h-[760px] h-[100svh] w-full overflow-hidden bg-[#F3E2D2] sm:flex sm:flex-col sm:min-h-0 sm:h-auto lg:block lg:min-h-[620px] lg:h-[85svh] lg:max-h-[900px]">
+          <FlowerPetalEffect />
           <picture className="absolute inset-0 block h-full w-full sm:static sm:order-2 sm:h-auto sm:aspect-[16/9] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto">
             <source media="(max-width: 639px)" srcSet={STORE_IMAGE_ASSETS.heroLaceMobile} width={1024} height={1536} />
             <img
@@ -127,7 +128,7 @@ export const HomePage: React.FC = () => {
           <div className="relative z-10 order-1 mx-auto flex w-full max-w-[1600px] px-5 pb-7 pt-20 sm:px-10 sm:pb-9 sm:pt-28 lg:h-full lg:min-h-[inherit] lg:items-center lg:px-16 lg:py-24 xl:px-20">
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-[480px] lg:max-w-[42%] text-[#521426]">
               <p className="mb-4 sm:mb-6 flex items-center gap-3 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.23em]"><span className="h-px w-6 shrink-0 bg-[#78243C]/60" />The softer side of everyday</p>
-              <h1 className="font-fashion text-[clamp(3rem,13vw,4.5rem)] leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[clamp(4rem,6.2vw,6rem)]">Comfort,<br /><span className="italic">naturally.</span></h1>
+              <h1 className="font-serif italic font-semibold text-[clamp(3rem,13vw,4.5rem)] leading-[1.05] tracking-[-0.035em] sm:text-7xl lg:text-[clamp(4rem,6.2vw,6rem)]">Comfort,<br /><span className="italic">naturally.</span></h1>
               <p className="mt-5 max-w-[280px] text-sm leading-7 text-[#684B46] sm:mt-7 sm:max-w-[320px] sm:text-base">Beautiful lace. A softer embrace. Find the pieces that feel like you.</p>
               <Link to="/shop" className="group mt-7 inline-flex items-center gap-7 bg-[#64172D] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FFF6EA] transition-colors hover:bg-[#421020] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#64172D] sm:mt-9">
                 Discover the edit<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -375,6 +376,23 @@ export const HomePage: React.FC = () => {
       {/* Temporarily disabled.
       <VanityPromiseStory />
       */}
+
+      {/* Image-only editorial feature */}
+      <section className="w-full" aria-label="Everyday Elegance lace collection">
+        <Link to="/shop?category=fancy-lace" className="block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#64172D]" aria-label="Shop the Everyday Elegance lace collection">
+          <img
+            src={everydayElegance}
+            srcSet={`${everydayEleganceMobile} 768w, ${everydayElegance} 1440w`}
+            sizes="100vw"
+            alt="Everyday Elegance lace support bra: gentle support, lasting comfort and feminine lace"
+            width={1440}
+            height={810}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </Link>
+      </section>
 
       {/* Bestseller Grid with Clean White BG & Hover Swap */}
       <section className="max-w-[1440px] mx-auto px-6">

@@ -38,13 +38,13 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative">
-          <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border border-[#6B011B]/15 aspect-[4/3]">
+        <div className="lg:col-span-6 relative min-w-0">
+          <div className="rounded-[2.5rem] overflow-hidden bg-[#F3E2D2] p-3 sm:p-4 shadow-2xl border border-[#6B011B]/15">
             <img
               src={STORE_IMAGE_ASSETS.brandStoryBurgundy}
               alt="Redefining intimates in burgundy and lace, by Vanity"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
+              className="block h-auto w-full rounded-[1.75rem] object-contain"
             />
           </div>
         </div>

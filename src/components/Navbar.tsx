@@ -70,14 +70,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             : 'sticky top-0 z-40 bg-[#FFF8F8]/95 backdrop-blur-md border-b border-[#6B011B]/10 transition-colors duration-300'
         }
       >
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-8">
-          {/* Zone 1: Brand Wordmark */}
-          <div className="flex items-center shrink-0">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 sm:h-20 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:gap-6">
+          {/* Centered brand wordmark */}
+          <div className="col-start-2 row-start-1 flex items-center justify-center">
             <BrandLogo variant={overlay ? 'light' : 'dark'} />
           </div>
 
-          {/* Zone 2: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium tracking-wide">
+          <div className="col-start-1 row-start-1 flex items-center justify-self-start lg:hidden">
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`lg:hidden p-2 focus:outline-none transition-colors ${
+                overlay ? 'text-white hover:text-white/75' : 'text-[#201A1C] hover:text-[#6B011B]'
+              }`}
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+            {/* Search Trigger */}
+            <button
+              onClick={() => setSearchOpen(!searchOpen)}
+              className={`p-2 transition-colors focus:outline-none ${
+                overlay ? 'text-white/85 hover:text-white' : 'text-[#201A1C]/80 hover:text-[#6B011B]'
+              }`}
+              aria-label="Search bras"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Navigation links */}
+          <nav className="col-start-1 row-start-1 hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium tracking-wide">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -104,11 +128,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
           </nav>
 
           {/* Zone 3: Actions */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <div className="col-start-3 row-start-1 flex items-center justify-end gap-1 sm:gap-3 justify-self-end">
             {/* Search Trigger */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className={`p-2 transition-colors focus:outline-none ${
+              className={`hidden lg:block p-2 transition-colors focus:outline-none ${
                 overlay ? 'text-white/85 hover:text-white' : 'text-[#201A1C]/80 hover:text-[#6B011B]'
               }`}
               aria-label="Search bras"
@@ -119,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             {/* Track Order Quick Action */}
             <button
               onClick={onOpenTrackOrder}
-              className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+              className={`hidden min-[1200px]:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                 overlay
                   ? 'border-white/35 text-white hover:bg-white/15'
                   : 'border-[#6B011B]/20 text-[#6B011B] hover:bg-[#6B011B]/10'
@@ -133,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             {/* Admin Portal Quick Link */}
             <Link
               to="/admin"
-              className={`hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+              className={`hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                 overlay
                   ? 'border-white/35 text-white hover:bg-white/15'
                   : 'border-[#6B011B]/20 text-[#6B011B] hover:bg-[#6B011B]/10'
@@ -159,18 +183,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
               <span className="flex items-center justify-center w-5 h-5 text-[11px] font-bold rounded-full bg-white text-[#6B011B]">
                 {itemCount}
               </span>
-            </button>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden p-2 focus:outline-none transition-colors ${
-                overlay ? 'text-white hover:text-white/75' : 'text-[#201A1C] hover:text-[#6B011B]'
-              }`}
-              aria-label="Toggle Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
