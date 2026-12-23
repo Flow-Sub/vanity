@@ -46,7 +46,7 @@ export function ProductPurchase({ product, preferredSize = '', onViewBag }: Prop
   const availableColors = selectedSize ? colorsForSize(product, selectedSize) : [];
   const selectedColor = availableColors.some((option) => option.name === color)
     ? color
-    : availableColors.length === 1 ? availableColors[0].name : '';
+    : availableColors[0]?.name ?? '';
 
   const applySize = (size: string) => {
     const bra = splitBraSize(size);
@@ -166,7 +166,7 @@ export function ProductPurchase({ product, preferredSize = '', onViewBag }: Prop
         </button>
       </div>
       <p className="text-sm text-muted">
-        {!sizes.length ? 'This style is currently out of stock.' : !selectedSize ? 'Choose your size to see available colors.' : !selectedColor ? `Choose a color for size ${selectedSize}.` : `${selectedSize} · ${selectedColor}`}
+        {!sizes.length ? 'This style is currently out of stock.' : !selectedSize ? 'Choose your size to see available colors.' : `${selectedSize} · ${selectedColor}`}
       </p>
       <div role="status">
         {added && (
