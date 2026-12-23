@@ -64,7 +64,7 @@ const AppContent: React.FC = () => {
       className={
         isAdminOrLogin
           ? 'min-h-screen bg-[#08080a]'
-          : 'min-h-screen flex flex-col bg-[#FFF8F8] text-[#201A1C] selection:bg-[#8B1E2F] selection:text-white'
+          : 'min-h-screen flex flex-col bg-cream text-ink selection:bg-rose selection:text-white'
       }
     >
       <ScrollToTop />

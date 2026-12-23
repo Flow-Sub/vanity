@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { resolveStoreImageUrl, STORE_IMAGE_ASSETS } from '../assets/imageUrls';
+import type { ProductColor } from '../types/product';
 
 // Supabase configuration is loaded from the local .env file by Vite.
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
@@ -46,7 +47,7 @@ export interface AdminProduct {
   padding: string;
   underwire: string;
   availableSizes: string[];
-  colors: { name: string; hex: string }[];
+  colors: ProductColor[];
   inStock: boolean;
   featured: boolean;
   bestSeller?: boolean;
@@ -1082,14 +1083,14 @@ export const AdminDataManager = {
     const products = this.getProducts();
     let inventoryModified = false;
     const updatedProducts = products.map((prod) => {
-      const match = order.items.find(
-        (it) =>
-          it.productId === prod.id ||
-          it.productName.toLowerCase().trim() === prod.name.toLowerCase().trim()
-      );
-      if (match) {
+      const quantityOrdered = order.items.reduce((quantity, item) => {
+        const matches = item.productId === prod.id ||
+          (!item.productId && item.productName.toLowerCase().trim() === prod.name.toLowerCase().trim());
+        return matches ? quantity + item.quantity : quantity;
+      }, 0);
+      if (quantityOrdered > 0) {
         inventoryModified = true;
-        const newStock = Math.max(0, prod.stock - match.quantity);
+        const newStock = Math.max(0, prod.stock - quantityOrdered);
         return {
           ...prod,
           stock: newStock,

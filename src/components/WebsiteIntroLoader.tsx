@@ -39,10 +39,10 @@ export const WebsiteIntroLoader: React.FC = () => {
         initial={{ opacity: 1 }}
         animate={phase === 'exit' ? { y: '-100%', opacity: 0.95 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFF8F8] text-[#201A1C] select-none"
+        className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream text-ink select-none"
       >
         {/* Soft luxury background gradient */}
-        <div className="absolute inset-0 bg-radial from-[#F6E3E6]/60 via-[#FFF8F8] to-[#FFF8F8] pointer-events-none" />
+        <div className="absolute inset-0 bg-radial from-blush/60 via-cream to-cream pointer-events-none" />
 
         {/* Content Box */}
         <motion.div
@@ -58,7 +58,7 @@ export const WebsiteIntroLoader: React.FC = () => {
           </div>
 
           {/* Animated Gold Line */}
-          <div className="w-24 h-[1.5px] bg-[#D9A96B] my-2 relative overflow-hidden">
+          <div className="w-24 h-[1.5px] bg-gold my-2 relative overflow-hidden">
             <motion.div
               initial={{ x: '-100%' }}
               animate={{ x: '100%' }}
@@ -68,7 +68,7 @@ export const WebsiteIntroLoader: React.FC = () => {
           </div>
 
           {/* Tagline */}
-          <p className="text-[11px] font-sans uppercase tracking-[0.25em] text-[#7A6366] mt-2">
+          <p className="text-[11px] font-sans uppercase tracking-[0.25em] text-muted mt-2">
             Comfort That Fits Pakistan · Discreet Luxury
           </p>
         </motion.div>
@@ -79,7 +79,7 @@ export const WebsiteIntroLoader: React.FC = () => {
             setIsVisible(false);
             sessionStorage.setItem('vanity_intro_seen', 'true');
           }}
-          className="absolute bottom-8 text-[10px] uppercase tracking-widest text-[#7A6366]/60 hover:text-[#6B011B] transition-colors"
+          className="absolute bottom-8 text-[10px] uppercase tracking-widest text-muted/60 hover:text-crimson transition-colors"
         >
           Skip Intro
         </button>

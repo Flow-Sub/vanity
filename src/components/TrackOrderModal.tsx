@@ -111,25 +111,25 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-hidden z-10 max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-cream rounded-3xl shadow-2xl border border-crimson/15 overflow-hidden z-10 max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 bg-white border-b border-[#6B011B]/10 flex items-center justify-between">
+        <div className="px-6 py-4 bg-white border-b border-crimson/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#6B011B]/10 text-[#6B011B] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-crimson/10 text-crimson flex items-center justify-center">
               <Truck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#201A1C]">
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Track Your Vanity Order
               </h3>
-              <p className="text-[11px] text-[#7A6366]">
+              <p className="text-[11px] text-muted">
                 Real-time status synced directly with courier hubs & admin dispatch
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-[#7A6366] hover:text-[#201A1C] hover:bg-[#FFF8F8]"
+            className="p-1 rounded-full text-muted hover:text-ink hover:bg-cream"
             aria-label="Close track order modal"
           >
             <X className="w-5 h-5" />
@@ -148,12 +148,12 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 autoFocus
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/20 text-xs sm:text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B] shadow-inner"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-crimson/20 text-xs sm:text-sm text-ink focus:outline-none focus:border-crimson shadow-inner"
               />
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#6B011B] hover:bg-[#8B1E2F] text-white text-xs font-semibold tracking-wider uppercase transition-colors shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-wider uppercase transition-colors shrink-0"
             >
               Track
             </button>
@@ -161,7 +161,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
 
           {/* Quick sample chips */}
           {!hasSearched && (
-            <div className="flex items-center gap-2 text-xs text-[#7A6366]">
+            <div className="flex items-center gap-2 text-xs text-muted">
               <span>Sample Orders:</span>
               <button
                 type="button"
@@ -169,7 +169,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                   setQuery('VAN-8841');
                   handleSearchWith('VAN-8841');
                 }}
-                className="px-2.5 py-1 rounded-lg bg-white border border-[#6B011B]/15 text-[#6B011B] font-mono hover:bg-[#FFF8F8]"
+                className="px-2.5 py-1 rounded-lg bg-white border border-crimson/15 text-crimson font-mono hover:bg-cream"
               >
                 VAN-8841 (Karachi)
               </button>
@@ -179,7 +179,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                   setQuery('VAN-8840');
                   handleSearchWith('VAN-8840');
                 }}
-                className="px-2.5 py-1 rounded-lg bg-white border border-[#6B011B]/15 text-[#6B011B] font-mono hover:bg-[#FFF8F8]"
+                className="px-2.5 py-1 rounded-lg bg-white border border-crimson/15 text-crimson font-mono hover:bg-cream"
               >
                 VAN-8840 (Shipped)
               </button>
@@ -190,10 +190,10 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
           {hasSearched && searchedOrder && (
             <div className="space-y-6 animate-in fade-in duration-300">
               {/* Order Overview Header Card */}
-              <div className="bg-white rounded-2xl p-5 border border-[#6B011B]/10 shadow-sm flex flex-col sm:flex-row justify-between gap-4">
+              <div className="bg-white rounded-2xl p-5 border border-crimson/10 shadow-sm flex flex-col sm:flex-row justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-serif text-xl font-bold text-[#201A1C]">
+                    <span className="font-serif text-xl font-bold text-ink">
                       Order #{searchedOrder.orderNumber}
                     </span>
                     <span
@@ -210,7 +210,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       {searchedOrder.orderStatus}
                     </span>
                   </div>
-                  <p className="text-xs text-[#7A6366] mt-1">
+                  <p className="text-xs text-muted mt-1">
                     Placed on {new Date(searchedOrder.createdAt).toLocaleDateString('en-PK', {
                       month: 'short',
                       day: 'numeric',
@@ -221,8 +221,8 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="text-xs text-[#7A6366] block">Cash on Delivery Payable:</span>
-                  <span className="font-serif text-xl font-bold text-[#6B011B] tabular-nums">
+                  <span className="text-xs text-muted block">Cash on Delivery Payable:</span>
+                  <span className="font-serif text-xl font-bold text-crimson tabular-nums">
                     Rs. {searchedOrder.totalAmount.toLocaleString()}
                   </span>
                   <span className="text-[11px] text-cyan-700 block font-medium">
@@ -233,12 +233,12 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
 
               {/* Step Progress Tracker */}
               {searchedOrder.orderStatus !== 'Cancelled' ? (
-                <div className="bg-white p-5 rounded-2xl border border-[#6B011B]/10 shadow-sm">
+                <div className="bg-white p-5 rounded-2xl border border-crimson/10 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold text-[#201A1C] uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-ink uppercase tracking-wider">
                       Fulfillment Progress
                     </span>
-                    <span className="text-xs text-[#6B011B] font-medium flex items-center gap-1">
+                    <span className="text-xs text-crimson font-medium flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
                       <span>Updated Live</span>
                     </span>
@@ -250,7 +250,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shadow-sm">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
-                      <span className="font-semibold text-[#201A1C] mt-2 text-[11px]">Placed</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">Placed</span>
                       <span className="text-[10px] text-zinc-500">Confirmed</span>
                     </div>
 
@@ -265,7 +265,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       >
                         {stepIndex >= 1 ? <CheckCircle2 className="w-4 h-4" /> : '2'}
                       </div>
-                      <span className="font-semibold text-[#201A1C] mt-2 text-[11px]">Processing</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">Processing</span>
                       <span className="text-[10px] text-zinc-500">Plain Box Packing</span>
                     </div>
 
@@ -280,7 +280,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       >
                         {stepIndex >= 2 ? <Truck className="w-4 h-4" /> : '3'}
                       </div>
-                      <span className="font-semibold text-[#201A1C] mt-2 text-[11px]">Dispatched</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">Dispatched</span>
                       <span className="text-[10px] text-zinc-500">With {searchedOrder.courier}</span>
                     </div>
 
@@ -295,7 +295,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       >
                         {stepIndex >= 3 ? <CheckCircle2 className="w-4 h-4" /> : '4'}
                       </div>
-                      <span className="font-semibold text-[#201A1C] mt-2 text-[11px]">Delivered</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">Delivered</span>
                       <span className="text-[10px] text-zinc-500">At Doorstep</span>
                     </div>
                   </div>
@@ -312,13 +312,13 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
 
               {/* Courier & Tracking Code Box */}
               {searchedOrder.trackingNumber && (
-                <div className="bg-white p-4 rounded-2xl border border-[#6B011B]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <div className="bg-white p-4 rounded-2xl border border-crimson/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                   <div>
-                    <span className="text-[#7A6366] block">Courier Partner & Air Waybill:</span>
-                    <span className="font-semibold text-[#201A1C] text-sm">
+                    <span className="text-muted block">Courier Partner & Air Waybill:</span>
+                    <span className="font-semibold text-ink text-sm">
                       {searchedOrder.courier} Express Courier
                     </span>
-                    <p className="font-mono text-xs text-[#6B011B] mt-0.5">
+                    <p className="font-mono text-xs text-crimson mt-0.5">
                       {searchedOrder.trackingNumber}
                     </p>
                   </div>
@@ -326,7 +326,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleCopyTracking(searchedOrder.trackingNumber!)}
-                      className="px-3 py-1.5 rounded-lg bg-[#FFF8F8] border border-[#6B011B]/20 text-[#6B011B] hover:bg-[#6B011B] hover:text-white transition-colors flex items-center gap-1.5 font-medium"
+                      className="px-3 py-1.5 rounded-lg bg-cream border border-crimson/20 text-crimson hover:bg-crimson hover:text-white transition-colors flex items-center gap-1.5 font-medium"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>{copiedTracking ? 'Copied!' : 'Copy Tracking'}</span>
@@ -347,8 +347,8 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
               </div>
 
               {/* Items in this Order */}
-              <div className="bg-white p-5 rounded-2xl border border-[#6B011B]/10 space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#201A1C] block">
+              <div className="bg-white p-5 rounded-2xl border border-crimson/10 space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-ink block">
                   Items In Parcel ({searchedOrder.items.length})
                 </span>
 
@@ -362,13 +362,13 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                           className="w-12 h-12 object-contain rounded-lg bg-gray-50 border border-gray-100 p-1"
                         />
                         <div>
-                          <span className="font-medium text-[#201A1C] block">{item.productName}</span>
+                          <span className="font-medium text-ink block">{item.productName}</span>
                           <span className="text-zinc-500 text-[11px]">
-                            Size: <strong className="text-[#6B011B]">{item.size}</strong> · Color: {item.color} · Qty: {item.quantity}
+                            Size: <strong className="text-crimson">{item.size}</strong> · Color: {item.color} · Qty: {item.quantity}
                           </span>
                         </div>
                       </div>
-                      <span className="font-serif font-semibold text-[#201A1C] tabular-nums">
+                      <span className="font-serif font-semibold text-ink tabular-nums">
                         Rs. {(item.price * item.quantity).toLocaleString()}
                       </span>
                     </div>
@@ -400,10 +400,10 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-serif text-lg font-semibold text-[#201A1C]">
+                <h4 className="font-serif text-lg font-semibold text-ink">
                   Order Not Found
                 </h4>
-                <p className="text-xs text-[#7A6366] max-w-sm mx-auto mt-1">
+                <p className="text-xs text-muted max-w-sm mx-auto mt-1">
                   We could not find an order matching "<strong>{query}</strong>". Please check the order number on your confirmation screen or WhatsApp message.
                 </p>
               </div>

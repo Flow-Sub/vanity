@@ -10,7 +10,7 @@ export const CartDrawer: React.FC = () => {
     isOpen,
     closeCart,
     removeFromCart,
-    updateQuantity,
+    changeQuantity,
     subtotal,
     shippingFee,
     freeShippingThreshold,
@@ -61,19 +61,19 @@ export const CartDrawer: React.FC = () => {
       />
 
       <div className="absolute inset-y-0 right-0 flex w-full sm:max-w-md">
-        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="cart-title" tabIndex={-1} className="h-[100dvh] w-full min-w-0 bg-[#FFF8F8] shadow-2xl flex flex-col border-l border-[#6B011B]/15 outline-none">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="cart-title" tabIndex={-1} className="h-[100dvh] w-full min-w-0 bg-cream shadow-2xl flex flex-col border-l border-crimson/15 outline-none">
           {/* Header */}
-          <div className="shrink-0 px-4 sm:px-6 py-3 sm:py-5 border-b border-[#6B011B]/10 flex items-center justify-between gap-2 bg-white">
+          <div className="shrink-0 px-4 sm:px-6 py-3 sm:py-5 border-b border-crimson/10 flex items-center justify-between gap-2 bg-white">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#6B011B]" />
-              <h2 id="cart-title" className="font-serif text-lg sm:text-xl font-semibold text-[#201A1C]">
+              <ShoppingBag className="w-5 h-5 text-crimson" />
+              <h2 id="cart-title" className="font-serif text-lg sm:text-xl font-semibold text-ink">
                 Your Shopping Bag
               </h2>
-              <span className="text-xs font-sans text-[#7A6366]">({items.length} items)</span>
+              <span className="text-xs font-sans text-muted">({items.length} items)</span>
             </div>
             <button
               onClick={closeCart}
-              className="min-h-11 min-w-11 shrink-0 grid place-items-center rounded-full hover:bg-[#FFF8F8] text-[#7A6366] hover:text-[#201A1C] transition-colors"
+              className="min-h-11 min-w-11 shrink-0 grid place-items-center rounded-full hover:bg-cream text-muted hover:text-ink transition-colors"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
@@ -81,41 +81,41 @@ export const CartDrawer: React.FC = () => {
           </div>
 
           {/* Free Shipping Progress Meter across Pakistan */}
-          <div className="shrink-0 bg-[#6B011B]/5 px-4 sm:px-6 py-3 border-b border-[#6B011B]/10">
+          <div className="shrink-0 bg-crimson/5 px-4 sm:px-6 py-3 border-b border-crimson/10">
             <div className="flex items-center justify-between gap-2 text-xs font-medium mb-1.5">
-              <span className="flex items-center gap-1.5 text-[#6B011B]">
-                <Truck className="w-4 h-4 text-[#C89B58]" />
+              <span className="flex items-center gap-1.5 text-crimson">
+                <Truck className="w-4 h-4 text-gold" />
                 {remainingForFreeShipping > 0
                   ? `Add Rs. ${remainingForFreeShipping.toLocaleString()} for Free Delivery`
                   : 'You unlocked Free Express Shipping!'}
               </span>
-              <span className="text-[#7A6366] font-mono">{progressPercent}%</span>
+              <span className="text-muted font-mono">{progressPercent}%</span>
             </div>
-            <div className="w-full bg-[#6B011B]/15 h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-crimson/15 h-1.5 rounded-full overflow-hidden">
               <div
-                className="bg-gradient-to-r from-[#8B1E2F] to-[#C89B58] h-full transition-all duration-500 ease-out"
+                className="bg-gradient-to-r from-rose to-gold h-full transition-all duration-500 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
 
           {/* Cart Items List */}
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-2 sm:py-4 divide-y divide-[#6B011B]/10">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-2 sm:py-4 divide-y divide-crimson/10">
             {items.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#6B011B]/10 flex items-center justify-center text-[#6B011B]">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-crimson/10 flex items-center justify-center text-crimson">
                   <ShoppingBag className="w-8 h-8 opacity-60" />
                 </div>
-                <h3 className="font-serif text-lg font-medium text-[#201A1C] mb-2">
+                <h3 className="font-serif text-lg font-medium text-ink mb-2">
                   Your bag is currently empty
                 </h3>
-                <p className="text-sm text-[#7A6366] mb-6 max-w-xs mx-auto">
+                <p className="text-sm text-muted mb-6 max-w-xs mx-auto">
                   Discover everyday comfort, seamless contours, and French lace crafted for modern Pakistani women.
                 </p>
                 <Link
                   to="/shop"
                   onClick={closeCart}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#6B011B] text-white text-xs tracking-wider uppercase font-medium hover:bg-[#8B1E2F] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-crimson text-white text-xs tracking-wider uppercase font-medium hover:bg-rose transition-colors"
                 >
                   Explore Collection &rarr;
                 </Link>
@@ -124,7 +124,7 @@ export const CartDrawer: React.FC = () => {
               items.map((item) => (
                 <div key={`${item.product.id}-${item.size}-${item.color}`} className="py-4 flex gap-3 sm:gap-4">
                   {/* Clean white bg thumbnail */}
-                  <div className="w-20 h-20 bg-white rounded-xl border border-[#6B011B]/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                  <div className="w-20 h-20 bg-white rounded-xl border border-crimson/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
                     <img
                       src={item.product.whiteBgImage}
                       alt={item.product.name}
@@ -138,20 +138,20 @@ export const CartDrawer: React.FC = () => {
                       <Link
                         to={`/product/${item.product.id}`}
                         onClick={closeCart}
-                        className="font-serif text-sm font-medium text-[#201A1C] hover:text-[#6B011B] break-words"
+                        className="font-serif text-sm font-medium text-ink hover:text-crimson break-words"
                       >
                         {item.product.name}
                       </Link>
                       <button
-                        onClick={() => removeFromCart(item.product.id, item.size)}
-                        className="text-[#7A6366] hover:text-red-600 transition-colors p-1"
-                        title="Remove item"
+                        onClick={() => removeFromCart(item.product.id, item.size, item.color)}
+                        className="text-muted hover:text-red-600 transition-colors p-1"
+                        aria-label={`Remove ${item.product.name}, ${item.size}, ${item.color}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <div className="text-xs text-[#7A6366] mt-0.5 font-sans">
+                    <div className="text-xs text-muted mt-0.5 font-sans">
                       <span>Size: {item.size}</span>
                       <span className="mx-1.5">·</span>
                       <span>Color: {item.color}</span>
@@ -159,27 +159,27 @@ export const CartDrawer: React.FC = () => {
 
                     <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
                       {/* Quantity Stepper */}
-                      <div className="flex items-center border border-[#6B011B]/20 rounded-lg bg-white">
+                      <div className="flex items-center border border-crimson/20 rounded-lg bg-white">
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.size, item.quantity - 1)}
-                          className="min-w-9 min-h-10 text-xs text-[#7A6366] hover:text-[#201A1C]"
-                          aria-label={`Decrease quantity of ${item.product.name}`}
+                          onClick={() => changeQuantity(item.product.id, item.size, item.color, -1)}
+                          className="min-w-9 min-h-10 text-xs text-muted hover:text-ink"
+                          aria-label={`Decrease quantity of ${item.product.name}, ${item.size}, ${item.color}`}
                         >
                           -
                         </button>
-                        <span className="px-2 text-xs font-medium tabular-nums text-[#201A1C]">
+                        <span className="px-2 text-xs font-medium tabular-nums text-ink">
                           {item.quantity}
                         </span>
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.size, item.quantity + 1)}
-                          className="min-w-9 min-h-10 text-xs text-[#7A6366] hover:text-[#201A1C]"
-                          aria-label={`Increase quantity of ${item.product.name}`}
+                          onClick={() => changeQuantity(item.product.id, item.size, item.color, 1)}
+                          className="min-w-9 min-h-10 text-xs text-muted hover:text-ink"
+                          aria-label={`Increase quantity of ${item.product.name}, ${item.size}, ${item.color}`}
                         >
                           +
                         </button>
                       </div>
 
-                      <div className="font-serif font-medium text-[#6B011B] tabular-nums">
+                      <div className="font-serif font-medium text-crimson tabular-nums">
                         Rs. {(item.product.price * item.quantity).toLocaleString()}
                       </div>
                     </div>
@@ -191,13 +191,13 @@ export const CartDrawer: React.FC = () => {
 
           {/* Footer & Checkout Area */}
           {items.length > 0 && (
-            <div className="max-h-[50dvh] shrink-0 overflow-y-auto overscroll-contain border-t border-[#6B011B]/10 bg-white p-4 sm:p-6 space-y-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="max-h-[50dvh] shrink-0 overflow-y-auto overscroll-contain border-t border-crimson/10 bg-white p-4 sm:p-6 space-y-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="space-y-2 text-sm">
-                <div className="flex justify-between text-[#7A6366]">
+                <div className="flex justify-between text-muted">
                   <span>Subtotal</span>
-                  <span className="font-serif tabular-nums text-[#201A1C]">Rs. {subtotal.toLocaleString()}</span>
+                  <span className="font-serif tabular-nums text-ink">Rs. {subtotal.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-[#7A6366]">
+                <div className="flex justify-between text-muted">
                   <span>Delivery across Pakistan</span>
                   <span className="tabular-nums">
                     {shippingFee === 0 ? (
@@ -207,26 +207,33 @@ export const CartDrawer: React.FC = () => {
                     )}
                   </span>
                 </div>
-                <div className="border-t border-[#6B011B]/10 pt-2 flex flex-wrap gap-2 justify-between font-serif text-base sm:text-lg font-bold text-[#201A1C]">
-                  <span>Total (Cash on Delivery)</span>
-                  <span className="text-[#6B011B] tabular-nums">
+                <div className="border-t border-crimson/10 pt-2 flex flex-wrap gap-2 justify-between font-serif text-base sm:text-lg font-bold text-ink">
+                  <span>Total</span>
+                  <span className="text-crimson tabular-nums">
                     Rs. {(subtotal + shippingFee).toLocaleString()}
                   </span>
                 </div>
               </div>
 
               {/* Discreet Packaging Guarantee Reminder */}
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF8F8] border border-[#6B011B]/10 text-[11px] text-[#7A6366]">
-                <ShieldCheck className="w-4 h-4 text-[#6B011B] shrink-0" />
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-cream border border-crimson/10 text-[11px] text-muted">
+                <ShieldCheck className="w-4 h-4 text-crimson shrink-0" />
                 <span>Orders are packed in 100% plain brown cardboard with no lingerie branding on outer label.</span>
               </div>
 
               <button
                 onClick={openCheckout}
-                className="w-full py-4 rounded-full bg-[#6B011B] hover:bg-[#8B1E2F] text-white text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg shadow-[#6B011B]/20 transition-all hover:-translate-y-0.5"
+                className="w-full py-4 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg shadow-crimson/20 transition-all hover:-translate-y-0.5"
               >
-                <span>Proceed to Cash on Delivery</span>
+                <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={closeCart}
+                className="min-h-11 w-full text-sm font-semibold text-crimson underline underline-offset-4"
+              >
+                Continue shopping
               </button>
             </div>
           )}

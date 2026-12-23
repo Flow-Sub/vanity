@@ -35,9 +35,9 @@ export const InteractiveComparisonSlider: React.FC<InteractiveComparisonSliderPr
 
   return (
     <div className="space-y-3 select-none">
-      <div className="flex items-center justify-between text-xs text-[#7A6366]">
-        <span className="font-semibold text-[#6B011B] flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-[#C89B58]" />
+      <div className="flex items-center justify-between text-xs text-muted">
+        <span className="font-semibold text-crimson flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-gold" />
           <span>Interactive Studio vs. Detail Slider</span>
         </span>
         <span className="hidden sm:inline">Drag the divider to compare</span>
@@ -50,7 +50,7 @@ export const InteractiveComparisonSlider: React.FC<InteractiveComparisonSliderPr
         onMouseLeave={() => setIsDragging(false)}
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
-        className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden cursor-ew-resize bg-white border border-[#6B011B]/15 shadow-md"
+        className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden cursor-ew-resize bg-white border border-crimson/15 shadow-md"
       >
         {/* Underneath layer: Macro Detail image */}
         <img
@@ -76,7 +76,7 @@ export const InteractiveComparisonSlider: React.FC<InteractiveComparisonSliderPr
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="absolute top-3 left-3 bg-[#6B011B] text-white text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-sm pointer-events-none">
+          <div className="absolute top-3 left-3 bg-crimson text-white text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-sm pointer-events-none">
             Studio White Cut
           </div>
         </div>
@@ -86,7 +86,7 @@ export const InteractiveComparisonSlider: React.FC<InteractiveComparisonSliderPr
           className="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] z-20 pointer-events-none"
           style={{ left: `${sliderPosition}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#6B011B] border-2 border-white text-white flex items-center justify-center shadow-lg">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-crimson border-2 border-white text-white flex items-center justify-center shadow-lg">
             <MoveHorizontal className="w-4 h-4" />
           </div>
         </div>

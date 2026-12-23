@@ -27,17 +27,17 @@ export const WhyWomenChooseVanity = () => (
   <section className="relative mx-auto w-full max-w-[1440px] px-6" aria-labelledby="why-vanity-title">
     <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8B1E2F]">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-rose">
           Made for everyday comfort
         </span>
         <h2
           id="why-vanity-title"
-          className="mt-1 font-serif text-3xl font-medium text-[#201A1C] sm:text-4xl"
+          className="mt-1 font-serif text-3xl font-medium text-ink sm:text-4xl"
         >
-          Why women choose <em className="font-serif italic text-[#8B1E2F]">Vanity</em>
+          Why women choose <em className="font-serif italic text-rose">Vanity</em>
         </h2>
       </div>
-      <p className="max-w-xl text-sm leading-relaxed text-[#7A6366]">
+      <p className="max-w-xl text-sm leading-relaxed text-muted">
         Bras engineered for long days and Pakistani summers, with breathable materials and dependable support.
       </p>
     </div>
@@ -50,7 +50,7 @@ export const WhyWomenChooseVanity = () => (
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.22 }}
           transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="group overflow-hidden rounded-2xl border border-[#6B011B]/10 bg-[#FBF3F1] shadow-[0_18px_45px_-32px_rgba(107,1,27,0.45)]"
+          className="group overflow-hidden rounded-2xl border border-crimson/10 bg-[#FBF3F1] shadow-[0_18px_45px_-32px_rgba(107,1,27,0.45)]"
         >
           <div className="aspect-[3/4] overflow-hidden bg-[#F6E8E6]">
             <img
@@ -62,8 +62,8 @@ export const WhyWomenChooseVanity = () => (
             />
           </div>
           <div className="space-y-2 p-5">
-            <h3 className="font-serif text-xl font-medium leading-tight text-[#201A1C]">{feature.title}</h3>
-            <p className="text-sm leading-relaxed text-[#7A6366]">{feature.description}</p>
+            <h3 className="font-serif text-xl font-medium leading-tight text-ink">{feature.title}</h3>
+            <p className="text-sm leading-relaxed text-muted">{feature.description}</p>
           </div>
         </motion.article>
       ))}

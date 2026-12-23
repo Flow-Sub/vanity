@@ -106,23 +106,23 @@ export const CheckoutModal: React.FC = () => {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-[#FFF8F8] rounded-3xl shadow-2xl border border-[#6B011B]/15 overflow-hidden z-10 max-h-[90dvh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-cream rounded-3xl shadow-2xl border border-crimson/15 overflow-hidden z-10 max-h-[90dvh] flex flex-col">
         {/* Header */}
-        <div className="shrink-0 px-4 sm:px-6 py-4 bg-white border-b border-[#6B011B]/10 flex items-center justify-between gap-2">
+        <div className="shrink-0 px-4 sm:px-6 py-4 bg-white border-b border-crimson/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <Package className="w-5 h-5 text-[#6B011B]" />
+            <Package className="w-5 h-5 text-crimson" />
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#201A1C]">
-                {orderConfirmed ? 'Order Confirmed!' : 'Discreet Cash on Delivery (Pakistan)'}
+              <h3 className="font-serif text-lg font-semibold text-ink">
+                {orderConfirmed ? 'Order Confirmed!' : 'Checkout'}
               </h3>
-              <p className="text-[11px] text-[#7A6366]">
+              <p className="text-[11px] text-muted">
                 {orderConfirmed ? 'Your parcel is being prepared' : '100% Unmarked packaging · Pay at doorstep'}
               </p>
             </div>
           </div>
           <button
             onClick={orderConfirmed ? handleFinish : closeCheckout}
-            className="p-1 rounded-full text-[#7A6366] hover:text-[#201A1C] hover:bg-[#FFF8F8]"
+            className="p-1 rounded-full text-muted hover:text-ink hover:bg-cream"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -138,32 +138,32 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#6B011B]">
+                <span className="text-xs uppercase tracking-widest font-semibold text-crimson">
                   Shukriya! Thank You
                 </span>
-                <h4 className="font-serif text-2xl font-bold text-[#201A1C] mt-1">
+                <h4 className="font-serif text-2xl font-bold text-ink mt-1">
                   Order #{confirmedOrderId} Placed
                 </h4>
-                <p className="text-sm text-[#7A6366] max-w-md mx-auto mt-2">
+                <p className="text-sm text-muted max-w-md mx-auto mt-2">
                   We have dispatched your order to our discreet packaging hub. You will receive a WhatsApp verification message shortly.
                 </p>
               </div>
 
               {/* Order Receipt Box */}
-              <div className="bg-white p-5 rounded-2xl border border-[#6B011B]/10 text-left text-xs space-y-3 max-w-md mx-auto shadow-sm">
+              <div className="bg-white p-5 rounded-2xl border border-crimson/10 text-left text-xs space-y-3 max-w-md mx-auto shadow-sm">
                 <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-[#7A6366]">Delivery To:</span>
-                  <span className="font-medium text-[#201A1C]">{formData.fullName} ({formData.phone})</span>
+                  <span className="text-muted">Delivery To:</span>
+                  <span className="font-medium text-ink">{formData.fullName} ({formData.phone})</span>
                 </div>
                 <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-[#7A6366]">City & Transit:</span>
-                  <span className="font-medium text-[#201A1C]">{formData.city} ({selectedCityInfo.transitDays})</span>
+                  <span className="text-muted">City & Transit:</span>
+                  <span className="font-medium text-ink">{formData.city} ({selectedCityInfo.transitDays})</span>
                 </div>
                 <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-[#7A6366]">Shipping Method:</span>
-                  <span className="font-medium text-[#201A1C]">Discreet Plain Brown Box (COD)</span>
+                  <span className="text-muted">Shipping Method:</span>
+                  <span className="font-medium text-ink">Discreet Plain Brown Box (COD)</span>
                 </div>
-                <div className="flex justify-between text-sm font-semibold text-[#6B011B] pt-1">
+                <div className="flex justify-between text-sm font-semibold text-crimson pt-1">
                   <span>Payable on Arrival:</span>
                   <span className="font-serif tabular-nums">Rs. {grandTotal.toLocaleString()}</span>
                 </div>
@@ -182,14 +182,14 @@ export const CheckoutModal: React.FC = () => {
                     handleFinish();
                     setTimeout(() => openTrackOrderModal(idToTrack), 250);
                   }}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#D9A96B] hover:bg-[#E4BA7D] text-[#201A1C] text-xs font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gold hover:bg-gold-light text-ink text-xs font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-2 shadow-sm"
                 >
                   <Truck className="w-4 h-4" />
                   <span>Track This Order Live</span>
                 </button>
                 <button
                   onClick={handleFinish}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#6B011B] hover:bg-[#8B1E2F] text-white text-xs font-semibold tracking-wider uppercase transition-colors"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-wider uppercase transition-colors"
                 >
                   Back to Shopping
                 </button>
@@ -198,11 +198,11 @@ export const CheckoutModal: React.FC = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Privacy Notice Banner */}
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#6B011B]/10 shadow-xs">
-                <ShieldCheck className="w-5 h-5 text-[#6B011B] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-crimson/10 shadow-xs">
+                <ShieldCheck className="w-5 h-5 text-crimson shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <span className="font-semibold text-[#201A1C] block">Discretion Guarantee</span>
-                  <p className="text-[#7A6366]">
+                  <span className="font-semibold text-ink block">Discretion Guarantee</span>
+                  <p className="text-muted">
                     Your parcel will arrive in a completely plain brown cardboard box. Couriers (TCS / Leopard / Call Courier) have no visibility into the contents.
                   </p>
                 </div>
@@ -211,7 +211,7 @@ export const CheckoutModal: React.FC = () => {
               {/* Form Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#201A1C] mb-1">
+                  <label className="block text-xs font-medium text-ink mb-1">
                     Full Name *
                   </label>
                   <input
@@ -220,12 +220,12 @@ export const CheckoutModal: React.FC = () => {
                     placeholder="e.g. Ayesha Khan"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/15 text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#201A1C] mb-1">
+                  <label className="block text-xs font-medium text-ink mb-1">
                     WhatsApp / Mobile Number *
                   </label>
                   <input
@@ -234,20 +234,20 @@ export const CheckoutModal: React.FC = () => {
                     placeholder="0300-1234567"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/15 text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#201A1C] mb-1">
+                  <label className="block text-xs font-medium text-ink mb-1">
                     City (Pakistan) *
                   </label>
                   <select
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/15 text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
                   >
                     {PAKISTAN_CITIES.map((city) => (
                       <option key={city.name} value={city.name}>
@@ -258,7 +258,7 @@ export const CheckoutModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#201A1C] mb-1">
+                  <label className="block text-xs font-medium text-ink mb-1">
                     Email Address (Optional)
                   </label>
                   <input
@@ -266,13 +266,13 @@ export const CheckoutModal: React.FC = () => {
                     placeholder="ayesha@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/15 text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#201A1C] mb-1">
+                <label className="block text-xs font-medium text-ink mb-1">
                   Complete Delivery Address *
                 </label>
                 <textarea
@@ -281,24 +281,24 @@ export const CheckoutModal: React.FC = () => {
                   placeholder="House/Apartment #, Street, Block, Area, Landmark"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#6B011B]/15 text-sm text-[#201A1C] focus:outline-none focus:border-[#6B011B]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
                 />
               </div>
 
               {/* Delivery Speed Callout */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#6B011B]/10 text-xs">
-                <div className="flex items-center gap-2 text-[#7A6366]">
-                  <Clock className="w-4 h-4 text-[#C89B58]" />
+              <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-crimson/10 text-xs">
+                <div className="flex items-center gap-2 text-muted">
+                  <Clock className="w-4 h-4 text-gold" />
                   <span>Estimated delivery to <strong>{formData.city}</strong>:</span>
                 </div>
-                <span className="font-semibold text-[#6B011B]">{selectedCityInfo.transitDays}</span>
+                <span className="font-semibold text-crimson">{selectedCityInfo.transitDays}</span>
               </div>
 
               {/* Order Summary & Submit Button */}
-              <div className="border-t border-[#6B011B]/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="border-t border-crimson/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs text-[#7A6366] block">Total Amount Due at Doorstep:</span>
-                  <span className="font-serif text-2xl font-bold text-[#6B011B] tabular-nums">
+                  <span className="text-xs text-muted block">Total Amount Due at Doorstep:</span>
+                  <span className="font-serif text-2xl font-bold text-crimson tabular-nums">
                     Rs. {grandTotal.toLocaleString()}
                   </span>
                 </div>
@@ -306,9 +306,9 @@ export const CheckoutModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting || items.length === 0}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#6B011B] hover:bg-[#8B1E2F] text-white text-xs font-semibold tracking-wider uppercase transition-colors shadow-lg shadow-[#6B011B]/20 disabled:opacity-50"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-wider uppercase transition-colors shadow-lg shadow-crimson/20 disabled:opacity-50"
                 >
-                  {isSubmitting ? 'Confirming Order...' : 'Confirm Cash on Delivery Order'}
+                  {isSubmitting ? 'Confirming Order...' : 'Place order'}
                 </button>
               </div>
             </form>

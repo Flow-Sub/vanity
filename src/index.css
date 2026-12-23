@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-fashion: 'Bodoni Moda', Didot, 'Times New Roman', serif;
-  --font-sans: 'Jost', system-ui, sans-serif;
+  --font-serif: 'DM Serif Text', Georgia, serif;
+  --font-fashion: 'DM Serif Text', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
   
-  --color-crimson: #6B011B;
-  --color-rose: #8B1E2F;
-  --color-blush: #F6E3E6;
-  --color-cream: #FFF8F8;
+  --color-crimson: #990012;
+  --color-rose: #75000E;
+  --color-blush: #F7E1C7;
+  --color-cream: #F6F4F2;
   --color-ink: #201A1C;
-  --color-muted: #7A6366;
-  --color-gold: #C89B58;
-  --color-gold-light: #E4BA7D;
+  --color-muted: #65564F;
+  --color-gold: #A27D54;
+  --color-gold-light: #F7E1C7;
 }
 
 :root {
@@ -21,8 +21,8 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #FFF8F8;
-  color: #201A1C;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   overflow-x: clip;
 }
 
@@ -33,6 +33,38 @@ h1, h2, h3, .font-serif {
 .font-fashion {
   font-family: var(--font-fashion);
   font-optical-sizing: auto;
+}
+
+@media (width < 40rem) {
+  .hero-photo {
+    background: linear-gradient(to bottom, var(--color-blush), var(--color-cream));
+  }
+
+  .hero-photo img {
+    mask-image:
+      linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent),
+      linear-gradient(to bottom, transparent, black 12px, black calc(100% - 12px), transparent),
+      radial-gradient(ellipse 44px 36px at top left, transparent, black),
+      radial-gradient(ellipse 44px 36px at top right, transparent, black);
+    mask-composite: intersect;
+  }
+}
+
+.size-chip {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-crimson/25 bg-white px-3 py-2 text-sm font-semibold text-ink transition-colors;
+}
+
+.size-chip:hover:not(:disabled) {
+  @apply border-crimson;
+}
+
+.size-chip[aria-pressed="true"] {
+  @apply border-crimson bg-crimson text-white;
+}
+
+.size-chip:disabled {
+  @apply cursor-not-allowed bg-cream text-muted/70 opacity-75;
+  text-decoration: line-through;
 }
 
 /* A restrained version of the reference site's drifting rose-petal effect. */
@@ -121,14 +153,14 @@ h1, h2, h3, .font-serif {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF8F8;
+  background: var(--color-cream);
 }
 ::-webkit-scrollbar-thumb {
-  background: #8B1E2F40;
+  background: color-mix(in srgb, var(--color-crimson) 25%, transparent);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B1E2F80;
+  background: color-mix(in srgb, var(--color-crimson) 50%, transparent);
 }
 
 /* Continuous marquee banner */

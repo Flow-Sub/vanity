@@ -6,6 +6,12 @@ export type BraCategory =
   | 'strapless' 
   | 'under-1000';
 
+export interface ProductColor {
+  name: string;
+  hex: string;
+  sizes?: string[];
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -25,7 +31,7 @@ export interface Product {
   padding: 'Lightly Padded' | 'Push-Up' | 'Non-Padded' | 'Removable Pads';
   underwire: 'Wired' | 'Wireless';
   availableSizes: string[];
-  colors: { name: string; hex: string }[];
+  colors: ProductColor[];
   sisterSizes: { [key: string]: string[] };
   inStock: boolean;
   featured?: boolean;

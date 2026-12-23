@@ -21,12 +21,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
   };
 
   return (
-    <footer className="bg-[#201A1C] text-white/70 font-sans border-t border-[#6B011B]/30 pt-16 pb-12 px-6">
+    <footer className="bg-ink text-white/70 font-sans border-t border-crimson/30 pt-16 pb-12 px-6">
       <div className="max-w-[1440px] mx-auto">
         {/* Pakistani Trust Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-white/10 text-center md:text-left">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <div className="w-10 h-10 rounded-full bg-[#6B011B]/40 flex items-center justify-center text-[#D9A96B]">
+            <div className="w-10 h-10 rounded-full bg-crimson/40 flex items-center justify-center text-gold">
               <Truck className="w-5 h-5" />
             </div>
             <h4 className="text-white text-xs uppercase tracking-widest font-semibold">
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
           </div>
 
           <div className="flex flex-col items-center md:items-start gap-2">
-            <div className="w-10 h-10 rounded-full bg-[#6B011B]/40 flex items-center justify-center text-[#D9A96B]">
+            <div className="w-10 h-10 rounded-full bg-crimson/40 flex items-center justify-center text-gold">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h4 className="text-white text-xs uppercase tracking-widest font-semibold">
@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
           </div>
 
           <div className="flex flex-col items-center md:items-start gap-2">
-            <div className="w-10 h-10 rounded-full bg-[#6B011B]/40 flex items-center justify-center text-[#D9A96B]">
+            <div className="w-10 h-10 rounded-full bg-crimson/40 flex items-center justify-center text-gold">
               <RotateCcw className="w-5 h-5" />
             </div>
             <h4 className="text-white text-xs uppercase tracking-widest font-semibold">
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
           </div>
 
           <div className="flex flex-col items-center md:items-start gap-2">
-            <div className="w-10 h-10 rounded-full bg-[#6B011B]/40 flex items-center justify-center text-[#D9A96B]">
+            <div className="w-10 h-10 rounded-full bg-crimson/40 flex items-center justify-center text-gold">
               <Lock className="w-5 h-5" />
             </div>
             <h4 className="text-white text-xs uppercase tracking-widest font-semibold">
@@ -94,32 +94,32 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
             </h5>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/shop" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop" className="hover:text-gold transition-colors">
                   All Bras & Lingerie
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=padded-tshirt" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop?category=padded-tshirt" className="hover:text-gold transition-colors">
                   Padded & T-Shirt Bras
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=daily-comfort" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop?category=daily-comfort" className="hover:text-gold transition-colors">
                   Daily Cotton Wireless
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=fancy-lace" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop?category=fancy-lace" className="hover:text-gold transition-colors">
                   Fancy & French Lace
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=full-support" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop?category=full-support" className="hover:text-gold transition-colors">
                   Full Coverage Support
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=under-1000" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/shop?category=under-1000" className="hover:text-gold transition-colors">
                   Budget Bras Under Rs. 1,000
                 </Link>
               </li>
@@ -133,12 +133,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
             </h5>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/size-guide" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/size-guide" className="hover:text-gold transition-colors">
                   Bra Size Calculator
                 </Link>
               </li>
               <li>
-                <Link to="/size-guide#sister-sizes" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/size-guide#sister-sizes" className="hover:text-gold transition-colors">
                   Sister Size Guide
                 </Link>
               </li>
@@ -146,19 +146,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
                 <button
                   type="button"
                   onClick={onOpenTrackOrder}
-                  className="hover:text-[#D9A96B] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-gold transition-colors text-left flex items-center gap-1.5"
                 >
-                  <Truck className="w-3.5 h-3.5 text-[#D9A96B]" />
+                  <Truck className="w-3.5 h-3.5 text-gold" />
                   <span>Track Your Order</span>
                 </button>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/about" className="hover:text-gold transition-colors">
                   Discreet Packaging Policy
                 </Link>
               </li>
               <li>
-                <Link to="/about#exchange" className="hover:text-[#D9A96B] transition-colors">
+                <Link to="/about#exchange" className="hover:text-gold transition-colors">
                   14-Day Exchanges & Returns
                 </Link>
               </li>
@@ -180,17 +180,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#D9A96B]"
+                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-gold"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-lg bg-[#6B011B] hover:bg-[#8B1E2F] text-[#FFF8F8] text-xs font-semibold uppercase tracking-wider transition-colors"
+                className="w-full py-2 rounded-lg bg-crimson hover:bg-rose text-cream text-xs font-semibold uppercase tracking-wider transition-colors"
               >
                 Join Private List
               </button>
             </form>
             {subscribed && (
-              <div className="flex items-center gap-1.5 text-xs text-[#D9A96B] mt-2">
+              <div className="flex items-center gap-1.5 text-xs text-gold mt-2">
                 <Check className="w-3.5 h-3.5" />
                 <span>Thank you. You are on the private list!</span>
               </div>
@@ -210,7 +210,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
             <span>·</span>
             <span>100% Discreet Delivery</span>
             <span>·</span>
-            <Link to="/login" className="text-white/70 hover:text-[#D9A96B] transition-colors underline">
+            <Link to="/login" className="text-white/70 hover:text-gold transition-colors underline">
               Admin Portal
             </Link>
           </div>

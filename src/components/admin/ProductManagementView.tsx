@@ -29,16 +29,20 @@ import {
 } from '../../lib/supabase';
 import { BulkUploadProductsModal } from './BulkUploadProductsModal';
 import { STORE_IMAGE_ASSETS } from '../../assets/imageUrls';
+import { BRA_SIZE_CHART, CHART_CUPS, normalizeSize, sortSizes } from '../../lib/braSizing';
+import type { ProductColor } from '../../types/product';
 
 interface Props {
   onNotify?: (message: string, type?: 'success' | 'warning' | 'info') => void;
 }
 
-const AVAILABLE_BRA_SIZES = [
-  '30B', '32A', '32B', '32C', '32D',
-  '34A', '34B', '34C', '34D',
-  '36A', '36B', '36C', '36D',
-  '38B', '38C', '38D', '40B', '40C', '42B'
+const AVAILABLE_BRA_SIZES = BRA_SIZE_CHART.flatMap(({ band }) => CHART_CUPS.map((cup) => `${band}${cup}`));
+const STANDARD_SIZES = BRA_SIZE_CHART.filter(({ band }) => band >= 32 && band <= 42).map(({ band }) => `${band}B`);
+const COTTON_LINE_SIZES = AVAILABLE_BRA_SIZES.filter((size) => !size.startsWith('30'));
+const STANDARD_COLORS: ProductColor[] = [
+  { name: 'Black', hex: '#191919' },
+  { name: 'Skin', hex: '#DECBB7' },
+  { name: 'White', hex: '#FFFFFF' },
 ];
 
 export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
@@ -92,6 +96,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
   const [formPadding, setFormPadding] = useState('Lightly Padded');
   const [formUnderwire, setFormUnderwire] = useState('Wired');
   const [formSelectedSizes, setFormSelectedSizes] = useState<string[]>(['32B', '34B', '36B']);
+  const [formColors, setFormColors] = useState<ProductColor[]>(STANDARD_COLORS);
   const [formImageUrl, setFormImageUrl] = useState(STORE_IMAGE_ASSETS.claraWhite);
   const [formFeatured, setFormFeatured] = useState(false);
 
@@ -139,7 +144,8 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     setFormCoverage('Demi Cup');
     setFormPadding('Lightly Padded');
     setFormUnderwire('Wired');
-    setFormSelectedSizes(['32B', '34B', '36B', '36C']);
+    setFormSelectedSizes(STANDARD_SIZES);
+    setFormColors(STANDARD_COLORS);
     setFormImageUrl(STORE_IMAGE_ASSETS.claraWhite);
     setFormFeatured(false);
     setUploadNotice(null);
@@ -163,7 +169,8 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     setFormCoverage(product.coverage);
     setFormPadding(product.padding);
     setFormUnderwire(product.underwire);
-    setFormSelectedSizes(product.availableSizes || ['34B', '36B']);
+    setFormSelectedSizes(sortSizes(product.availableSizes || []));
+    setFormColors(product.colors || []);
     setFormImageUrl(product.whiteBgImage);
     setFormFeatured(product.featured);
     setUploadNotice(null);
@@ -197,9 +204,25 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     }
   };
 
+  const updateColor = (index: number, color: ProductColor) => {
+    setFormColors((colors) => colors.map((entry, position) => position === index ? color : entry));
+  };
+
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formName.trim()) return;
+
+    const availableSizes = sortSizes(formSelectedSizes);
+    const colors = formColors.map((color) => ({
+      ...color,
+      name: color.name.trim(),
+      sizes: color.sizes === undefined ? undefined : sortSizes(color.sizes).filter((size) => availableSizes.includes(size)),
+    }));
+    const colorNames = colors.map((color) => color.name.toLowerCase());
+    if (!availableSizes.length || !colors.length || colorNames.some((name) => !name) || new Set(colorNames).size !== colorNames.length) {
+      setUploadNotice('Select at least one size and add a unique name for each color.');
+      return;
+    }
 
     const slug = formName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
@@ -223,11 +246,8 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
       coverage: formCoverage,
       padding: formPadding,
       underwire: formUnderwire,
-      availableSizes: formSelectedSizes.length ? formSelectedSizes : ['34B'],
-      colors: editingProduct ? editingProduct.colors : [
-        { name: 'Nude Almond', hex: '#E2BFB0' },
-        { name: 'Classic Black', hex: '#1C1917' }
-      ],
+      availableSizes,
+      colors,
       inStock: Number(formStock) > 0,
       featured: formFeatured,
       bestSeller: editingProduct?.bestSeller || false,
@@ -802,13 +822,22 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                 <label className="text-zinc-300 font-medium block">
                   Available Cup & Band Sizes
                 </label>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setFormSelectedSizes(STANDARD_SIZES)} className="rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
+                    Standard · 32–42 B
+                  </button>
+                  <button type="button" onClick={() => setFormSelectedSizes(COTTON_LINE_SIZES)} className="rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
+                    Cotton Line · 32–50 A–DD
+                  </button>
+                </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {AVAILABLE_BRA_SIZES.map((size) => {
+                  {sortSizes([...AVAILABLE_BRA_SIZES, ...formSelectedSizes, ...(editingProduct?.availableSizes || [])]).map((size) => {
                     const isSelected = formSelectedSizes.includes(size);
                     return (
                       <button
                         type="button"
                         key={size}
+                        aria-pressed={isSelected}
                         onClick={() => handleToggleSize(size)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                           isSelected
@@ -822,6 +851,44 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                   })}
                 </div>
               </div>
+
+              <fieldset className="space-y-3">
+                <legend className="font-medium text-zinc-300">Colors and available sizes</legend>
+                {formColors.map((color, index) => {
+                  const selected = color.sizes?.map(normalizeSize);
+                  return (
+                    <div key={index} className="space-y-2 rounded-xl border border-zinc-800 p-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input type="color" aria-label={`Color ${index + 1} swatch`} value={color.hex} onChange={(event) => updateColor(index, { ...color, hex: event.target.value })} />
+                        <input type="text" required aria-label={`Color ${index + 1} name`} value={color.name} onChange={(event) => updateColor(index, { ...color, name: event.target.value })} className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-[#1b1b22] px-3 py-2 text-white" />
+                        <button type="button" aria-label={`Remove color ${color.name || index + 1}`} onClick={() => setFormColors((colors) => colors.filter((_, position) => position !== index))} className="min-h-9 px-2 text-xs text-zinc-400">
+                          Remove
+                        </button>
+                      </div>
+                      <label className="flex items-center gap-2 text-xs text-zinc-300">
+                        <input type="checkbox" checked={selected !== undefined} onChange={(event) => updateColor(index, { ...color, sizes: event.target.checked ? formSelectedSizes : undefined })} />
+                        Limit this color to selected sizes
+                      </label>
+                      {selected && (
+                        <div className="flex flex-wrap gap-2">
+                          {sortSizes(formSelectedSizes).map((size) => (
+                            <label key={size} className="flex items-center gap-1.5 text-xs text-zinc-300">
+                              <input type="checkbox" checked={selected.includes(size)} onChange={(event) => updateColor(index, {
+                                ...color,
+                                sizes: event.target.checked ? [...selected, size] : selected.filter((entry) => entry !== size),
+                              })} />
+                              {size}
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                <button type="button" onClick={() => setFormColors((colors) => [...colors, { name: '', hex: '#FFFFFF' }])} className="rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
+                  Add color
+                </button>
+              </fieldset>
 
               {/* Construction Specs: Underwire, Padding, Coverage */}
               <div className="grid grid-cols-3 gap-3">

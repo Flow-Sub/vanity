@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { Product, CartItem } from '../types/product';
 import { getLiveProduct } from '../data/products';
+import { availableProductSizes, colorsForSize, normalizeSize } from '../lib/braSizing';
 
 interface CartContextType {
   items: CartItem[];
@@ -8,8 +9,8 @@ interface CartContextType {
   openCart: () => void;
   closeCart: () => void;
   addToCart: (product: Product, size: string, color?: string, quantity?: number) => void;
-  removeFromCart: (productId: string, size: string) => void;
-  updateQuantity: (productId: string, size: string, quantity: number) => void;
+  removeFromCart: (productId: string, size: string, color: string) => void;
+  changeQuantity: (productId: string, size: string, color: string, delta: number) => void;
   clearCart: () => void;
   itemCount: number;
   subtotal: number;
@@ -25,6 +26,10 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const FREE_SHIPPING_THRESHOLD = 3500;
 const STANDARD_SHIPPING_FEE = 199;
+
+function matchesVariant(item: CartItem, productId: string, size: string, color: string) {
+  return item.product.id === productId && normalizeSize(item.size) === normalizeSize(size) && item.color === color;
+}
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>(() => {
@@ -85,37 +90,34 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const closeCheckout = () => setIsCheckoutOpen(false);
 
   const addToCart = (product: Product, size: string, color?: string, quantity: number = 1) => {
-    const selectedColor = color || product.colors[0]?.name || 'Standard';
+    const selectedSize = normalizeSize(size);
+    const colors = colorsForSize(product, selectedSize);
+    const selectedColor = color || colors[0]?.name;
+    if (!availableProductSizes(product).includes(selectedSize) || !colors.some((option) => option.name === selectedColor) || !selectedColor) return;
+
     setItems((prev) => {
       const existingIndex = prev.findIndex(
-        (item) => item.product.id === product.id && item.size === size && item.color === selectedColor
+        (item) => matchesVariant(item, product.id, selectedSize, selectedColor)
       );
 
       if (existingIndex > -1) {
-        const updated = [...prev];
-        updated[existingIndex].quantity += quantity;
-        return updated;
+        return prev.map((item, index) =>
+          index === existingIndex ? { ...item, quantity: item.quantity + quantity } : item,
+        );
       }
 
-      return [...prev, { product, size, color: selectedColor, quantity }];
+      return [...prev, { product, size: selectedSize, color: selectedColor, quantity }];
     });
-    setIsOpen(true);
   };
 
-  const removeFromCart = (productId: string, size: string) => {
-    setItems((prev) => prev.filter((item) => !(item.product.id === productId && item.size === size)));
+  const removeFromCart = (productId: string, size: string, color: string) => {
+    setItems((prev) => prev.filter((item) => !matchesVariant(item, productId, size, color)));
   };
 
-  const updateQuantity = (productId: string, size: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(productId, size);
-      return;
-    }
-    setItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId && item.size === size ? { ...item, quantity } : item
-      )
-    );
+  const changeQuantity = (productId: string, size: string, color: string, delta: number) => {
+    setItems((prev) => prev.map((item) =>
+      matchesVariant(item, productId, size, color) ? { ...item, quantity: item.quantity + delta } : item,
+    ).filter((item) => item.quantity > 0));
   };
 
   const clearCart = () => {
@@ -136,7 +138,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         closeCart,
         addToCart,
         removeFromCart,
-        updateQuantity,
+        changeQuantity,
         clearCart,
         itemCount,
         subtotal,
