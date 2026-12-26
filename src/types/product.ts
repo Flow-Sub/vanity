@@ -34,6 +34,7 @@ export interface Product {
   colors: ProductColor[];
   sisterSizes: { [key: string]: string[] };
   inStock: boolean;
+  stock?: number;
   featured?: boolean;
   bestSeller?: boolean;
 }

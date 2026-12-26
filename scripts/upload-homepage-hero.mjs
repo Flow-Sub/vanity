@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 import { config } from 'dotenv';
 config({ quiet: true });
-const client = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+const client = createClient(process.env.VITE_SUPABASE_URL, (process.env.SUPABASE_SECRET_KEY || process.env.VITE_SUPABASE_SECRET_KEY), { auth: { persistSession: false } });
 const bucket = process.env.VITE_SUPABASE_BUCKET || 'Vanity';
 const path = 'homepage/luxury-lace-cream-pedestals.png';
 const { error } = await client.storage.from(bucket).upload(path, readFileSync('Luxury Lace Bras on Cream Pedestals.png'), { contentType: 'image/png', upsert: true, cacheControl: '31536000' });

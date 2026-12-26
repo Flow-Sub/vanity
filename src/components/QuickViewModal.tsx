@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Product } from '../types/product';
 import { ProductPurchase } from './ProductPurchase';
+import { ProductGallery } from './ProductGallery';
 import { Link } from 'react-router-dom';
+import { getLiveProduct } from '../data/products';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -13,11 +15,10 @@ interface QuickViewModalProps {
 }
 
 export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose, preferredSize }) => (
-  product && <QuickView key={product.id} product={product} onClose={onClose} preferredSize={preferredSize} />
+  product && <QuickView key={product.id} product={getLiveProduct(product.id) ?? product} onClose={onClose} preferredSize={preferredSize} />
 );
 
 function QuickView({ product, onClose, preferredSize }: Omit<QuickViewModalProps, 'product'> & { product: Product }) {
-  const [activeImageMode, setActiveImageMode] = useState<'white' | 'detail'>('white');
   const productLink = `/product/${product.id}${preferredSize ? `?size=${encodeURIComponent(preferredSize)}` : ''}`;
   const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -76,45 +77,7 @@ function QuickView({ product, onClose, preferredSize }: Omit<QuickViewModalProps
           </button>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Left: Interactive Image Switcher */}
-            <div className="space-y-3">
-              <div className="relative aspect-[4/3] bg-white rounded-2xl border border-crimson/10 overflow-hidden shadow-inner flex items-center justify-center p-4">
-                <img
-                  src={activeImageMode === 'white' ? product.whiteBgImage : product.hoverImage}
-                  alt={product.name}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full ${
-                    activeImageMode === 'white' ? 'object-contain' : 'object-cover'
-                  } transition-all duration-300`}
-                />
-              </div>
-
-              {/* View Switchers */}
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageMode('white')}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors ${
-                    activeImageMode === 'white'
-                      ? 'bg-crimson text-white'
-                      : 'bg-white border border-crimson/15 text-muted hover:text-ink'
-                  }`}
-                >
-                  Studio White BG
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageMode('detail')}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors ${
-                    activeImageMode === 'detail'
-                      ? 'bg-crimson text-white'
-                      : 'bg-white border border-crimson/15 text-muted hover:text-ink'
-                  }`}
-                >
-                  Macro Detail
-                </button>
-              </div>
-            </div>
+            <ProductGallery product={product} compact />
 
             {/* Right: Product Details & Size Picker */}
             <div className="space-y-4">
@@ -161,7 +124,7 @@ function QuickView({ product, onClose, preferredSize }: Omit<QuickViewModalProps
               {/* Discreet badge */}
               <div className="flex items-center gap-2 text-[11px] text-muted pt-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#0E5C3B] shrink-0" />
-                <span>Discreet Plain Packaging & Cash on Delivery across Pakistan</span>
+                <span>Discreet plain packaging</span>
               </div>
             </div>
           </div>

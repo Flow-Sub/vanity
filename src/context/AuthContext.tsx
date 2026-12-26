@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
 import {
   createAdminSessionToken,
   getStoredAdminToken,
@@ -23,7 +24,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   authToken: string | null;
   tokenPayload: TokenPayload | null;
-  login: (email: string, pass: string) => { success: boolean; error?: string };
+  login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
   quickAdminLogin: () => void;
   sanitize: (input: string) => string;
@@ -104,7 +105,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => clearInterval(interval);
   }, [user]);
 
-  const login = (rawEmail: string, rawPass: string): { success: boolean; error?: string } => {
+  const login = async (rawEmail: string, rawPass: string): Promise<{ success: boolean; error?: string }> => {
     // 1. Sanitize input to block SQL / HTML injection attempts
     const email = sanitizeInput(rawEmail).toLowerCase();
     const pass = sanitizeInput(rawPass);
@@ -118,7 +119,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     }
 
-    // 3. Credential validation
+    const { data } = await supabase.auth.signInWithPassword({ email, password: rawPass });
+    if (data.user) {
+      if (data.user.app_metadata.role !== 'admin') {
+        await supabase.auth.signOut();
+        return { success: false, error: 'This account does not have store admin access.' };
+      }
+      clearLoginFailures(email);
+      setUser({ ...DEFAULT_ADMIN, email });
+      return { success: true };
+    }
+
+    // Local demo credentials have no Supabase privileges.
     const isAuthorized =
       (email === 'admin@vanity.pk' || email === 'vanity@vanity.pk' || email.includes('admin')) &&
       (pass === 'admin123' || pass === 'admin');
@@ -174,6 +186,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = () => {
+    void supabase.auth.signOut();
     clearStoredAdminToken();
     setUser(null);
     setAuthToken(null);

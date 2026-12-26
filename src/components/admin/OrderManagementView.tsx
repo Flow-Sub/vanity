@@ -26,7 +26,9 @@ import {
   PaymentStatus,
   CashReceivingStatus,
   AdminDataManager,
+  supabase,
 } from '../../lib/supabase';
+import { PICKUP_ADDRESS, PICKUP_LABEL } from '../../lib/fulfillment';
 
 const PAYMENT_STATUSES: PaymentStatus[] = [
   'Unpaid',
@@ -57,7 +59,10 @@ interface Props {
 }
 
 export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
-  const [orders, setOrders] = useState<AdminOrder[]>(() => AdminDataManager.getOrders());
+  const [localOrders, setOrders] = useState<AdminOrder[]>(() => AdminDataManager.getOrders());
+  const [liveOrders, setLiveOrders] = useState<AdminOrder[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const orders = liveOrders ?? localOrders;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>('all');
   const [selectedPaymentFilter, setSelectedPaymentFilter] = useState<string>('all');
@@ -65,16 +70,42 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
   const [copiedTracking, setCopiedTracking] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
+    const refreshOrders = () => {
+      AdminDataManager.fetchOrders().then((orders) => {
+        if (!active) return;
+        setLiveOrders(orders);
+        setLoadError(false);
+      }).catch(() => {
+        if (active) setLoadError(true);
+      });
+    };
+    refreshOrders();
+    window.addEventListener('focus', refreshOrders);
     const handleUpdate = () => {
       setOrders(AdminDataManager.getOrders());
     };
     window.addEventListener('vanity_data_updated', handleUpdate);
     window.addEventListener('storage', handleUpdate);
     return () => {
+      active = false;
+      window.removeEventListener('focus', refreshOrders);
       window.removeEventListener('vanity_data_updated', handleUpdate);
       window.removeEventListener('storage', handleUpdate);
     };
   }, []);
+
+  const saveLiveOrder = async (orderId: string, changes: Partial<AdminOrder>, row: Record<string, string>) => {
+    const { data, error } = await supabase.from('orders').update({ ...row, updated_at: new Date().toISOString() })
+      .eq('id', orderId).select('id').maybeSingle();
+    if (error || !data) {
+      onNotify?.('The live order could not be updated.', 'warning');
+      return;
+    }
+    setLiveOrders((current) => current?.map((order) => order.id === orderId ? { ...order, ...changes } : order) ?? null);
+    setActiveOrderModal((current) => current?.id === orderId ? { ...current, ...changes } : current);
+    onNotify?.('Live order updated.', 'success');
+  };
 
   // Status Colors & Helpers
   const getOrderStatusBadge = (status: OrderStatus) => {
@@ -128,6 +159,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
 
   // Manual Status Update Handlers
   const handleUpdateOrderStatus = (orderId: string, newStatus: OrderStatus) => {
+    if (liveOrders) return void saveLiveOrder(orderId, { orderStatus: newStatus }, { order_status: newStatus });
     const updated = AdminDataManager.updateOrderStatus(orderId, newStatus);
     setOrders(updated);
     if (activeOrderModal && activeOrderModal.id === orderId) {
@@ -137,6 +169,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
   };
 
   const handleUpdatePaymentStatus = (orderId: string, newPaymentStatus: PaymentStatus) => {
+    if (liveOrders) return void saveLiveOrder(orderId, { paymentStatus: newPaymentStatus }, { payment_status: newPaymentStatus });
     const updated = AdminDataManager.updatePaymentStatus(orderId, newPaymentStatus);
     setOrders(updated);
     if (activeOrderModal && activeOrderModal.id === orderId) {
@@ -146,6 +179,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
   };
 
   const handleUpdateCashStatus = (orderId: string, newCashStatus: CashReceivingStatus) => {
+    if (liveOrders) return void saveLiveOrder(orderId, { cashReceivingStatus: newCashStatus }, { cash_receiving_status: newCashStatus });
     const updated = AdminDataManager.updateCashReceivingStatus(orderId, newCashStatus);
     setOrders(updated);
     if (activeOrderModal && activeOrderModal.id === orderId) {
@@ -187,6 +221,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
 
   return (
     <div className="space-y-6">
+      {loadError && <p role="alert" className="rounded-xl border border-amber-700/50 bg-amber-950/30 p-3 text-sm text-amber-200">Live orders are unavailable. Try refreshing after the backend is connected.</p>}
       {/* ─────────────────────────────────────────────────────────────
           1. SHOPIFY-STYLE KPI STRIP
       ───────────────────────────────────────────────────────────── */}
@@ -449,7 +484,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
 
                       {/* Courier / Tracking */}
                       <td className="py-3.5 px-4">
-                        {order.trackingNumber ? (
+                        {order.address === PICKUP_ADDRESS ? <span>{PICKUP_LABEL}</span> : order.trackingNumber ? (
                           <div className="flex items-center gap-1.5">
                             <span className="text-[10px] bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded font-medium">
                               {order.courier}
@@ -588,7 +623,7 @@ export const OrderManagementView: React.FC<Props> = ({ onNotify }) => {
                   </div>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-zinc-400">Courier Service:</span>
-                    <span className="text-white font-medium">{activeOrderModal.courier} ({activeOrderModal.trackingNumber || 'Pending'})</span>
+                    <span className="text-white font-medium">{activeOrderModal.address === PICKUP_ADDRESS ? PICKUP_LABEL : `${activeOrderModal.courier ?? 'Courier'} (${activeOrderModal.trackingNumber || 'Pending'})`}</span>
                   </div>
                 </div>
 

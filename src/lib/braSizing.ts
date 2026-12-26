@@ -30,7 +30,7 @@ export function sortSizes(sizes: string[]): string[] {
 
 export function colorsForSize(product: Product, size: string) {
   return product.colors.filter((color) =>
-    color.sizes === undefined || color.sizes.some((option) => normalizeSize(option) === size),
+    color.sizes == null || color.sizes.some((option) => normalizeSize(option) === size),
   );
 }
 

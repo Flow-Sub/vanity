@@ -1,320 +1,197 @@
-import React, { useState } from 'react';
-import { X, ShieldCheck, CheckCircle2, Truck, Package, Clock } from 'lucide-react';
+import { useId, useRef, useState, type FormEvent } from 'react';
+import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { PAKISTAN_CITIES } from '../data/products';
-import { AdminDataManager, AdminOrder } from '../lib/supabase';
+import { getLiveProduct, PAKISTAN_CITIES } from '../data/products';
+import { availableProductSizes, colorsForSize, normalizeSize } from '../lib/braSizing';
+import { formatPrice, PICKUP_ADDRESS, PICKUP_LABEL, whatsAppLink, whatsAppOrderLink } from '../lib/fulfillment';
+import { AdminDataManager, type AdminOrder } from '../lib/supabase';
+import { FulfillmentOptions } from './FulfillmentOptions';
+import { PurchaseSheet } from './PurchaseSheet';
 import { openTrackOrderModal } from './TrackOrderModal';
-import confetti from 'canvas-confetti';
 
-export const CheckoutModal: React.FC = () => {
-  const {
-    isCheckoutOpen,
-    closeCheckout,
-    items,
-    subtotal,
-    shippingFee,
-    clearCart,
-  } = useCart();
+const fieldClass = 'mt-1 min-h-11 w-full rounded-xl border border-crimson/20 bg-white px-3 py-2 text-base font-normal text-ink focus:border-crimson focus:outline-none sm:text-sm';
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    city: 'Karachi',
-    address: '',
-    specialInstructions: 'Standard plain brown packaging',
-  });
+export function CheckoutModal() {
+  const { isCheckoutOpen } = useCart();
+  return isCheckoutOpen ? <Checkout /> : null;
+}
 
-  const [orderConfirmed, setOrderConfirmed] = useState(false);
-  const [confirmedOrderId, setConfirmedOrderId] = useState('');
+function Checkout() {
+  const { closeCheckout, items, subtotal, shippingFee, fulfillment, clearCart } = useCart();
+  const [details, setDetails] = useState({ fullName: '', phone: '', email: '', city: 'Karachi', address: '' });
+  const [confirmed, setConfirmed] = useState<AdminOrder | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const attempt = useRef<{ signature: string; requestId: string } | null>(null);
+  const submitting = useRef(false);
+  const formId = useId();
+  const pickup = fulfillment === 'pickup';
+  const total = subtotal + shippingFee;
 
-  if (!isCheckoutOpen) return null;
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting.current || items.length === 0) return;
+    setError('');
 
-  const selectedCityInfo = PAKISTAN_CITIES.find((c) => c.name === formData.city) || PAKISTAN_CITIES[0];
-  const grandTotal = subtotal + shippingFee;
+    const name = details.fullName.trim();
+    const phone = details.phone.trim();
+    const address = pickup ? PICKUP_ADDRESS : details.address.trim();
+    if (!name || !address || !/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+      setError('Enter your name, a valid mobile number, and any required delivery details.');
+      return;
+    }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+    const quantities = new Map<string, number>();
+    for (const item of items) {
+      quantities.set(item.product.id, (quantities.get(item.product.id) ?? 0) + item.quantity);
+    }
+    const invalid = items.some(({ product, size, color }) => {
+      const live = getLiveProduct(product.id);
+      const normalized = normalizeSize(size);
+      return !live || live.price !== product.price || !availableProductSizes(live).includes(normalized) ||
+        !colorsForSize(live, normalized).some((option) => option.name === color) ||
+        (quantities.get(product.id) ?? 0) > (live.stock ?? Infinity);
+    });
+    if (invalid) {
+      setError('An item in your bag has changed. Review the size, colour or quantity before trying again.');
+      return;
+    }
+
+    const city = pickup ? 'Karachi' : details.city;
+    const lines = items.map(({ product, size, color, quantity }) => ({
+      productId: product.id, productName: product.name, size: normalizeSize(size), color, quantity,
+      price: product.price, image: product.whiteBgImage,
+    }));
+    const signature = JSON.stringify([name, phone, details.email, city, address, lines, total, fulfillment]);
+    if (attempt.current?.signature !== signature) {
+      attempt.current = { signature, requestId: crypto.randomUUID() };
+    }
+    const { requestId } = attempt.current;
+    const now = new Date().toISOString();
+    const order: AdminOrder = {
+      id: 'ord-' + requestId,
+      orderNumber: '',
+      customerName: name,
+      customerPhone: phone,
+      customerEmail: details.email.trim(),
+      city,
+      address,
+      discreetPackaging: true,
+      paymentMethod: 'COD',
+      paymentStatus: pickup ? 'Unpaid' : 'COD Pending',
+      orderStatus: 'Processing',
+      totalAmount: total,
+      items: lines,
+      notes: pickup ? 'Fulfilment: Free Karachi pickup' : 'Fulfilment: Ship to customer',
+      courier: pickup ? null : city === 'Karachi' ? 'TCS' : city === 'Lahore' ? 'Trax' : 'Leopard',
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    submitting.current = true;
     setIsSubmitting(true);
-
-    setTimeout(() => {
-      const generatedNum = `VAN-${Math.floor(1000 + Math.random() * 9000)}`;
-      setConfirmedOrderId(generatedNum);
-
-      // Create full AdminOrder object and persist directly to AdminDataManager
-      const newAdminOrder: AdminOrder = {
-        id: `ord-${Date.now()}`,
-        orderNumber: generatedNum,
-        customerName: formData.fullName || 'Customer (Web Checkout)',
-        customerPhone: formData.phone || '+92 300 1234567',
-        customerEmail: formData.email || 'guest@vanity.pk',
-        city: formData.city,
-        address: formData.address || `${formData.city}, Pakistan`,
-        discreetPackaging: true,
-        paymentMethod: 'COD',
-        paymentStatus: 'COD Pending',
-        orderStatus: 'Processing',
-        totalAmount: grandTotal,
-        items: items.map((it) => ({
-          productId: it.product.id,
-          productName: it.product.name,
-          size: it.size,
-          color: it.color,
-          quantity: it.quantity,
-          price: it.product.price,
-          image: it.product.whiteBgImage,
-        })),
-        notes: formData.specialInstructions || 'Discreet unbranded packaging requested.',
-        courier: formData.city === 'Karachi' ? 'TCS' : formData.city === 'Lahore' ? 'Trax' : 'Leopard',
-        trackingNumber: `TRX-${Math.floor(10000000 + Math.random() * 90000000)}`,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-
-      AdminDataManager.addOrder(newAdminOrder);
-
-      setOrderConfirmed(true);
-      setIsSubmitting(false);
+    try {
+      setConfirmed(await AdminDataManager.addOrder(order, fulfillment, requestId));
       clearCart();
-
-      // Fire celebratory confetti in brand colors
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#6B011B', '#8B1E2F', '#D9A96B', '#F6E3E6'],
-        });
-      } catch {
-        // fallback
-      }
-    }, 600);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Checkout is unavailable. Try again or order on WhatsApp.');
+    } finally {
+      submitting.current = false;
+      setIsSubmitting(false);
+    }
   };
 
-  const handleFinish = () => {
-    setOrderConfirmed(false);
-    closeCheckout();
-  };
+  const paidLabel = pickup ? 'Pay on pickup' : 'Pay on delivery';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-        onClick={orderConfirmed ? handleFinish : closeCheckout}
-      />
-
-      {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-cream rounded-3xl shadow-2xl border border-crimson/15 overflow-hidden z-10 max-h-[90dvh] flex flex-col">
-        {/* Header */}
-        <div className="shrink-0 px-4 sm:px-6 py-4 bg-white border-b border-crimson/10 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <Package className="w-5 h-5 text-crimson" />
-            <div>
-              <h3 className="font-serif text-lg font-semibold text-ink">
-                {orderConfirmed ? 'Order Confirmed!' : 'Checkout'}
-              </h3>
-              <p className="text-[11px] text-muted">
-                {orderConfirmed ? 'Your parcel is being prepared' : '100% Unmarked packaging · Pay at doorstep'}
-              </p>
-            </div>
+    <PurchaseSheet title={confirmed ? 'Order placed' : 'Checkout'} onClose={() => {
+      if (!submitting.current) closeCheckout();
+    }} footer={confirmed ? (
+      <>
+        <button type="button" className="min-h-11 text-sm font-semibold text-crimson underline underline-offset-4" onClick={() => {
+          closeCheckout();
+          openTrackOrderModal(confirmed.orderNumber);
+        }}>View order status</button>
+        <button type="button" onClick={closeCheckout} className="min-h-12 rounded-full bg-crimson px-5 text-sm font-semibold text-white hover:bg-rose">Continue shopping</button>
+      </>
+    ) : (
+      <div className="w-full space-y-2.5">
+        {error && <p role="alert" className="rounded-lg bg-red-50 p-2.5 text-sm text-rose">{error}</p>}
+        <div className="flex items-center justify-between gap-3">
+          <div aria-live="polite">
+            <span className="block text-xs text-muted">Order total</span>
+            <strong className="font-serif text-xl text-crimson">{formatPrice(total)}</strong>
           </div>
-          <button
-            onClick={orderConfirmed ? handleFinish : closeCheckout}
-            className="p-1 rounded-full text-muted hover:text-ink hover:bg-cream"
-            aria-label="Close dialog"
-          >
-            <X className="w-5 h-5" />
+          <button type="submit" form={formId} disabled={isSubmitting || items.length === 0} className="min-h-12 rounded-full bg-crimson px-6 text-sm font-semibold text-white hover:bg-rose disabled:opacity-45">
+            {isSubmitting ? 'Placing order…' : 'Place order'}
           </button>
         </div>
-
-        {/* Content Body */}
-        <div className="min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1">
-          {orderConfirmed ? (
-            <div className="py-6 text-center space-y-6">
-              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-[#0E5C3B] animate-bounce">
-                <CheckCircle2 className="w-10 h-10" />
-              </div>
-
-              <div>
-                <span className="text-xs uppercase tracking-widest font-semibold text-crimson">
-                  Shukriya! Thank You
-                </span>
-                <h4 className="font-serif text-2xl font-bold text-ink mt-1">
-                  Order #{confirmedOrderId} Placed
-                </h4>
-                <p className="text-sm text-muted max-w-md mx-auto mt-2">
-                  We have dispatched your order to our discreet packaging hub. You will receive a WhatsApp verification message shortly.
-                </p>
-              </div>
-
-              {/* Order Receipt Box */}
-              <div className="bg-white p-5 rounded-2xl border border-crimson/10 text-left text-xs space-y-3 max-w-md mx-auto shadow-sm">
-                <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-muted">Delivery To:</span>
-                  <span className="font-medium text-ink">{formData.fullName} ({formData.phone})</span>
-                </div>
-                <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-muted">City & Transit:</span>
-                  <span className="font-medium text-ink">{formData.city} ({selectedCityInfo.transitDays})</span>
-                </div>
-                <div className="flex justify-between border-b border-gray-100 pb-2">
-                  <span className="text-muted">Shipping Method:</span>
-                  <span className="font-medium text-ink">Discreet Plain Brown Box (COD)</span>
-                </div>
-                <div className="flex justify-between text-sm font-semibold text-crimson pt-1">
-                  <span>Payable on Arrival:</span>
-                  <span className="font-serif tabular-nums">Rs. {grandTotal.toLocaleString()}</span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-center gap-2 text-xs text-[#0E5C3B] bg-emerald-50 py-2.5 px-4 rounded-xl max-w-md mx-auto">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>Zero lingerie mention on shipment manifest. Label states: "Apparel".</span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const idToTrack = confirmedOrderId;
-                    handleFinish();
-                    setTimeout(() => openTrackOrderModal(idToTrack), 250);
-                  }}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gold hover:bg-gold-light text-ink text-xs font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <Truck className="w-4 h-4" />
-                  <span>Track This Order Live</span>
-                </button>
-                <button
-                  onClick={handleFinish}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-wider uppercase transition-colors"
-                >
-                  Back to Shopping
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Privacy Notice Banner */}
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-crimson/10 shadow-xs">
-                <ShieldCheck className="w-5 h-5 text-crimson shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <span className="font-semibold text-ink block">Discretion Guarantee</span>
-                  <p className="text-muted">
-                    Your parcel will arrive in a completely plain brown cardboard box. Couriers (TCS / Leopard / Call Courier) have no visibility into the contents.
-                  </p>
-                </div>
-              </div>
-
-              {/* Form Fields */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-ink mb-1">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Ayesha Khan"
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-ink mb-1">
-                    WhatsApp / Mobile Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="0300-1234567"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-ink mb-1">
-                    City (Pakistan) *
-                  </label>
-                  <select
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
-                  >
-                    {PAKISTAN_CITIES.map((city) => (
-                      <option key={city.name} value={city.name}>
-                        {city.name} ({city.transitDays} delivery)
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-ink mb-1">
-                    Email Address (Optional)
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="ayesha@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-ink mb-1">
-                  Complete Delivery Address *
-                </label>
-                <textarea
-                  required
-                  rows={2}
-                  placeholder="House/Apartment #, Street, Block, Area, Landmark"
-                  value={formData.address}
-                  onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-crimson/15 text-sm text-ink focus:outline-none focus:border-crimson"
-                />
-              </div>
-
-              {/* Delivery Speed Callout */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-crimson/10 text-xs">
-                <div className="flex items-center gap-2 text-muted">
-                  <Clock className="w-4 h-4 text-gold" />
-                  <span>Estimated delivery to <strong>{formData.city}</strong>:</span>
-                </div>
-                <span className="font-semibold text-crimson">{selectedCityInfo.transitDays}</span>
-              </div>
-
-              {/* Order Summary & Submit Button */}
-              <div className="border-t border-crimson/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs text-muted block">Total Amount Due at Doorstep:</span>
-                  <span className="font-serif text-2xl font-bold text-crimson tabular-nums">
-                    Rs. {grandTotal.toLocaleString()}
-                  </span>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting || items.length === 0}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-wider uppercase transition-colors shadow-lg shadow-crimson/20 disabled:opacity-50"
-                >
-                  {isSubmitting ? 'Confirming Order...' : 'Place order'}
-                </button>
-              </div>
-            </form>
+        {items.length > 0 && (
+          <a href={whatsAppOrderLink(items, fulfillment)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-emerald-800/25 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+            <MessageCircle aria-hidden="true" className="size-4" /> Order on WhatsApp
+          </a>
+        )}
+      </div>
+    )}>
+      {confirmed ? (
+        <div className="space-y-4 py-3">
+          <CheckCircle2 aria-hidden="true" className="size-9 text-emerald-700" />
+          <p className="text-sm">Thank you, {confirmed.customerName}. Your order <strong>#{confirmed.orderNumber}</strong> is being prepared.</p>
+          <dl className="space-y-2 rounded-xl bg-cream p-4 text-sm">
+            <div className="flex justify-between gap-3"><dt className="text-muted">Delivery</dt><dd>{pickup ? PICKUP_LABEL : 'Ship to you'}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted">City</dt><dd>{confirmed.city}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted">Total</dt><dd className="font-semibold">{formatPrice(confirmed.totalAmount)}</dd></div>
+          </dl>
+          {pickup && (
+            <a href={whatsAppLink('Hi Vanity! I’d like to arrange pickup for order #' + confirmed.orderNumber + '.')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800 underline underline-offset-4">
+              <MessageCircle aria-hidden="true" className="size-4" /> Arrange pickup on WhatsApp
+            </a>
           )}
         </div>
-      </div>
-    </div>
+      ) : (
+        <form id={formId} onSubmit={handleSubmit} className="space-y-4">
+          <fieldset disabled={isSubmitting} className="space-y-4">
+            <FulfillmentOptions />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-sm font-semibold">
+                Full name
+                <input type="text" autoComplete="name" required maxLength={120} className={fieldClass} value={details.fullName} onChange={(event) => setDetails({ ...details, fullName: event.target.value })} />
+              </label>
+              <label className="text-sm font-semibold">
+                Mobile number
+                <input type="tel" autoComplete="tel" required maxLength={24} placeholder="0300 1234567" className={fieldClass} value={details.phone} onChange={(event) => setDetails({ ...details, phone: event.target.value })} />
+              </label>
+              <label className="text-sm font-semibold">
+                City
+                {pickup ? (
+                  <input readOnly value="Karachi" className={fieldClass + ' bg-cream'} />
+                ) : (
+                  <select required autoComplete="address-level2" className={fieldClass} value={details.city} onChange={(event) => setDetails({ ...details, city: event.target.value })}>
+                    {PAKISTAN_CITIES.map(({ name }) => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                )}
+              </label>
+              <label className="text-sm font-semibold">
+                Email <span className="font-normal text-muted">(optional)</span>
+                <input type="email" autoComplete="email" maxLength={254} className={fieldClass} value={details.email} onChange={(event) => setDetails({ ...details, email: event.target.value })} />
+              </label>
+            </div>
+            {pickup ? (
+              <p className="text-sm text-muted">Contact us after placing your order to arrange collection.</p>
+            ) : (
+              <label className="block text-sm font-semibold">
+                Delivery address
+                <textarea autoComplete="street-address" rows={2} required maxLength={600} placeholder="House or apartment, street and area" className={fieldClass} value={details.address} onChange={(event) => setDetails({ ...details, address: event.target.value })} />
+              </label>
+            )}
+          </fieldset>
+          <dl className="space-y-1.5 rounded-xl bg-cream px-3 py-2.5 text-sm">
+            <div className="flex justify-between gap-2"><dt className="text-muted">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-muted">{pickup ? PICKUP_LABEL : 'Shipping'}</dt><dd>{shippingFee ? formatPrice(shippingFee) : 'Free'}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-muted">Payment</dt><dd>{paidLabel}</dd></div>
+          </dl>
+        </form>
+      )}
+    </PurchaseSheet>
   );
-};
+}

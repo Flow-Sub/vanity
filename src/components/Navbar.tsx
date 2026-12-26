@@ -3,6 +3,7 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Search, Menu, X, ShieldCheck, LayoutDashboard, Truck } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useCart } from '../context/CartContext';
+import { formatPrice, FREE_SHIPPING_THRESHOLD } from '../lib/fulfillment';
 
 interface NavbarProps {
   onOpenTrackOrder?: () => void;
@@ -42,9 +43,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             <span>100% Discreet Packaging in Plain Unmarked Boxes</span>
           </span>
           <span className="text-gold">✦</span>
-          <span>Cash on Delivery Across Pakistan</span>
+          <span>Free Pickup in Karachi</span>
           <span className="text-gold">✦</span>
-          <span>Free Delivery Over Rs. 3,500</span>
+          <span>Free Delivery From {formatPrice(FREE_SHIPPING_THRESHOLD)}</span>
           <span className="text-gold">✦</span>
           <span>14-Day Hassle-Free Exchange</span>
           <span className="text-gold">✦</span>
@@ -53,9 +54,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
             <span>100% Discreet Packaging in Plain Unmarked Boxes</span>
           </span>
           <span className="text-gold">✦</span>
-          <span>Cash on Delivery Across Pakistan</span>
+          <span>Free Pickup in Karachi</span>
           <span className="text-gold">✦</span>
-          <span>Free Delivery Over Rs. 3,500</span>
+          <span>Free Delivery From {formatPrice(FREE_SHIPPING_THRESHOLD)}</span>
           <span className="text-gold">✦</span>
           <span>14-Day Hassle-Free Exchange</span>
           <span className="text-gold">✦</span>
@@ -170,6 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTrackOrder, overlay = fals
 
             {/* Cart Button */}
             <button
+              data-shopping-bag
               onClick={openCart}
               className={`relative flex min-h-11 items-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-full text-xs tracking-wider uppercase font-medium transition-all duration-200 shadow-sm ${
                 overlay

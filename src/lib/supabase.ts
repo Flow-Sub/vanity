@@ -1,14 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import { resolveStoreImageUrl, STORE_IMAGE_ASSETS } from '../assets/imageUrls';
 import type { ProductColor } from '../types/product';
+import { PICKUP_ADDRESS, type Fulfillment } from './fulfillment';
 
 // Supabase configuration is loaded from the local .env file by Vite.
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-export const SUPABASE_SECRET_KEY = import.meta.env.VITE_SUPABASE_SECRET_KEY as string;
 export const SUPABASE_BUCKET = (import.meta.env.VITE_SUPABASE_BUCKET as string) || 'Vanity';
 
-if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SECRET_KEY) {
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
   throw new Error('Missing Supabase environment variables. Copy .env.example to .env and add the project keys.');
 }
 
@@ -17,10 +17,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true },
 });
 
-// Admin Supabase client (secret key for server/privileged operations)
-export const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
-  auth: { persistSession: false },
-});
+const supabaseAdmin = supabase;
 
 // -------------------------------------------------------------
 // Data Types
@@ -124,7 +121,7 @@ export interface AdminOrder {
   totalAmount: number; // PKR
   items: OrderLineItem[];
   notes?: string;
-  courier: 'TCS' | 'Leopard' | 'CallCourier' | 'Trax';
+  courier: 'TCS' | 'Leopard' | 'CallCourier' | 'Trax' | null;
   trackingNumber?: string;
   createdAt: string;
   updatedAt: string;
@@ -167,12 +164,11 @@ export async function uploadProductImageToVanityBucket(
     const fileName = `product-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
     const filePath = `products/${fileName}`;
 
-    // Attempt upload with admin client to bypass initial public RLS constraints
     const { error: uploadError } = await supabaseAdmin.storage
       .from(SUPABASE_BUCKET)
       .upload(filePath, file, {
         cacheControl: '3600',
-        upsert: true,
+        upsert: false,
       });
 
     if (uploadError) {
@@ -858,6 +854,7 @@ export const AdminDataManager = {
     if (error) throw new Error(error.message);
     const products = (data ?? []) as AdminProduct[];
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    this.notifyUpdates('products', products);
     return products;
   },
 
@@ -1073,69 +1070,72 @@ export const AdminDataManager = {
     }
   },
 
-  addOrder(order: AdminOrder): AdminOrder[] {
-    const current = this.getOrders();
-    const normalizedOrder = normalizeOrderPayments(order);
-    const updated = [normalizedOrder, ...current];
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
-
-    // Automatically decrement product inventory stock and sync inStock status
-    const products = this.getProducts();
-    let inventoryModified = false;
-    const updatedProducts = products.map((prod) => {
-      const quantityOrdered = order.items.reduce((quantity, item) => {
-        const matches = item.productId === prod.id ||
-          (!item.productId && item.productName.toLowerCase().trim() === prod.name.toLowerCase().trim());
-        return matches ? quantity + item.quantity : quantity;
-      }, 0);
-      if (quantityOrdered > 0) {
-        inventoryModified = true;
-        const newStock = Math.max(0, prod.stock - quantityOrdered);
-        return {
-          ...prod,
-          stock: newStock,
-          inStock: newStock > 0,
-        };
-      }
-      return prod;
+  async addOrder(order: AdminOrder, fulfillment: Fulfillment, requestId: string): Promise<AdminOrder> {
+    const { data, error } = await supabase.rpc('place_web_order', {
+      request_id: requestId,
+      customer_name: order.customerName,
+      customer_phone: order.customerPhone,
+      customer_email: order.customerEmail,
+      delivery_city: order.city,
+      delivery_address: order.address,
+      fulfillment,
+      expected_total: order.totalAmount,
+      order_items: order.items.map(({ productId, size, color, quantity }) => ({ productId, size, color, quantity })),
     });
 
-    if (inventoryModified) {
-      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(updatedProducts));
-      this.notifyUpdates('products', updatedProducts);
+    if (error) {
+      if (error.code === 'P0001') throw new Error(error.message);
+      throw new Error('Online checkout is unavailable right now. You can order on WhatsApp below.');
     }
 
-    this.notifyUpdates('orders', updated);
+    const receipt = normalizeOrderPayments({
+      ...order,
+      orderNumber: data.orderNumber,
+      totalAmount: Number(data.totalAmount),
+      createdAt: data.createdAt,
+      updatedAt: data.createdAt,
+    });
 
-    // Safe async sync to Supabase
-    (async () => {
-      try {
-        await supabaseAdmin.from('orders').insert({
-          id: order.id,
-          order_number: order.orderNumber,
-          customer_name: order.customerName,
-          customer_phone: order.customerPhone,
-          customer_email: order.customerEmail,
-          city: order.city,
-          address: order.address,
-          discreet_packaging: order.discreetPackaging,
-          payment_method: order.paymentMethod,
-          payment_status: order.paymentStatus,
-          order_status: order.orderStatus,
-          total_amount: order.totalAmount,
-          items: order.items,
-          notes: order.notes,
-          courier: order.courier,
-          tracking_number: order.trackingNumber,
-          created_at: order.createdAt,
-          updated_at: order.updatedAt,
-        });
-      } catch {
-        // Ignored if table not created
-      }
-    })();
+    try {
+      const updated = [receipt, ...this.getOrders().filter((entry) => entry.id !== receipt.id)];
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      this.notifyUpdates('orders', updated);
+    } catch {
+      // The order has already been saved in Supabase.
+    }
 
-    return updated;
+    void this.fetchProducts().catch(() => {});
+    return receipt;
+  },
+
+  async fetchOrders(): Promise<AdminOrder[] | null> {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user.app_metadata.role !== 'admin') return null;
+
+    const { data, error } = await supabase.from('orders').select('*').order('created_at', { ascending: false });
+    if (error) throw new Error(error.message);
+
+    return data.map((row) => normalizeOrderPayments({
+      id: row.id,
+      orderNumber: row.order_number,
+      customerName: row.customer_name,
+      customerPhone: row.customer_phone,
+      customerEmail: row.customer_email,
+      city: row.city,
+      address: row.address,
+      discreetPackaging: row.discreet_packaging,
+      paymentMethod: row.payment_method,
+      paymentStatus: row.payment_status,
+      cashReceivingStatus: row.cash_receiving_status,
+      orderStatus: row.order_status,
+      totalAmount: Number(row.total_amount),
+      items: row.items,
+      notes: row.notes,
+      courier: row.address === PICKUP_ADDRESS ? null : row.courier,
+      trackingNumber: row.tracking_number,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }));
   },
 
   updateOrderStatus(

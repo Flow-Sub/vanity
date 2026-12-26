@@ -10,7 +10,7 @@ const sourcePath = path.join(root, 'src', 'lib', 'supabase.ts');
 const source = await fs.readFile(sourcePath, 'utf8');
 
 const url = process.env.VITE_SUPABASE_URL;
-const secretKey = process.env.VITE_SUPABASE_SECRET_KEY;
+const secretKey = (process.env.SUPABASE_SECRET_KEY || process.env.VITE_SUPABASE_SECRET_KEY);
 const bucket = process.env.VITE_SUPABASE_BUCKET || 'Vanity';
 if (!url || !secretKey) throw new Error('Missing Supabase values in .env');
 const supabase = createClient(url, secretKey, {

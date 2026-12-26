@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Product, CartItem } from '../types/product';
 import { getLiveProduct } from '../data/products';
 import { availableProductSizes, colorsForSize, normalizeSize } from '../lib/braSizing';
+import { FREE_SHIPPING_THRESHOLD, fulfillmentFee, type Fulfillment } from '../lib/fulfillment';
 
 interface CartContextType {
   items: CartItem[];
@@ -9,14 +10,16 @@ interface CartContextType {
   openCart: () => void;
   closeCart: () => void;
   addToCart: (product: Product, size: string, color?: string, quantity?: number) => void;
+  addItemsToCart: (items: CartItem[]) => void;
   removeFromCart: (productId: string, size: string, color: string) => void;
   changeQuantity: (productId: string, size: string, color: string, delta: number) => void;
   clearCart: () => void;
   itemCount: number;
   subtotal: number;
   shippingFee: number;
-  freeShippingThreshold: number;
   remainingForFreeShipping: number;
+  fulfillment: Fulfillment;
+  setFulfillment: (fulfillment: Fulfillment) => void;
   isCheckoutOpen: boolean;
   openCheckout: () => void;
   closeCheckout: () => void;
@@ -24,11 +27,13 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const FREE_SHIPPING_THRESHOLD = 3500;
-const STANDARD_SHIPPING_FEE = 199;
-
 function matchesVariant(item: CartItem, productId: string, size: string, color: string) {
   return item.product.id === productId && normalizeSize(item.size) === normalizeSize(size) && item.color === color;
+}
+
+export function remainingProductStock(product: Product, items: CartItem[]) {
+  const reserved = items.reduce((total, item) => total + (item.product.id === product.id ? item.quantity : 0), 0);
+  return Math.max(0, (product.stock ?? Infinity) - reserved);
 }
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -43,6 +48,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [isOpen, setIsOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [fulfillment, setFulfillment] = useState<Fulfillment>(() => {
+    try {
+      return localStorage.getItem('vanity_fulfillment') === 'pickup' ? 'pickup' : 'shipping';
+    } catch {
+      return 'shipping';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('vanity_fulfillment', fulfillment);
+    } catch {
+      // storage unavailable
+    }
+  }, [fulfillment]);
 
   useEffect(() => {
     try {
@@ -65,7 +85,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
               live &&
               (live.price !== item.product.price ||
                 live.name !== item.product.name ||
-                live.whiteBgImage !== item.product.whiteBgImage)
+                live.whiteBgImage !== item.product.whiteBgImage ||
+                live.stock !== item.product.stock ||
+                live.inStock !== item.product.inStock ||
+                JSON.stringify(live.colors) !== JSON.stringify(item.product.colors) ||
+                JSON.stringify(live.availableSizes) !== JSON.stringify(item.product.availableSizes))
             ) {
               hasChanges = true;
               return { ...item, product: live };
@@ -89,25 +113,27 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
   const closeCheckout = () => setIsCheckoutOpen(false);
 
-  const addToCart = (product: Product, size: string, color?: string, quantity: number = 1) => {
-    const selectedSize = normalizeSize(size);
-    const colors = colorsForSize(product, selectedSize);
-    const selectedColor = color || colors[0]?.name;
-    if (!availableProductSizes(product).includes(selectedSize) || !colors.some((option) => option.name === selectedColor) || !selectedColor) return;
+  const addItemsToCart = (selection: CartItem[]) => {
+    setItems((current) => {
+      const updated = [...current];
+      for (const { product, size: rawSize, color, quantity } of selection) {
+        const size = normalizeSize(rawSize);
+        if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > remainingProductStock(product, updated) ||
+            !availableProductSizes(product).includes(size) || !colorsForSize(product, size).some((option) => option.name === color)) {
+          return current;
+        }
 
-    setItems((prev) => {
-      const existingIndex = prev.findIndex(
-        (item) => matchesVariant(item, product.id, selectedSize, selectedColor)
-      );
-
-      if (existingIndex > -1) {
-        return prev.map((item, index) =>
-          index === existingIndex ? { ...item, quantity: item.quantity + quantity } : item,
-        );
+        const index = updated.findIndex((item) => matchesVariant(item, product.id, size, color));
+        if (index === -1) updated.push({ product, size, color, quantity });
+        else updated[index] = { product, size, color, quantity: updated[index].quantity + quantity };
       }
-
-      return [...prev, { product, size: selectedSize, color: selectedColor, quantity }];
+      return updated;
     });
+  };
+
+  const addToCart = (product: Product, size: string, color?: string, quantity = 1) => {
+    const selectedColor = color || colorsForSize(product, normalizeSize(size))[0]?.name;
+    if (selectedColor) addItemsToCart([{ product, size, color: selectedColor, quantity }]);
   };
 
   const removeFromCart = (productId: string, size: string, color: string) => {
@@ -116,7 +142,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const changeQuantity = (productId: string, size: string, color: string, delta: number) => {
     setItems((prev) => prev.map((item) =>
-      matchesVariant(item, productId, size, color) ? { ...item, quantity: item.quantity + delta } : item,
+      matchesVariant(item, productId, size, color) && delta <= remainingProductStock(item.product, prev) && (delta <= 0 || item.product.inStock)
+        ? { ...item, quantity: item.quantity + delta }
+        : item,
     ).filter((item) => item.quantity > 0));
   };
 
@@ -126,7 +154,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+  const shippingFee = fulfillmentFee(fulfillment, subtotal);
   const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
   return (
@@ -137,14 +165,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         openCart,
         closeCart,
         addToCart,
+        addItemsToCart,
         removeFromCart,
         changeQuantity,
         clearCart,
         itemCount,
         subtotal,
         shippingFee,
-        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
         remainingForFreeShipping,
+        fulfillment,
+        setFulfillment,
         isCheckoutOpen,
         openCheckout,
         closeCheckout,

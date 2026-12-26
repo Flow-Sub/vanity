@@ -98,12 +98,14 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
   const [formSelectedSizes, setFormSelectedSizes] = useState<string[]>(['32B', '34B', '36B']);
   const [formColors, setFormColors] = useState<ProductColor[]>(STANDARD_COLORS);
   const [formImageUrl, setFormImageUrl] = useState(STORE_IMAGE_ASSETS.claraWhite);
+  const [formDetailImageUrl, setFormDetailImageUrl] = useState('');
   const [formFeatured, setFormFeatured] = useState(false);
 
   // Upload state
   const [isUploading, setIsUploading] = useState(false);
   const [uploadNotice, setUploadNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const detailFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Filtered products
   const lowStockCount = products.filter((p) => p.stock <= p.lowStockThreshold).length;
@@ -147,6 +149,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     setFormSelectedSizes(STANDARD_SIZES);
     setFormColors(STANDARD_COLORS);
     setFormImageUrl(STORE_IMAGE_ASSETS.claraWhite);
+    setFormDetailImageUrl('');
     setFormFeatured(false);
     setUploadNotice(null);
     setIsModalOpen(true);
@@ -172,12 +175,13 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     setFormSelectedSizes(sortSizes(product.availableSizes || []));
     setFormColors(product.colors || []);
     setFormImageUrl(product.whiteBgImage);
+    setFormDetailImageUrl(product.hoverImage === product.whiteBgImage ? '' : product.hoverImage);
     setFormFeatured(product.featured);
     setUploadNotice(null);
     setIsModalOpen(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, setImage: (url: string) => void) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -188,7 +192,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
     setIsUploading(false);
 
     if (url) {
-      setFormImageUrl(url);
+      setImage(url);
       setUploadNotice('✓ Image uploaded to Supabase storage bucket "Vanity"');
       if (onNotify) onNotify('Image uploaded to Supabase bucket Vanity!', 'success');
     } else {
@@ -239,7 +243,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
       stock: Number(formStock),
       lowStockThreshold: Number(formLowStockThreshold) || 5,
       whiteBgImage: formImageUrl || STORE_IMAGE_ASSETS.claraWhite,
-      hoverImage: formImageUrl || STORE_IMAGE_ASSETS.claraDetail,
+      hoverImage: formDetailImageUrl.trim() || formImageUrl || STORE_IMAGE_ASSETS.claraWhite,
       tagline: formTagline,
       description: formDescription,
       fabric: formFabric,
@@ -763,7 +767,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                 <div className="flex items-center justify-between">
                   <label className="text-zinc-200 font-semibold flex items-center gap-1.5">
                     <CloudUpload className="w-4 h-4 text-purple-400" />
-                    <span>Product Image & Supabase Bucket (Vanity)</span>
+                    <span>Product gallery</span>
                   </label>
                   <span className="text-[10px] text-zinc-400 bg-zinc-800/80 px-2 py-0.5 rounded-full">
                     Bucket: <strong className="text-purple-300">{SUPABASE_BUCKET}</strong>
@@ -786,7 +790,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                         type="file"
                         ref={fileInputRef}
                         accept="image/*"
-                        onChange={handleImageUpload}
+                        onChange={(event) => handleImageUpload(event, setFormImageUrl)}
                         className="hidden"
                       />
                       <button
@@ -796,7 +800,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                         className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
                       >
                         <Upload className="w-3.5 h-3.5" />
-                        <span>{isUploading ? 'Uploading...' : 'Upload Image to Supabase'}</span>
+                        <span>{isUploading ? 'Uploading...' : 'Upload studio photo'}</span>
                       </button>
 
                       <span className="text-zinc-500 text-[11px]">or specify image path</span>
@@ -804,11 +808,21 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
 
                     <input
                       type="text"
+                      aria-label="Studio photo URL"
                       value={formImageUrl}
                       onChange={(e) => setFormImageUrl(e.target.value)}
                       placeholder="https://... or upload an image"
                       className="w-full bg-[#121216] border border-zinc-800 text-zinc-300 rounded-xl px-3 py-1.5 text-[11px] focus:outline-none focus:border-purple-500"
                     />
+
+                    <div className="flex items-center gap-2 pt-2">
+                      <input type="file" ref={detailFileInputRef} accept="image/*" onChange={(event) => handleImageUpload(event, setFormDetailImageUrl)} className="hidden" />
+                      <button type="button" disabled={isUploading} onClick={() => detailFileInputRef.current?.click()} className="rounded-xl bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-500 disabled:opacity-50">
+                        Upload detail photo
+                      </button>
+                      <span className="text-[11px] text-zinc-500">Optional</span>
+                    </div>
+                    <input type="text" aria-label="Detail photo URL" value={formDetailImageUrl} onChange={(event) => setFormDetailImageUrl(event.target.value)} placeholder="https://... or upload a detail photo" className="w-full rounded-xl border border-zinc-800 bg-[#121216] px-3 py-1.5 text-[11px] text-zinc-300 focus:border-purple-500 focus:outline-none" />
 
                     {uploadNotice && (
                       <p className="text-[11px] text-purple-300">{uploadNotice}</p>
@@ -979,6 +993,7 @@ export const ProductManagementView: React.FC<Props> = ({ onNotify }) => {
                 </button>
                 <button
                   type="submit"
+                  disabled={isUploading}
                   className="px-6 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white text-xs font-semibold shadow-lg shadow-purple-950/40 active:scale-95 transition-all"
                 >
                   {editingProduct ? 'Save Changes' : 'Create Product'}

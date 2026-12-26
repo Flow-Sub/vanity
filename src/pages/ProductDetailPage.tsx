@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Star, ShieldCheck, Truck, RotateCcw, ArrowLeft, Check, Heart } from 'lucide-react';
-import { getLiveProduct, useLiveProducts, PAKISTAN_CITIES } from '../data/products';
+import { Star, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { getLiveProduct, useLiveProducts } from '../data/products';
 import { ProductPurchase } from '../components/ProductPurchase';
 import type { Product } from '../types/product';
 import { ProductCard } from '../components/ProductCard';
-import { InteractiveComparisonSlider } from '../components/InteractiveComparisonSlider';
+import { ProductGallery } from '../components/ProductGallery';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -27,12 +27,8 @@ export const ProductDetailPage: React.FC = () => {
 function ProductDetails({ product, products, preferredSize }: { product: Product; products: Product[]; preferredSize: string }) {
   const navigate = useNavigate();
   const shopLink = preferredSize ? `/shop?size=${encodeURIComponent(preferredSize)}` : '/shop';
-  const [selectedImageMode, setSelectedImageMode] = useState<'white' | 'detail'>('white');
-  const [useSlider, setUseSlider] = useState(false);
-  const [selectedCity, setSelectedCity] = useState('Karachi');
   const [activeTab, setActiveTab] = useState<'fabric' | 'delivery' | 'sister'>('fabric');
 
-  const cityInfo = PAKISTAN_CITIES.find((c) => c.name === selectedCity) || PAKISTAN_CITIES[0];
   const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
@@ -59,113 +55,13 @@ function ProductDetails({ product, products, preferredSize }: { product: Product
       </div>
 
       {/* Main PDP Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
-        {/* Gallery Column (Sticky left) */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap gap-2 items-center justify-between text-xs">
-            <span className="text-muted font-medium">Visual Mode:</span>
-            <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-crimson/15 shadow-xs">
-              <button
-                onClick={() => setUseSlider(false)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-                  !useSlider ? 'bg-crimson text-white' : 'text-muted hover:text-ink'
-                }`}
-              >
-                Gallery Cut
-              </button>
-              <button
-                onClick={() => setUseSlider(true)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-                  useSlider ? 'bg-crimson text-white' : 'text-muted hover:text-ink'
-                }`}
-              >
-                Split Compare Slider
-              </button>
-            </div>
-          </div>
-
-          {useSlider ? (
-            <InteractiveComparisonSlider
-              whiteBgImage={product.whiteBgImage}
-              detailImage={product.hoverImage}
-              productName={product.name}
-            />
-          ) : (
-            <>
-              {/* Main Visual Display */}
-              <div className="relative aspect-[4/3] bg-white rounded-3xl border border-crimson/15 overflow-hidden shadow-sm flex items-center justify-center p-6 group">
-                <img
-                  src={selectedImageMode === 'white' ? product.whiteBgImage : product.hoverImage}
-                  alt={`${product.name} view`}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full ${
-                    selectedImageMode === 'white' ? 'object-contain' : 'object-cover'
-                  } transition-all duration-500`}
-                />
-
-                {/* Quick Badge */}
-                <div className="absolute top-4 left-4 flex flex-col gap-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-rose bg-cream px-3 py-1 rounded-sm border border-crimson/10">
-                    {product.categoryLabel}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0E5C3B] bg-emerald-50 px-3 py-1 rounded-sm border border-emerald-200">
-                    100% Discreet Packaging
-                  </span>
-                </div>
-              </div>
-
-              {/* Interactive Dual View Thumbnails */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <button
-                  onClick={() => setSelectedImageMode('white')}
-                  className={`p-3 rounded-2xl bg-white border text-left transition-all flex items-center gap-3 ${
-                    selectedImageMode === 'white'
-                      ? 'border-crimson ring-2 ring-crimson/20 shadow-sm'
-                      : 'border-crimson/10 hover:border-crimson/30'
-                  }`}
-                >
-                  <div className="w-14 h-14 bg-white rounded-lg overflow-hidden shrink-0 border border-gray-100 p-1">
-                    <img
-                      src={product.whiteBgImage}
-                      alt="Studio White Background"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <span className="block text-xs font-semibold text-ink">Studio Cut</span>
-                    <span className="text-[11px] text-muted">Isolated white background</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => setSelectedImageMode('detail')}
-                  className={`p-3 rounded-2xl bg-white border text-left transition-all flex items-center gap-3 ${
-                    selectedImageMode === 'detail'
-                      ? 'border-crimson ring-2 ring-crimson/20 shadow-sm'
-                      : 'border-crimson/10 hover:border-crimson/30'
-                  }`}
-                >
-                  <div className="w-14 h-14 bg-white rounded-lg overflow-hidden shrink-0 border border-gray-100">
-                    <img
-                      src={product.hoverImage}
-                      alt="Detail Macro View"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <span className="block text-xs font-semibold text-ink">Macro & Detail</span>
-                    <span className="text-[11px] text-muted">Weave, clasps & angles</span>
-                  </div>
-                </button>
-              </div>
-            </>
-          )}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-start mb-14 lg:mb-20">
+        <div className="min-w-0 lg:col-span-7">
+          <ProductGallery product={product} />
         </div>
 
         {/* Purchase Module Column (Sticky right) */}
-        <div className="lg:col-span-5 bg-white p-8 rounded-3xl border border-crimson/15 shadow-sm space-y-6">
+        <div className="min-w-0 lg:col-span-5 bg-white p-4 sm:p-8 rounded-3xl border border-crimson/15 shadow-sm space-y-6">
           {/* Rating & reviews */}
           <div className="flex items-center gap-2 text-xs text-muted">
             <div className="flex items-center text-gold">
@@ -198,37 +94,14 @@ function ProductDetails({ product, products, preferredSize }: { product: Product
                 Rs. {product.originalPrice.toLocaleString()}
               </span>
             )}
-            <span className="text-[11px] text-[#0E5C3B] font-medium bg-emerald-50 px-2 py-0.5 rounded-sm">
-              Save Rs. {(product.originalPrice ? product.originalPrice - product.price : 0).toLocaleString()}
-            </span>
+            {product.originalPrice && product.originalPrice > product.price && (
+              <span className="rounded-sm bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                Save Rs. {(product.originalPrice - product.price).toLocaleString()}
+              </span>
+            )}
           </div>
 
           <ProductPurchase product={product} preferredSize={preferredSize} />
-
-          {/* Pakistan City Delivery Time Calculator */}
-          <div className="pt-4 border-t border-crimson/10 space-y-2.5">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-muted flex items-center gap-1.5 font-medium">
-                <Truck className="w-3.5 h-3.5 text-crimson" />
-                Check Delivery to:
-              </span>
-              <select
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className="bg-cream border border-crimson/15 rounded-lg px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-crimson"
-              >
-                {PAKISTAN_CITIES.map((c) => (
-                  <option key={c.name} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="p-2.5 rounded-xl bg-cream text-xs text-ink flex justify-between items-center">
-              <span>Estimated Delivery in {cityInfo.name}:</span>
-              <strong className="text-crimson">{cityInfo.transitDays} via Express COD</strong>
-            </div>
-          </div>
 
           {/* Discreet Reassurance Strip */}
           <div className="flex items-center gap-2.5 text-xs text-muted pt-2">

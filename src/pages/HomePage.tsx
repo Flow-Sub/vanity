@@ -4,9 +4,6 @@ import { ArrowRight, Sparkles, Star, Info } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLiveProducts, CUSTOMER_REVIEWS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
-import { ShopBySize } from '../components/ShopBySize';
-import { availableProductSizes } from '../lib/braSizing';
-import { QuickViewModal } from '../components/QuickViewModal';
 import { InteractiveComparisonSlider } from '../components/InteractiveComparisonSlider';
 // import { VanityCollectionShowcase } from '../components/home/VanityCollectionShowcase';
 // import { VanityPromiseStory } from '../components/home/VanityPromiseStory';
@@ -20,7 +17,6 @@ import everydayEleganceMobile from '../assets/images/everyday-elegance-768.webp'
 
 export const HomePage: React.FC = () => {
   const products = useLiveProducts();
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
   const [showSliderComparison, setShowSliderComparison] = useState(false);
 
@@ -135,7 +131,7 @@ export const HomePage: React.FC = () => {
             {[
               { seal: 'IN HOUSE', title: 'Our own manufacturing', detail: 'Care in every stitch' },
               { seal: '100%', title: '100% comfort focused', detail: 'Softness for your everyday' },
-              { seal: 'COD', title: 'Shop with confidence', detail: 'Cash on delivery across Pakistan' },
+              { seal: 'PICKUP', title: 'Free Karachi pickup', detail: 'Collect your order locally' },
               { seal: 'PRIVATE', title: 'Your privacy, protected', detail: 'Plain, discreet packaging' },
             ].map(({ seal, title, detail }) => (
               <div key={title} className="flex min-w-0 flex-col items-center gap-1 text-center">
@@ -150,10 +146,6 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-10">
-        <ShopBySize sizes={products.flatMap(availableProductSizes)} />
-      </div>
 
       {/* Editorial collection index */}
       <section className="relative !mt-0 bg-blush px-5 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14" aria-labelledby="everyday-match-title">
@@ -322,15 +314,11 @@ export const HomePage: React.FC = () => {
                   <div className="font-serif text-2xl font-bold text-crimson tabular-nums">
                     Rs. {claraProduct.price.toLocaleString()}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setQuickViewProduct(claraProduct)}
+                  <Link
+                    to={`/product/${claraProduct.id}`}
                     className="min-h-11 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white hover:bg-rose"
                   >
                     Choose options
-                  </button>
-                  <Link to={`/product/${claraProduct.id}`} className="text-sm font-semibold text-crimson underline underline-offset-4">
-                    View details
                   </Link>
                 </div>
               )}
@@ -380,7 +368,6 @@ export const HomePage: React.FC = () => {
             <ProductCard
               key={product.id}
               product={product}
-              onQuickView={(p) => setQuickViewProduct(p)}
             />
           ))}
         </div>
@@ -444,11 +431,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Quick View Modal */}
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-      />
     </div>
   );
 };

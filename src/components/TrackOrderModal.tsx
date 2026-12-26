@@ -13,6 +13,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { AdminDataManager, AdminOrder, OrderStatus } from '../lib/supabase';
+import { PICKUP_ADDRESS } from '../lib/fulfillment';
 
 interface Props {
   isOpen: boolean;
@@ -63,7 +64,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
       (o) =>
         o.orderNumber.toLowerCase() === clean ||
         o.orderNumber.toLowerCase().replace(/[^a-z0-9]/g, '') === clean.replace(/[^a-z0-9]/g, '') ||
-        o.customerPhone.replace(/[^0-9]/g, '').includes(clean.replace(/[^0-9]/g, '')) ||
+        (/^\+?[\d ()-]+$/.test(clean) && clean.replace(/\D/g, '').length >= 7 && o.customerPhone.replace(/\D/g, '').includes(clean.replace(/\D/g, ''))) ||
         (clean.length >= 4 && o.id.toLowerCase().includes(clean))
     );
 
@@ -101,6 +102,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
   };
 
   const stepIndex = searchedOrder ? getStepIndex(searchedOrder.orderStatus) : 0;
+  const isPickup = searchedOrder?.address === PICKUP_ADDRESS;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
@@ -123,7 +125,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                 Track Your Vanity Order
               </h3>
               <p className="text-[11px] text-muted">
-                Real-time status synced directly with courier hubs & admin dispatch
+                Check the status of your order
               </p>
             </div>
           </div>
@@ -221,12 +223,12 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="text-xs text-muted block">Cash on Delivery Payable:</span>
+                  <span className="text-xs text-muted block">Order total</span>
                   <span className="font-serif text-xl font-bold text-crimson tabular-nums">
                     Rs. {searchedOrder.totalAmount.toLocaleString()}
                   </span>
                   <span className="text-[11px] text-cyan-700 block font-medium">
-                    {searchedOrder.paymentStatus}
+                    {searchedOrder.paymentStatus === 'COD Pending' ? 'Payment pending' : searchedOrder.paymentStatus}
                   </span>
                 </div>
               </div>
@@ -280,8 +282,8 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       >
                         {stepIndex >= 2 ? <Truck className="w-4 h-4" /> : '3'}
                       </div>
-                      <span className="font-semibold text-ink mt-2 text-[11px]">Dispatched</span>
-                      <span className="text-[10px] text-zinc-500">With {searchedOrder.courier}</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">{isPickup ? 'Ready for pickup' : 'Dispatched'}</span>
+                      <span className="text-[10px] text-zinc-500">{isPickup ? 'Karachi' : searchedOrder.courier}</span>
                     </div>
 
                     {/* Step 4 */}
@@ -295,8 +297,8 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
                       >
                         {stepIndex >= 3 ? <CheckCircle2 className="w-4 h-4" /> : '4'}
                       </div>
-                      <span className="font-semibold text-ink mt-2 text-[11px]">Delivered</span>
-                      <span className="text-[10px] text-zinc-500">At Doorstep</span>
+                      <span className="font-semibold text-ink mt-2 text-[11px]">{isPickup ? 'Collected' : 'Delivered'}</span>
+                      <span className="text-[10px] text-zinc-500">{isPickup ? 'Picked up' : 'At doorstep'}</span>
                     </div>
                   </div>
                 </div>
@@ -311,7 +313,7 @@ export const TrackOrderModal: React.FC<Props> = ({ isOpen, onClose, initialQuery
               )}
 
               {/* Courier & Tracking Code Box */}
-              {searchedOrder.trackingNumber && (
+              {!isPickup && searchedOrder.trackingNumber && (
                 <div className="bg-white p-4 rounded-2xl border border-crimson/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                   <div>
                     <span className="text-muted block">Courier Partner & Air Waybill:</span>

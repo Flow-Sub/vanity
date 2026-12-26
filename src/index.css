@@ -26,6 +26,10 @@ body {
   overflow-x: clip;
 }
 
+body:has(.purchase-dialog[open]) {
+  overflow: hidden;
+}
+
 h1, h2, h3, .font-serif {
   font-family: var(--font-serif);
 }

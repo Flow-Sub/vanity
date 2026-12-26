@@ -6,10 +6,9 @@ import { Product } from '../types/product';
 interface ProductCardProps {
   product: Product;
   preferredSize?: string;
-  onQuickView?: (product: Product) => void;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, preferredSize }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, preferredSize }) => {
   const [isHovered, setIsHovered] = useState(false);
   const productLink = `/product/${product.id}${preferredSize ? `?size=${encodeURIComponent(preferredSize)}` : ''}`;
 
@@ -59,25 +58,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             )}
           </div>
 
-          {/* Discreet COD tag on top right */}
-          <div className="absolute top-3 right-3 z-10">
-            <span className="text-[10px] tracking-widest uppercase font-medium text-muted bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-sm">
-              COD
-            </span>
-          </div>
-
         </Link>
 
-        {onQuickView && (
-          <button
-            type="button"
-            onClick={() => onQuickView(product)}
-            className="absolute inset-x-3 bottom-3 z-20 min-h-11 rounded-xl bg-crimson px-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-rose"
-            aria-label={`Choose options for ${product.name}`}
-          >
-            Choose options
-          </button>
-        )}
+        <Link
+          to={productLink}
+          className="absolute inset-x-3 bottom-3 z-20 flex min-h-11 items-center justify-center rounded-xl bg-crimson px-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-rose"
+          aria-label={`Choose options for ${product.name}`}
+        >
+          Choose options
+        </Link>
       </div>
 
       {/* Product Content & Typography */}

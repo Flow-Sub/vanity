@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Trash2, ShoppingBag, ShieldCheck, ArrowRight, Truck } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { X, Trash2, ShoppingBag, ArrowRight, Truck, MessageCircle } from 'lucide-react';
+import { remainingProductStock, useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
+import { formatPrice, PICKUP_LABEL, whatsAppOrderLink } from '../lib/fulfillment';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -13,8 +14,9 @@ export const CartDrawer: React.FC = () => {
     changeQuantity,
     subtotal,
     shippingFee,
-    freeShippingThreshold,
     remainingForFreeShipping,
+    fulfillment,
+    itemCount,
     openCheckout,
   } = useCart();
 
@@ -50,8 +52,6 @@ export const CartDrawer: React.FC = () => {
 
   if (!isOpen) return null;
 
-  const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
-
   return createPortal(
     <div className="fixed inset-0 z-[70] overflow-hidden">
       {/* Backdrop */}
@@ -69,7 +69,7 @@ export const CartDrawer: React.FC = () => {
               <h2 id="cart-title" className="font-serif text-lg sm:text-xl font-semibold text-ink">
                 Your Shopping Bag
               </h2>
-              <span className="text-xs font-sans text-muted">({items.length} items)</span>
+              <span className="text-xs font-sans text-muted">({itemCount})</span>
             </div>
             <button
               onClick={closeCart}
@@ -80,24 +80,12 @@ export const CartDrawer: React.FC = () => {
             </button>
           </div>
 
-          {/* Free Shipping Progress Meter across Pakistan */}
-          <div className="shrink-0 bg-crimson/5 px-4 sm:px-6 py-3 border-b border-crimson/10">
-            <div className="flex items-center justify-between gap-2 text-xs font-medium mb-1.5">
-              <span className="flex items-center gap-1.5 text-crimson">
-                <Truck className="w-4 h-4 text-gold" />
-                {remainingForFreeShipping > 0
-                  ? `Add Rs. ${remainingForFreeShipping.toLocaleString()} for Free Delivery`
-                  : 'You unlocked Free Express Shipping!'}
-              </span>
-              <span className="text-muted font-mono">{progressPercent}%</span>
+          {items.length > 0 && fulfillment === 'shipping' && (
+            <div className="flex shrink-0 items-center gap-2 border-b border-crimson/10 bg-crimson/5 px-4 py-2.5 text-xs font-medium text-crimson sm:px-6">
+              <Truck aria-hidden="true" className="size-4" />
+              {remainingForFreeShipping > 0 ? `Add ${formatPrice(remainingForFreeShipping)} for free delivery` : 'Your order qualifies for free delivery'}
             </div>
-            <div className="w-full bg-crimson/15 h-1.5 rounded-full overflow-hidden">
-              <div
-                className="bg-gradient-to-r from-rose to-gold h-full transition-all duration-500 ease-out"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
+          )}
 
           {/* Cart Items List */}
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-2 sm:py-4 divide-y divide-crimson/10">
@@ -172,7 +160,8 @@ export const CartDrawer: React.FC = () => {
                         </span>
                         <button
                           onClick={() => changeQuantity(item.product.id, item.size, item.color, 1)}
-                          className="min-w-9 min-h-10 text-xs text-muted hover:text-ink"
+                          disabled={!item.product.inStock || remainingProductStock(item.product, items) < 1}
+                          className="min-w-9 min-h-10 text-xs text-muted hover:text-ink disabled:opacity-35"
                           aria-label={`Increase quantity of ${item.product.name}, ${item.size}, ${item.color}`}
                         >
                           +
@@ -198,7 +187,7 @@ export const CartDrawer: React.FC = () => {
                   <span className="font-serif tabular-nums text-ink">Rs. {subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-muted">
-                  <span>Delivery across Pakistan</span>
+                  <span>{fulfillment === 'pickup' ? PICKUP_LABEL : 'Delivery'}</span>
                   <span className="tabular-nums">
                     {shippingFee === 0 ? (
                       <span className="text-[#0E5C3B] font-medium">FREE</span>
@@ -215,12 +204,6 @@ export const CartDrawer: React.FC = () => {
                 </div>
               </div>
 
-              {/* Discreet Packaging Guarantee Reminder */}
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-cream border border-crimson/10 text-[11px] text-muted">
-                <ShieldCheck className="w-4 h-4 text-crimson shrink-0" />
-                <span>Orders are packed in 100% plain brown cardboard with no lingerie branding on outer label.</span>
-              </div>
-
               <button
                 onClick={openCheckout}
                 className="w-full py-4 rounded-full bg-crimson hover:bg-rose text-white text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg shadow-crimson/20 transition-all hover:-translate-y-0.5"
@@ -228,6 +211,9 @@ export const CartDrawer: React.FC = () => {
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+              <a href={whatsAppOrderLink(items, fulfillment)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-emerald-800/25 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                <MessageCircle aria-hidden="true" className="size-4" /> Order on WhatsApp
+              </a>
               <button
                 type="button"
                 onClick={closeCart}

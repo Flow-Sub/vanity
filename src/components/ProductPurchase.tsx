@@ -1,9 +1,14 @@
-import { useRef, useState } from 'react';
-import { Check, Ruler } from 'lucide-react';
-import { useCart } from '../context/CartContext';
-import { availableProductSizes, colorsForSize, normalizeSize, sortSizes, splitBraSize } from '../lib/braSizing';
-import type { Product } from '../types/product';
-import { BraSizeCalculator } from './BraSizeCalculator';
+import { useEffect, useState } from 'react';
+import { Check, ChevronRight, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { remainingProductStock, useCart } from '../context/CartContext';
+import { animateAddToBag } from '../lib/animateAddToBag';
+import { availableProductSizes, colorsForSize, normalizeSize, splitBraSize } from '../lib/braSizing';
+import { whatsAppOrderLink } from '../lib/fulfillment';
+import type { CartItem, Product } from '../types/product';
+import { FulfillmentOptions } from './FulfillmentOptions';
+import { ProductOrderSheet } from './ProductOrderSheet';
+import { ProductSizeSheet } from './ProductSizeSheet';
 
 interface Props {
   product: Product;
@@ -12,166 +17,102 @@ interface Props {
 }
 
 export function ProductPurchase({ product, preferredSize = '', onViewBag }: Props) {
-  const { addToCart, openCart } = useCart();
+  const { addItemsToCart, itemCount, items, openCart, fulfillment } = useCart();
   const sizes = availableProductSizes(product);
   const preferred = normalizeSize(preferredSize);
-  const initialSize = sizes.includes(preferred) ? preferred : '';
-  const initialBra = splitBraSize(initialSize);
-  const [band, setBand] = useState<number | null>(initialBra?.band ?? null);
-  const [cup, setCup] = useState(initialBra?.cup ?? '');
-  const [otherSize, setOtherSize] = useState(initialBra ? '' : initialSize);
-  const [color, setColor] = useState('');
-  const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState<{ size: string; color: string; quantity: number } | null>(null);
-  const calculator = useRef<HTMLDetailsElement>(null);
-  const calculatorToggle = useRef<HTMLElement>(null);
+  const [size, setSize] = useState(sizes.includes(preferred) ? preferred : '');
+  const [color, setColor] = useState(() => sizes.includes(preferred) ? colorsForSize(product, preferred)[0]?.name ?? '' : '');
+  const [sheet, setSheet] = useState<'size' | 'calculator' | 'order' | null>(null);
+  const [added, setAdded] = useState(0);
+  const [pendingAdd, setPendingAdd] = useState<{ origin: DOMRect; quantity: number; expectedCount: number } | null>(null);
 
-  const configuredSizes = sortSizes(product.availableSizes);
-  const braSizes = configuredSizes.flatMap((size) => {
-    const bra = splitBraSize(size);
-    return bra ? [{ ...bra, size }] : [];
-  });
-  const bands = [...new Set(braSizes.map((size) => size.band))];
-  const cups = [...new Set(braSizes.map((size) => size.cup))].sort();
-  const otherSizes = configuredSizes.filter((size) => !splitBraSize(size));
-  const availableBands = bands.filter((option) => braSizes.some((size) => size.band === option && sizes.includes(size.size)));
-  const selectedBand = otherSize ? null : band ?? (availableBands.length === 1 && !otherSizes.length ? availableBands[0] : null);
-  const availableCups = cups.filter((option) => selectedBand
-    ? sizes.includes(`${selectedBand}${option}`)
-    : braSizes.some((size) => size.cup === option && sizes.includes(size.size)),
-  );
-  const selectedCup = availableCups.includes(cup) ? cup : availableCups.length === 1 ? availableCups[0] : '';
-  const candidate = otherSize || (selectedBand && selectedCup ? `${selectedBand}${selectedCup}` : '');
-  const selectedSize = sizes.includes(candidate) ? candidate : '';
-  const availableColors = selectedSize ? colorsForSize(product, selectedSize) : [];
-  const selectedColor = availableColors.some((option) => option.name === color)
-    ? color
-    : availableColors[0]?.name ?? '';
-
-  const applySize = (size: string) => {
-    const bra = splitBraSize(size);
-    setBand(bra?.band ?? null);
-    setCup(bra?.cup ?? '');
-    setOtherSize(bra ? '' : size);
-    if (calculator.current?.open) {
-      calculator.current.open = false;
-      calculatorToggle.current?.focus();
+  useEffect(() => {
+    if (!pendingAdd) return;
+    setPendingAdd(null);
+    if (itemCount >= pendingAdd.expectedCount) {
+      setAdded(pendingAdd.quantity);
+      animateAddToBag(pendingAdd.origin, product.whiteBgImage);
     }
-  };
+  }, [itemCount, pendingAdd, product.whiteBgImage]);
 
-  const addSelection = () => {
-    if (!selectedSize || !selectedColor) return;
-    addToCart(product, selectedSize, selectedColor, quantity);
-    setAdded({ size: selectedSize, color: selectedColor, quantity });
+  const availableColors = product.colors.filter((option) => sizes.some((size) => colorsForSize(product, size).includes(option)));
+  const selectedColor = availableColors.find((option) => option.name === color) ?? availableColors[0];
+  const colourSizes = sizes.filter((size) => selectedColor && colorsForSize(product, size).includes(selectedColor));
+  const selectedSize = colourSizes.includes(size) ? size : '';
+  const remainingStock = remainingProductStock(product, items);
+  const selection = selectedSize && selectedColor ? [{ product, size: selectedSize, color: selectedColor.name, quantity: 1 }] : [];
+
+  const addSelection = (lines: CartItem[], button: HTMLButtonElement) => {
+    const quantity = lines.reduce((total, line) => total + line.quantity, 0);
+    setPendingAdd({ origin: button.getBoundingClientRect(), quantity, expectedCount: itemCount + quantity });
+    addItemsToCart(lines);
+    setSheet(null);
   };
 
   return (
     <div className="space-y-4">
-      {bands.length > 0 && (
-        <>
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
-            <fieldset className="min-w-0 space-y-2">
-              <legend className="text-sm font-semibold text-ink">Band size</legend>
-              <div className="flex flex-wrap gap-2">
-                {bands.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    className="size-chip"
-                    aria-pressed={selectedBand === option}
-                    disabled={!availableBands.includes(option)}
-                    onClick={() => {
-                      setBand(option);
-                      setOtherSize('');
-                      setCup(sizes.includes(`${option}${selectedCup}`) ? selectedCup : '');
-                    }}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset className="min-w-0 space-y-2">
-              <legend className="text-sm font-semibold text-ink">Cup size</legend>
-              {cups.length === 1 ? (
-                <span className="inline-flex min-h-11 items-center rounded-lg border border-crimson/15 bg-cream px-4 text-sm text-ink">
-                  {cups[0]} cup
-                </span>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {cups.map((option) => (
-                    <button key={option} type="button" className="size-chip" aria-pressed={!otherSize && selectedCup === option} disabled={!availableCups.includes(option)} onClick={() => {
-                      setCup(option);
-                      setOtherSize('');
-                    }}>
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </fieldset>
-          </div>
-          <details ref={calculator} className="group">
-            <summary ref={calculatorToggle} className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 text-sm font-semibold text-crimson underline underline-offset-4 [&::-webkit-details-marker]:hidden">
-              <Ruler aria-hidden="true" className="size-4" />
-              Calculate my bra size
-            </summary>
-            <BraSizeCalculator availableSizes={sizes} onUseSize={applySize} />
-          </details>
-        </>
-      )}
-
-      {otherSizes.length > 0 && (
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-ink">{bands.length ? 'Other sizes' : 'Size'}</legend>
-          <div className="flex flex-wrap gap-2">
-            {otherSizes.map((size) => (
-              <button key={size} type="button" className="size-chip" aria-pressed={selectedSize === size} disabled={!sizes.includes(size)} onClick={() => applySize(size)}>
-                {size}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      {product.colors.length > 0 && (
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-ink">Color</legend>
-          <div className="flex flex-wrap gap-2">
-            {product.colors.map((option) => (
-              <button
-                key={option.name}
-                type="button"
-                className="size-chip gap-2"
-                aria-pressed={selectedColor === option.name}
-                disabled={!availableColors.includes(option)}
-                onClick={() => setColor(option.name)}
-              >
-                <span aria-hidden="true" className="size-4 rounded-full border border-black/25" style={{ backgroundColor: option.hex }} />
-                {option.name}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center rounded-xl border border-crimson/20 bg-white">
-          <button type="button" aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity((count) => Math.max(1, count - 1))} className="size-11 text-muted disabled:opacity-40">−</button>
-          <span className="min-w-6 text-center text-sm font-medium tabular-nums">{quantity}</span>
-          <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((count) => count + 1)} className="size-11 text-muted">+</button>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold text-ink">Colour</legend>
+        <div className="flex flex-wrap gap-2">
+          {product.colors.map((option) => (
+            <button key={option.name} type="button" aria-pressed={selectedColor === option} disabled={!availableColors.includes(option)} onClick={() => {
+              setColor(option.name);
+              if (!colorsForSize(product, size).includes(option)) setSize('');
+            }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-crimson/15 px-3 text-sm text-ink hover:border-crimson/50 aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink disabled:opacity-40">
+              <span aria-hidden="true" className="size-5 shrink-0 rounded-full border border-black/15" style={{ backgroundColor: option.hex }} />
+              {option.name}
+            </button>
+          ))}
         </div>
-        <button type="button" onClick={addSelection} disabled={!selectedSize || !selectedColor} className="min-h-12 min-w-36 flex-1 rounded-xl bg-crimson px-4 py-3 text-sm font-semibold text-white hover:bg-rose disabled:bg-crimson/10 disabled:text-crimson">
-          Add to bag
+      </fieldset>
+
+      <div>
+        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('size')} disabled={!colourSizes.length} className="flex min-h-14 w-full items-center gap-4 rounded-2xl border border-crimson/15 bg-white px-4 text-left text-ink hover:border-crimson/50 disabled:opacity-50">
+          <span className="text-sm font-semibold">Size</span>
+          <span className="mr-auto text-sm">{selectedSize || 'Select'}</span>
+          <ChevronRight aria-hidden="true" className="size-4 text-muted" />
         </button>
+        {sizes.some(splitBraSize) && (
+          <div className="flex flex-wrap items-center gap-x-3 text-xs font-medium text-crimson">
+            <button type="button" onClick={() => setSheet('calculator')} className="min-h-10 underline underline-offset-4">Not sure? Find your size</button>
+            <span aria-hidden="true">·</span>
+            <Link to="/size-guide" onClick={onViewBag} className="inline-flex min-h-10 items-center underline underline-offset-4">Size chart</Link>
+          </div>
+        )}
       </div>
-      <p className="text-sm text-muted">
-        {!sizes.length ? 'This style is currently out of stock.' : !selectedSize ? 'Choose your size to see available colors.' : `${selectedSize} · ${selectedColor}`}
-      </p>
+
+      {sizes.length > 0 && (
+        <button type="button" aria-haspopup="dialog" disabled={remainingStock === 0} onClick={() => setSheet('order')} className="flex w-full items-center gap-3 rounded-2xl border border-crimson/15 bg-white p-3.5 text-left hover:border-crimson/50 disabled:opacity-45">
+          <span aria-hidden="true" className="flex shrink-0 -space-x-2">
+            {availableColors.slice(0, 3).map((option) => <span key={option.name} className="size-5 rounded-full border-2 border-white ring-1 ring-black/10" style={{ backgroundColor: option.hex }} />)}
+          </span>
+          <span className="flex-1">
+            <span className="block text-sm font-semibold text-ink">Buying more than one?</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-muted">Mix colours and sizes in one order.</span>
+          </span>
+          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted" />
+        </button>
+      )}
+
+      <FulfillmentOptions />
+
+      {sizes.length ? (
+        <div className="space-y-2.5">
+          <button type="button" onClick={(event) => selection.length ? addSelection(selection, event.currentTarget) : setSheet('size')} disabled={remainingStock === 0} className="min-h-12 w-full rounded-full bg-crimson px-4 py-3 text-sm font-semibold text-white hover:bg-rose disabled:opacity-45">
+            {remainingStock === 0 ? 'Available stock already in bag' : selectedSize ? 'Add to bag' : 'Select size'}
+          </button>
+          {selection.length > 0 && (
+            <a href={whatsAppOrderLink(selection, fulfillment)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-emerald-800/25 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+              <MessageCircle aria-hidden="true" className="size-4" /> Order on WhatsApp
+            </a>
+          )}
+        </div>
+      ) : <p className="text-sm text-muted">This style is currently out of stock.</p>}
+
       <div role="status">
-        {added && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-crimson/15 bg-blush/55 px-3 py-1.5 text-sm text-ink">
-            <span className="inline-flex items-center gap-2"><Check aria-hidden="true" className="size-4 text-crimson" /> Added to bag · {added.quantity} × {added.size} · {added.color}</span>
+        {added > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-xl bg-cream px-3 text-sm text-ink">
+            <span className="inline-flex items-center gap-2"><Check aria-hidden="true" className="size-4 text-crimson" /> {added} {added === 1 ? 'item' : 'items'} added to bag</span>
             <button type="button" onClick={() => {
               onViewBag?.();
               openCart();
@@ -179,6 +120,16 @@ export function ProductPurchase({ product, preferredSize = '', onViewBag }: Prop
           </div>
         )}
       </div>
+
+      {(sheet === 'size' || sheet === 'calculator') && (
+        <ProductSizeSheet product={product} sizes={colourSizes} initialSize={selectedSize} startWithCalculator={sheet === 'calculator'} onClose={() => setSheet(null)} onConfirm={(selection) => {
+          setSize(selection);
+          setSheet(null);
+        }} />
+      )}
+      {sheet === 'order' && (
+        <ProductOrderSheet product={product} sizes={sizes} initialSize={selectedSize} remainingStock={remainingStock} onClose={() => setSheet(null)} onAdd={addSelection} />
+      )}
     </div>
   );
 }

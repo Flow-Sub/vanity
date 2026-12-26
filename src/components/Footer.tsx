@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Truck, RotateCcw, Lock, Check } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { formatPrice, FREE_SHIPPING_THRESHOLD } from '../lib/fulfillment';
 
 interface FooterProps {
   onOpenTrackOrder?: () => void;
@@ -30,10 +31,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
               <Truck className="w-5 h-5" />
             </div>
             <h4 className="text-crimson text-xs uppercase tracking-widest font-semibold">
-              Cash on Delivery (COD)
+              Delivery &amp; Pickup
             </h4>
             <p className="text-xs text-muted">
-              Pay at your doorstep anywhere in Pakistan. Free shipping on orders over Rs. 3,500.
+              Free shipping from {formatPrice(FREE_SHIPPING_THRESHOLD)}. Free pickup in Karachi.
             </p>
           </div>
 
@@ -204,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTrackOrder }) => {
             © {new Date().getFullYear()} Vanity.pk. All rights reserved. Registered in Pakistan.
           </div>
           <div className="flex items-center gap-4">
-            <span>Cash on Delivery</span>
+            <span>Discreet Packaging</span>
             <span>·</span>
             <span>TCS & Leopard Courier</span>
             <span>·</span>

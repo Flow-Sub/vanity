@@ -10,10 +10,11 @@ export const LoginPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const { login, quickAdminLogin } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -22,7 +23,9 @@ export const LoginPage: React.FC = () => {
       return;
     }
 
-    const result = login(email, password);
+    setSubmitting(true);
+    const result = await login(email, password).catch(() => ({ success: false, error: 'Sign-in is unavailable. Try again.' }));
+    setSubmitting(false);
     if (result.success) {
       setSuccess(true);
       setTimeout(() => {
@@ -194,9 +197,10 @@ export const LoginPage: React.FC = () => {
 
             <button
               type="submit"
+              disabled={submitting || success}
               className="w-full mt-2 py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-sm transition-colors flex items-center justify-center gap-2 group shadow-lg"
             >
-              Sign In to Admin
+              {submitting ? 'Signing in…' : 'Sign In to Admin'}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </form>

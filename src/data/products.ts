@@ -60,19 +60,11 @@ export function adminProductToStorefrontProduct(ap: AdminProduct): Product {
     coverage: (ap.coverage as any) || 'Demi Cup',
     padding: (ap.padding as any) || 'Lightly Padded',
     underwire: (ap.underwire as any) || 'Wired',
-    availableSizes:
-      ap.availableSizes && ap.availableSizes.length > 0
-        ? ap.availableSizes
-        : ['32B', '34B', '36B', '38B'],
-    colors:
-      ap.colors && ap.colors.length > 0
-        ? ap.colors
-        : [
-            { name: 'Dusty Rose', hex: '#BA7A83' },
-            { name: 'Classic Black', hex: '#1C1917' },
-          ],
+    availableSizes: ap.availableSizes ?? [],
+    colors: ap.colors ?? [],
     sisterSizes: SISTER_SIZE_MAP,
     inStock: ap.inStock && ap.stock > 0,
+    stock: ap.stock,
     featured: !!ap.featured,
     bestSeller: !!ap.bestSeller,
   };

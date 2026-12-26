@@ -3,8 +3,6 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Filter, SlidersHorizontal, RotateCcw, Check } from 'lucide-react';
 import { useLiveProducts, useLiveCategories } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
-import { QuickViewModal } from '../components/QuickViewModal';
-import { Product } from '../types/product';
 import { ShopBySize } from '../components/ShopBySize';
 import { availableProductSizes, normalizeSize } from '../lib/braSizing';
 
@@ -20,7 +18,6 @@ export const ShopPage: React.FC = () => {
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState('featured');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const setFilter = (name: 'category' | 'search' | 'size', value: string) => {
     const next = new URLSearchParams(searchParams);
@@ -249,7 +246,7 @@ export const ShopPage: React.FC = () => {
               <strong className="text-crimson block font-medium mb-1">
                 Discreet Delivery Nationwide
               </strong>
-              Shipped inside plain cardboard boxes. Cash on Delivery supported with TCS, Leopards & Call Courier.
+              Plain packaging for shipped orders. Free pickup in Karachi.
             </div>
           </div>
         </aside>
@@ -321,7 +318,6 @@ export const ShopPage: React.FC = () => {
                   key={product.id} 
                   product={product}
                   preferredSize={selectedSize}
-                  onQuickView={(p) => setQuickViewProduct(p)}
                 />
               ))}
             </div>
@@ -329,12 +325,6 @@ export const ShopPage: React.FC = () => {
         </section>
       </div>
 
-      {/* Quick View Modal */}
-      <QuickViewModal
-        product={quickViewProduct}
-        preferredSize={selectedSize}
-        onClose={() => setQuickViewProduct(null)}
-      />
     </div>
   );
 };
